@@ -631,36 +631,6 @@
   color: #99efff;
   font-style: normal;
 }
-.top-banner-toggle {
-  position: absolute;
-  z-index: 2;
-  right: 20px;
-  bottom: 12px;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 1px solid #ffffff59;
-  border-radius: 50%;
-  background: #00295c80;
-  color: #fff;
-  font-size: 13px;
-  line-height: 1;
-}
-.top-banner-toggle[hidden] {
-  display: none;
-}
-.top-banner-toggle:hover {
-  background: #ffffff26;
-}
-.top-banner-toggle:focus-visible {
-  outline: 2px solid #99efff;
-  outline-offset: 4px;
-}
-.top-banner.is-paused .top-banner-track {
-  animation-play-state: paused;
-}
 @keyframes top-banner-scroll {
   to {
     transform: translateX(-50%);
@@ -681,8 +651,7 @@
     white-space: normal;
   }
   .top-banner-group + .top-banner-group,
-  .top-banner-phrase + .top-banner-phrase,
-  .top-banner-toggle {
+  .top-banner-phrase + .top-banner-phrase {
     display: none;
   }
 }

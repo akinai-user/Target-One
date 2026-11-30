@@ -62,20 +62,6 @@
   };
   const startMotion = () => {
     setupStatement();
-    const banner = document.querySelector('.top-banner');
-    const bannerToggle = banner?.querySelector('.top-banner-toggle');
-    if (bannerToggle) {
-      bannerToggle.hidden = false;
-      bannerToggle.addEventListener('click', () => {
-        const paused = banner.classList.toggle('is-paused');
-        bannerToggle.setAttribute('aria-pressed', String(paused));
-        bannerToggle.setAttribute(
-          'aria-label',
-          paused ? '文字の流れを再生' : '文字の流れを一時停止',
-        );
-        bannerToggle.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
-      });
-    }
     if (!('IntersectionObserver' in window)) return;
 
     const pending = new Set();
