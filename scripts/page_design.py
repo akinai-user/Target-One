@@ -90,7 +90,7 @@ class PageDesign:
         def consultation_heading(match):
             section = match[0]
             return re.sub(r'(<h2>)まずは無料相談から(</h2>)',
-                          r'\1まずは<span class="cta-accent">無料相談</span>から\2', section)
+                          r'\1<span class="cta-accent">無料相談</span>に申し込む\2', section)
 
         return re.sub(r'<section\b[^>]*class="section navy final-cta top-dark"[^>]*>.*?</section>',
                       consultation_heading, source, flags=re.S)
@@ -135,7 +135,7 @@ class PageDesign:
         source = (self.root / 'content/guide-main.html').read_text()
         blocks = {
             'hero': components.hero(**config, actions=components.buttons('詳しく見る ↓', '#section-2', white=True), guide=True),
-            'services': components.services(), 'contact': components.contact(), 'company': components.company(),
+            'services': components.services(), 'contact': components.contact(),
         }
         for name, block in blocks.items():
             source = source.replace(f'<!-- component:{name} -->', block)
@@ -152,7 +152,7 @@ class PageDesign:
         blocks = {
             'hero': components.hero(**config, actions=components.buttons('詳しく見る ↓', '#section-2', white=True), guide=True),
             'buttons': components.buttons(),
-            'services': components.services(), 'contact': components.contact(), 'company': components.company(),
+            'services': components.services(), 'contact': components.contact(),
         }
         for name, block in blocks.items():
             source = source.replace(f'<!-- component:{name} -->', block)
@@ -170,7 +170,7 @@ class PageDesign:
         blocks = {
             'hero': components.hero(**config, guide=True),
             'buttons': components.buttons(),
-            'services': components.services(), 'contact': components.contact(), 'company': components.company(),
+            'services': components.services(), 'contact': components.contact(),
         }
         for name, block in blocks.items():
             source = source.replace(f'<!-- component:{name} -->', block)
@@ -324,6 +324,3 @@ class PageDesign:
 
     def common(self):
         return components.services()
-
-    def company_link(self):
-        return components.company()

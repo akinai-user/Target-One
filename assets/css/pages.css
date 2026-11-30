@@ -1647,26 +1647,6 @@
 }
 .sub-page:not(.page-guide, .page-service-intro, .page-feature-url)
   main
-  .section:not(
-    .reading-section,
-    .solution-section,
-    .final-cta,
-    .shared-service,
-    .shared-contact,
-    .shared-invitation
-  )
-  > .container
-  > h2::after {
-  content: '';
-  display: block;
-  width: 44px;
-  height: 3px;
-  margin: 16px auto 0;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #0750ff, #19d7ef);
-}
-.sub-page:not(.page-guide, .page-service-intro, .page-feature-url)
-  main
   .cards:not(.term-cards, .step-cards)
   > .card:not(:has(.card-photo)) {
   background:

@@ -84,16 +84,9 @@ def services():
 
 def contact():
     return ('<section class="section shared-contact top-dark"><div class="container">'
-            '<h2>まずは<span class="cta-accent">無料相談</span>から</h2>'
+            '<h2><span class="cta-accent">無料相談</span>に申し込む</h2>'
             '<p>商圏・業種に応じた具体的なご提案をお伝えします。<br>お問い合わせには24時間以内に対応します。</p>'
             + buttons()
             + '<p class="shared-contact-address"><span>お電話：<a href="tel:05017802231">050-1780-2231</a></span>'
             '　<span>メール：<a href="mailto:info@target-one.net">info@target-one.net</a></span></p>'
             '</div></section>')
-
-
-def company():
-    return ('<div class="shared-company"><div class="container">'
-            '<h2><span class="shared-phrase">Target-Oneを運営する</span><span class="shared-phrase">会社について</span></h2>'
-            '<a class="top-link" href="/company/">運営会社を見る <span aria-hidden="true">→</span></a>'
-            '</div></div>')

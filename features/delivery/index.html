@@ -50,6 +50,12 @@
             {
               "@type": "ListItem",
               "position": 2,
+              "name": "サービス紹介",
+              "item": "https://target-one.net/service/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
               "name": "配信面（GDN・YouTube）",
               "item": "https://target-one.net/features/delivery/"
             }
@@ -66,10 +72,12 @@
     <link rel="stylesheet" href="/assets/css/top.css" />
     <link rel="stylesheet" href="/assets/css/pages.css" />
     <link rel="stylesheet" href="/assets/css/top-motion.css" />
+    <link rel="stylesheet" href="/assets/css/guide.css" />
     <link rel="stylesheet" href="/assets/css/sub-components.css" />
     <script src="/assets/js/top-motion.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/feature-delivery.css" />
   </head>
-  <body class="top-page sub-page page-service">
+  <body class="top-page sub-page page-service page-feature-delivery">
     <a class="skip" href="#main">本文へ移動</a>
     <header class="header top-header">
       <div class="header-inner">
@@ -147,19 +155,23 @@
         </div>
       </div>
     </header>
-    <main id="main">
-      <section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+    <main id="main" class="guide-main delivery-main">
+      <section class="shared-hero top-dark guide-hero guide-blue" aria-labelledby="guide-title">
         <div class="container">
           <nav class="breadcrumb" aria-label="パンくずリスト">
-            <a class="" href="/">TOP</a><span>›</span
+            <a href="/">TOP</a><span aria-hidden="true">›</span><a href="/service/">サービス紹介</a
+            ><span aria-hidden="true">›</span
             ><span aria-current="page">配信面（GDN・YouTube）</span>
           </nav>
           <p class="shared-hero-eyebrow">FEATURES</p>
-          <div class="shared-hero-copy page-hero-copy">
-            <h1 id="page-title">
-              <span class="shared-hero-title-accent"
-                >配信面：GDN・YouTubeでWebサイト・アプリに配信</span
-              >
+          <div class="shared-hero-copy guide-hero-copy">
+            <h1 id="guide-title">
+              <span class="delivery-hero-label guide-phrase"
+                ><span class="shared-hero-title-accent">配信面</span
+                ><span class="delivery-hero-separator">：</span></span
+              ><span class="guide-phrase">GDN・YouTubeで</span
+              ><span class="guide-phrase">Webサイト・</span
+              ><span class="guide-phrase">アプリに配信</span>
             </h1>
             <p class="shared-hero-lead">
               Googleディスプレイネットワーク（GDN）とYouTubeを通じて、ニュースサイトやアプリなど幅広い配信面に広告を配信します。
@@ -167,83 +179,121 @@
           </div>
         </div>
       </section>
-      <section
-        class="section wire-section"
-        id="section-1"
-        data-wire-section="カード一覧：広告が表示される場所"
-      >
+      <section class="section delivery-placements" aria-labelledby="delivery-placements-title">
         <div class="container">
-          <h2>広告が表示される場所</h2>
-          <div class="cards cols-3">
-            <article class="card sub-card" data-category="">
-              <span class="card-index">01</span>
-              <h3>ニュース・情報サイト</h3>
-              <p>ニュースサイトやブログなど、ユーザーが情報を集めている場面で表示されます。</p>
-            </article>
-            <article class="card sub-card" data-category="">
-              <span class="card-index">02</span>
-              <h3>アプリ</h3>
-              <p>スマートフォンのアプリ内の広告枠にも表示されます。</p>
-            </article>
-            <article class="card sub-card" data-category="">
-              <div class="card-heading">
-                <img
-                  src="/assets/images/top/solution-delivery.webp"
-                  alt=""
-                  width="196"
-                  height="98"
-                  class="card-icon"
-                  loading="lazy"
-                  decoding="async"
-                /><span class="card-index">03</span>
-                <h3>YouTube</h3>
+          <h2 id="delivery-placements-title">広告が表示される場所</h2>
+          <div class="delivery-grid">
+            <article class="delivery-card">
+              <img
+                src="/assets/images/features/delivery/news.png"
+                alt="ニュースサイトの記事内に表示されるバナー広告のイメージ"
+                width="402"
+                height="603"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="delivery-card-copy">
+                <h3>
+                  <span class="delivery-phrase">ニュース・</span
+                  ><span class="delivery-phrase">情報サイト</span>
+                </h3>
+                <p>
+                  <span class="delivery-phrase">ニュースサイトや</span
+                  ><span class="delivery-phrase">ブログなど、</span
+                  ><span class="delivery-phrase">ユーザーが</span
+                  ><span class="delivery-phrase">情報を集めている</span
+                  ><span class="delivery-phrase">場面で</span
+                  ><span class="delivery-phrase">表示されます。</span>
+                </p>
               </div>
-              <p>動画の再生前や再生中に、動画広告として表示されます。</p>
+            </article>
+            <article class="delivery-card">
+              <img
+                src="/assets/images/features/delivery/app.png"
+                alt="スマートフォンのグルメアプリ内に表示されるバナー広告のイメージ"
+                width="402"
+                height="603"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="delivery-card-copy">
+                <h3>アプリ</h3>
+                <p>
+                  <span class="delivery-phrase">スマートフォンの</span
+                  ><span class="delivery-phrase">アプリ内の</span
+                  ><span class="delivery-phrase">広告枠にも</span
+                  ><span class="delivery-phrase">表示されます。</span>
+                </p>
+              </div>
+            </article>
+            <article class="delivery-card">
+              <img
+                src="/assets/images/features/delivery/youtube.png"
+                alt="YouTubeの動画再生画面に表示される広告のイメージ"
+                width="402"
+                height="604"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="delivery-card-copy">
+                <h3>YouTube</h3>
+                <p>
+                  <span class="delivery-phrase">動画の再生前や</span
+                  ><span class="delivery-phrase">再生中に、</span
+                  ><span class="delivery-phrase">動画広告として</span
+                  ><span class="delivery-phrase">表示されます。</span>
+                </p>
+              </div>
             </article>
           </div>
+          <p class="delivery-note">
+            ※画像はイメージです。実際の広告掲載面や表示形式とは異なる場合があります。
+          </p>
         </div>
       </section>
-      <section class="section wire-section pale" id="section-2" data-wire-section="表：広告の形式">
+      <section class="section delivery-formats" aria-labelledby="delivery-formats-title">
         <div class="container">
-          <h2>広告の形式</h2>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
-            <table>
+          <h2 id="delivery-formats-title">広告の形式</h2>
+          <div class="delivery-table-wrap">
+            <table class="delivery-table" aria-labelledby="delivery-formats-title">
+              <colgroup>
+                <col class="delivery-format-col" />
+                <col class="delivery-size-col" />
+                <col />
+              </colgroup>
               <thead>
                 <tr>
                   <th scope="col">形式</th>
-                  <th scope="col">サイズ・長さ</th>
-                  <th scope="col">向いている訴求</th>
+                  <th scope="col">
+                    <span class="delivery-phrase">サイズ・</span
+                    ><span class="delivery-phrase">長さ</span>
+                  </th>
+                  <th scope="col">
+                    <span class="delivery-phrase">向いている</span
+                    ><span class="delivery-phrase">訴求</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row">バナー（静止画）</th>
-                  <td>正方形・横長</td>
+                  <th scope="row">バナー<span class="guide-phrase">（静止画）</span></th>
+                  <td>
+                    <span class="delivery-phrase">正方形・</span
+                    ><span class="delivery-phrase">横長</span>
+                  </td>
                   <td>独自の強み、価格、キャンペーンなど、ひと目で伝えたい内容</td>
                 </tr>
                 <tr>
                   <th scope="row">動画</th>
-                  <td>15〜30秒</td>
+                  <td><span class="delivery-phrase">15〜30秒</span></td>
                   <td>体験の様子や雰囲気など、映像で伝えたい内容</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="">広告素材がない場合も、クリエイティブ制作でご用意できます。</p>
-        </div>
-      </section>
-      <section
-        class="section wire-section final-cta wire-final-cta shared-invitation"
-        id="section-3"
-        data-wire-section="最終CTA（ハードルを下げる一言）"
-      >
-        <div class="container">
-          <h2>まずは、競合の状況を一緒に見てみませんか</h2>
-          <p class="">
-            無料相談では、御社の商圏と競合サイトをもとに、指定するURLの候補をお出しします。相談だけで終わっても構いません。
+          <p class="delivery-format-note">
+            広告素材がない場合も、クリエイティブ制作でご用意できます。
           </p>
-          <a class="top-button top-button-orange" href="/contact/">無料相談を申し込む</a
-          ><a class="top-button top-button-outline" href="/request/">資料請求</a>
         </div>
       </section>
       <section class="section shared-service">
@@ -296,7 +346,7 @@
       </section>
       <section class="section shared-contact top-dark">
         <div class="container">
-          <h2>まずは<span class="cta-accent">無料相談</span>から</h2>
+          <h2><span class="cta-accent">無料相談</span>に申し込む</h2>
           <p>
             商圏・業種に応じた具体的なご提案をお伝えします。<br />お問い合わせには24時間以内に対応します。
           </p>
@@ -310,15 +360,6 @@
           </p>
         </div>
       </section>
-      <div class="shared-company">
-        <div class="container">
-          <h2>
-            <span class="shared-phrase">Target-Oneを運営する</span
-            ><span class="shared-phrase">会社について</span>
-          </h2>
-          <a class="top-link" href="/company/">運営会社を見る <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
     </main>
     <footer class="top-footer">
       <div class="top-container">
