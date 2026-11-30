@@ -182,7 +182,12 @@ def writepage(p,body=None):
  path=p['path'];title=p['title']+' | Target-One';url='https://target-one.net'+path
  # The completed TOP is maintained in index.html with its own stylesheet.
  # Preserve it when regenerating the wireframe-based lower pages.
- if path=='/' and (R/'index.html').exists() and 'class="top-page"' in (R/'index.html').read_text():return
+ if path=='/' and (R/'index.html').exists() and 'class="top-page"' in (R/'index.html').read_text():
+  top=(R/'index.html').read_text()
+  contact=(R/'content/top-contact.html').read_text().strip()
+  top=re.sub(r'<section class="top-contact\b[^>]*>.*?</section>',lambda match:contact,top,count=1,flags=re.S)
+  (R/'index.html').write_text(top)
+  return
  body=body if body is not None else home(p) if path=='/' else subhero(p)+''.join(render_section(s,p,i) for i,s in enumerate(p['sections']) if i>0)+design.common()+(cta() if path!='/contact/' else '')
  if path=='/guide/':
   body=design.guide()

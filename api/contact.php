@@ -59,6 +59,7 @@ function value(string $key): string
     return is_string($v) ? trim($v) : '';
 }
 $type = value('form_type');
+$compactConsultation = $type === '無料相談' && value('form_layout') === 'consultation-v2';
 if (!in_array($type, ['無料相談', '資料請求'], true)) {
     respond(422, ['message' => 'お問い合わせ種別をご確認ください。']);
 }
@@ -80,11 +81,17 @@ $industries = [
     'その他',
 ];
 $selected = $_POST['industry'] ?? [];
-if (!is_array($selected) || !$selected || array_diff($selected, $industries)) {
+if (
+    !$compactConsultation &&
+    (!is_array($selected) || !$selected || array_diff($selected, $industries))
+) {
     respond(422, ['message' => '業種を選択してください。']);
 }
 if ($type === '無料相談') {
-    foreach (['phone', 'url', 'consultation', 'area', 'advertising'] as $key) {
+    $requiredFields = $compactConsultation
+        ? ['phone', 'url', 'consultation']
+        : ['phone', 'url', 'consultation', 'area', 'advertising'];
+    foreach ($requiredFields as $key) {
         if (value($key) === '') {
             respond(422, ['message' => '相談内容の必須項目をご確認ください。']);
         }
@@ -97,10 +104,18 @@ if ($type === '無料相談') {
     }
     if (
         !in_array(value('consultation'), ['無料オンライン相談希望', '無料電話相談希望'], true) ||
-        !in_array(value('area'), ['店舗半径', 'エリア限定', '相談したい'], true) ||
-        !in_array(value('advertising'), ['あり', 'なし'], true)
+        (!$compactConsultation &&
+            (!in_array(value('area'), ['店舗半径', 'エリア限定', '相談したい'], true) ||
+                !in_array(value('advertising'), ['あり', 'なし'], true)))
     ) {
         respond(422, ['message' => '選択内容をご確認ください。']);
+    }
+    if (
+        $compactConsultation &&
+        (!preg_match('/^\+?[0-9()\s-]+$/', value('phone')) ||
+            !preg_match('/^[0-9]{10,15}$/', preg_replace('/\D/', '', value('phone'))))
+    ) {
+        respond(422, ['message' => '電話番号をご確認ください。']);
     }
     $holidays = json_decode(file_get_contents(__DIR__ . '/holidays.json'), true);
     $minimum = new DateTimeImmutable('today', new DateTimeZone('Asia/Tokyo'));
@@ -114,10 +129,11 @@ if ($type === '無料相談') {
             $count++;
         }
     }
-    for ($i = 1; $i <= 5; $i++) {
+    $selectedDates = [];
+    for ($i = 1; $i <= ($compactConsultation ? 3 : 5); $i++) {
         $day = value('date' . $i);
         $time = value('time' . $i);
-        if ($i > 3 && $day === '' && $time === '') {
+        if ($i > ($compactConsultation ? 2 : 3) && $day === '' && $time === '') {
             continue;
         }
         $date = DateTimeImmutable::createFromFormat('!Y-m-d', $day, new DateTimeZone('Asia/Tokyo'));
@@ -127,12 +143,24 @@ if ($type === '無料相談') {
             $date < $minimum ||
             (int) $date->format('N') > 5 ||
             in_array($day, $holidays, true) ||
-            !in_array($time, ['10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00'], true)
+            ($compactConsultation
+                ? !preg_match('/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/', $time)
+                : !in_array(
+                    $time,
+                    ['10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00'],
+                    true,
+                ))
         ) {
             respond(422, [
-                'message' => '希望日は3営業日以降の平日と、選択肢にある時間をご指定ください。',
+                'message' => $compactConsultation
+                    ? '希望日は3営業日以降の平日と、正しい時刻（00:00〜23:59）をご指定ください。'
+                    : '希望日は3営業日以降の平日と、選択肢にある時間をご指定ください。',
             ]);
         }
+        if ($compactConsultation && in_array($day . ' ' . $time, $selectedDates, true)) {
+            respond(422, ['message' => '各希望には異なる日時をご選択ください。']);
+        }
+        $selectedDates[] = $day . ' ' . $time;
     }
 }
 $labels = [
@@ -155,6 +183,14 @@ for ($i = 1; $i <= 5; $i++) {
     $labels['time' . $i] = '第' . $i . '希望時間';
 }
 $body = 'Target-One サイトからの' . $type . "\n\n";
+if ($compactConsultation) {
+    unset($labels['industry'], $labels['area'], $labels['advertising']);
+    foreach ([4, 5] as $i) {
+        unset($labels['date' . $i], $labels['time' . $i]);
+    }
+    $labels['company'] = '会社/個人/団体名';
+    $labels['message'] = 'ご質問・ご要望・お困りごと';
+}
 foreach ($labels as $key => $label) {
     $text = $key === 'industry' ? implode('、', $selected) : value($key);
     if (strlen($text) > 12000) {
@@ -174,6 +210,27 @@ $subject = '=?UTF-8?B?' . base64_encode('【Target-One】' . $type) . '?=';
 if (!mail($config['recipient'], $subject, $body, $headers)) {
     respond(502, ['message' => 'メールを送信できませんでした。お電話にてお問い合わせください。']);
 }
+$receiptSent = false;
+if ($compactConsultation) {
+    $receiptSubject =
+        '=?UTF-8?B?' . base64_encode('【Target-One】無料相談のお申し込みを受け付けました') . '?=';
+    $receiptBody =
+        value('company') .
+        "\n" .
+        value('name') .
+        " 様\n\n" .
+        "このたびは、Target-Oneの無料相談にお申し込みいただき、ありがとうございます。\n" .
+        "担当者より、お電話またはメールにて日時確定のご連絡をいたします。\n\n" .
+        "―― お申し込み内容 ――\n" .
+        $body .
+        "\nお問い合わせ：050-1780-2231\n" .
+        'Target-One（株式会社AKINAI プロジェクト「ヨコドリ」）';
+    $receiptSent = mail(value('email'), $receiptSubject, $receiptBody, [
+        'From' => $config['from'],
+        'Reply-To' => $config['recipient'],
+        'Content-Type' => 'text/plain; charset=UTF-8',
+    ]);
+}
 $_SESSION['last_submission'] = time();
 unset($_SESSION['token']);
-respond(200, ['success' => true]);
+respond(200, ['success' => true, 'receipt_sent' => $receiptSent]);

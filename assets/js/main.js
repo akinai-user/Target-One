@@ -251,7 +251,7 @@ for (let i = 1; i <= 5; i++) {
   labels[`date${i}`] = `第${i}希望日`;
   labels[`time${i}`] = `第${i}希望時間`;
 }
-document.querySelectorAll('[data-contact]').forEach((form) => {
+document.querySelectorAll('[data-contact]:not([data-inline-contact])').forEach((form) => {
   const industries = [...form.querySelectorAll('input[name="industry[]"]')];
   function validateIndustries() {
     industries[0]?.setCustomValidity(

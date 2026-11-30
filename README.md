@@ -83,6 +83,8 @@ python3 scripts/check.py
 
 `/features/delivery/` の本文は `content/feature-delivery-main.html`、ヒーローは `content/feature-delivery-hero.json`、配信面カードと広告形式表は `assets/css/feature-delivery.css` で管理します。端末図版は支給された透過PNGを配置した `assets/images/features/delivery/` を使用し、文字組みと共通パーツは `/guide/` と共有します。
 
+TOPの申し込みフォームは `content/top-contact.html`、専用スタイルは `assets/css/top-contact.css`、入力・確認・完了の画面切替は `assets/js/top-contact.js` で管理します。`python3 scripts/build.py` は完成済みTOPを保持しつつ、このフォーム部分を更新します。第1・第2希望が必須、第3希望が任意です。時間は00:00〜23:59を1分単位で指定でき、各項目のエラーと日時の重複を検証します。確認から入力へ戻っても内容を保持し、送信成功時は同じページ内で完了表示へ切り替えます。TOP用の `form_layout=consultation-v2` をAPIでも検証し、運営者への通知後に受付メールを返します。受付メールの送信失敗時には完了画面でその旨を案内します。実送信は従来の設定で停止中です。`?contact-preview=confirm#contact` と `?contact-preview=complete#contact` で、サンプル内容の確認画面・完了表示を直接確認できます。このプレビューでは設定にかかわらず実送信・メール配信・コンバージョン計測は行いません。Excel内のスプレッドシート連携・reCAPTCHA v3は、この画面デザイン対応には含めていません。
+
 ## 確認済み・未確認事項
 
 - 59ページについて、内部リンク・画像・CSS/JS参照・ページ内アンカー・h1が1つであること・title/description・JSON-LD構文を検査済み。
