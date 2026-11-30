@@ -595,18 +595,96 @@
   line-height: 1.55;
 }
 .top-banner {
-  text-align: center;
-  padding: clamp(70px, calc(var(--top-unit) * 6), 100px) 0;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(54px, 6vw, 88px) 0;
   background-color: #00409b;
   background-blend-mode: screen;
 }
-.top-page .top-banner h2 {
-  font-size: clamp(28px, calc(var(--top-unit) * 3.5), 40px);
-  margin: 0;
-  letter-spacing: -0.025em;
+.top-banner-window {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }
-.top-banner h2 span {
+.top-page .top-banner h2 {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(28px, 3.5vw, 52px);
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -0.035em;
+  animation: top-banner-scroll 90s linear infinite;
+}
+.top-banner-group {
+  display: flex;
+  flex-shrink: 0;
+}
+.top-banner-phrase {
+  flex-shrink: 0;
+  padding-right: 1.5em;
+  white-space: nowrap;
+}
+.top-banner-phrase em {
   color: #99efff;
+  font-style: normal;
+}
+.top-banner-toggle {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #ffffff59;
+  border-radius: 50%;
+  background: #00295c80;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+}
+.top-banner-toggle[hidden] {
+  display: none;
+}
+.top-banner-toggle:hover {
+  background: #ffffff26;
+}
+.top-banner-toggle:focus-visible {
+  outline: 2px solid #99efff;
+  outline-offset: 4px;
+}
+.top-banner.is-paused .top-banner-track {
+  animation-play-state: paused;
+}
+@keyframes top-banner-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .top-page .top-banner h2 {
+    width: auto;
+    padding-inline: 6%;
+    animation: none;
+    text-align: center;
+  }
+  .top-banner-group {
+    display: block;
+  }
+  .top-banner-phrase {
+    padding: 0;
+    white-space: normal;
+  }
+  .top-banner-group + .top-banner-group,
+  .top-banner-phrase + .top-banner-phrase,
+  .top-banner-toggle {
+    display: none;
+  }
 }
 .top-comparison {
   background: linear-gradient(115deg, #f4f8ff, #f1f7ff);
