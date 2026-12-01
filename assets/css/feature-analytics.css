@@ -1,0 +1,158 @@
+/* /features/analytics/ — measurement metrics, quality and dashboard preview. */
+.page-feature-analytics .analytics-metrics {
+  background: #e8f5ff url('../images/top/light-background.webp') center / 100% 100% no-repeat;
+}
+.page-feature-analytics .analytics-metrics > .container {
+  max-width: 1080px;
+}
+.page-feature-analytics .analytics-table-wrap {
+  overflow: hidden;
+  border: 1px solid #cbdff9;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 22px #164a8617;
+}
+.page-feature-analytics .analytics-main .analytics-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--guide-body);
+  line-height: 1.8;
+}
+.page-feature-analytics .analytics-metric-col {
+  width: 36%;
+}
+.page-feature-analytics .analytics-main .analytics-table :is(th, td) {
+  padding: 17px 30px;
+  border: 0;
+  border-right: 1px solid #d8e6f7;
+  border-bottom: 1px solid #d8e6f7;
+  text-align: left;
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+.page-feature-analytics .analytics-table thead {
+  background:
+    linear-gradient(135deg, transparent 90%, #0951cf 90.2%, #0b3370 94%, transparent 94.2%),
+    linear-gradient(#0c4d9c, #032451);
+}
+.page-feature-analytics .analytics-main .analytics-table thead th {
+  color: #fff;
+  background: transparent;
+  font-size: var(--guide-card-title);
+  font-weight: 800;
+  border-right-color: #7699c8;
+}
+.page-feature-analytics .analytics-main .analytics-table tbody th {
+  color: #072653;
+  background: #edf4fc;
+  font-size: var(--guide-card-title);
+  font-weight: 800;
+}
+.page-feature-analytics .analytics-table td {
+  color: #080f2c;
+  background: #fff;
+}
+.page-feature-analytics .analytics-main .analytics-table tr > :last-child {
+  border-right: 0;
+}
+.page-feature-analytics .analytics-main .analytics-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.page-feature-analytics .analytics-main .analytics-quality h2 {
+  font-size: clamp(30px, 3.5vw, 48px);
+  margin-bottom: 24px;
+}
+.page-feature-analytics .analytics-main .analytics-quality p {
+  max-width: 1100px;
+  font-weight: 700;
+}
+.page-feature-analytics .analytics-main .analytics-quality p + p {
+  margin-top: 12px;
+}
+.page-feature-analytics .analytics-dashboard {
+  background: #eef3fd;
+}
+.page-feature-analytics .analytics-dashboard-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 54px;
+}
+.page-feature-analytics .analytics-main .analytics-dashboard h2 {
+  text-align: left;
+  font-size: clamp(24px, 2.25vw, 32px);
+  margin-bottom: 24px;
+}
+.page-feature-analytics .analytics-dashboard-layout > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 767px) {
+  .page-feature-analytics .guide-main .container {
+    width: calc(100% - 36px);
+  }
+  .page-feature-analytics .analytics-hero-label {
+    display: block;
+    margin-bottom: 8px;
+  }
+  .page-feature-analytics .analytics-hero-separator {
+    display: none;
+  }
+  .page-feature-analytics .analytics-metric-col {
+    width: 42%;
+  }
+  .page-feature-analytics .analytics-main .analytics-table :is(th, td) {
+    padding: 16px 12px;
+    font-size: 14px;
+  }
+  .page-feature-analytics .analytics-dashboard-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .page-feature-analytics .analytics-main .analytics-dashboard h2 {
+    text-align: center;
+  }
+  .page-feature-analytics .analytics-dashboard-layout > img {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+}
+
+/* Keep Japanese phrases together, with a safe fallback for narrow cells. */
+.page-feature-analytics .analytics-phrase {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+.page-feature-analytics .analytics-main :is(h1, h2, p, th, td) {
+  word-break: normal;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+.page-feature-analytics .shared-hero h1,
+.page-feature-analytics .analytics-quality h2 {
+  text-wrap: balance;
+}
+.page-feature-analytics .analytics-hero-label,
+.page-feature-analytics .analytics-hero-message {
+  display: inline-block;
+  max-width: 100%;
+}
+.page-feature-analytics .analytics-dashboard-copy {
+  min-width: 0;
+}
+@media (min-width: 768px) and (max-width: 979px) {
+  .page-feature-analytics .analytics-dashboard-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .page-feature-analytics .analytics-dashboard-layout > img {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+}

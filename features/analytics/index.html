@@ -50,6 +50,12 @@
             {
               "@type": "ListItem",
               "position": 2,
+              "name": "サービス紹介",
+              "item": "https://target-one.net/service/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
               "name": "効果測定・レポート",
               "item": "https://target-one.net/features/analytics/"
             }
@@ -66,10 +72,12 @@
     <link rel="stylesheet" href="/assets/css/top.css" />
     <link rel="stylesheet" href="/assets/css/pages.css" />
     <link rel="stylesheet" href="/assets/css/top-motion.css" />
+    <link rel="stylesheet" href="/assets/css/guide.css" />
     <link rel="stylesheet" href="/assets/css/sub-components.css" />
     <script src="/assets/js/top-motion.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/feature-analytics.css" />
   </head>
-  <body class="top-page sub-page page-service">
+  <body class="top-page sub-page page-service page-feature-analytics">
     <a class="skip" href="#main">本文へ移動</a>
     <header class="header top-header">
       <div class="header-inner">
@@ -147,31 +155,48 @@
         </div>
       </div>
     </header>
-    <main id="main">
-      <section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+    <main id="main" class="guide-main analytics-main">
+      <section class="shared-hero top-dark guide-hero guide-blue" aria-labelledby="guide-title">
         <div class="container">
           <nav class="breadcrumb" aria-label="パンくずリスト">
-            <a class="" href="/">TOP</a><span>›</span
-            ><span aria-current="page">効果測定・レポート</span>
+            <a href="/">TOP</a><span aria-hidden="true">›</span><a href="/service/">サービス紹介</a
+            ><span aria-hidden="true">›</span><span aria-current="page">効果測定・レポート</span>
           </nav>
           <p class="shared-hero-eyebrow">FEATURES</p>
-          <div class="shared-hero-copy page-hero-copy">
-            <h1 id="page-title">
-              <span class="shared-hero-title-accent"
-                >効果測定・レポート：クリックの先の「質」まで評価</span
+          <div class="shared-hero-copy guide-hero-copy">
+            <h1 id="guide-title">
+              <span class="analytics-hero-label"
+                ><span class="shared-hero-title-accent">効果測定・レポート</span
+                ><span class="analytics-hero-separator">：</span></span
+              ><span class="analytics-hero-message"
+                ><span class="analytics-phrase">クリックの先の</span
+                ><span class="analytics-phrase">「質」まで評価</span></span
               >
             </h1>
             <p class="shared-hero-lead">
-              クリック数だけでなく、滞在時間・スクロール率・有効訪問・到達を計測し、訪問の「質」で広告を評価します。結果はダッシュボードで随時確認できます。
+              <span class="analytics-phrase">クリック数だけでなく、</span
+              ><span class="analytics-phrase">滞在時間・スクロール率・</span
+              ><span class="analytics-phrase">有効訪問・到達を計測し、</span
+              ><span class="analytics-phrase">訪問の「質」で広告を評価します。</span
+              ><span class="analytics-phrase">結果はダッシュボードで</span
+              ><span class="analytics-phrase">随時確認できます。</span>
             </p>
           </div>
         </div>
       </section>
-      <section class="section wire-section" id="section-1" data-wire-section="表：計測する指標">
+      <section
+        id="section-1"
+        class="section analytics-metrics"
+        aria-labelledby="analytics-metrics-title"
+      >
         <div class="container">
-          <h2>計測する指標</h2>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
-            <table>
+          <h2 id="analytics-metrics-title">計測する指標</h2>
+          <div class="analytics-table-wrap">
+            <table class="analytics-table" aria-labelledby="analytics-metrics-title">
+              <colgroup>
+                <col class="analytics-metric-col" />
+                <col />
+              </colgroup>
               <thead>
                 <tr>
                   <th scope="col">指標</th>
@@ -181,23 +206,49 @@
               <tbody>
                 <tr>
                   <th scope="row">滞在時間</th>
-                  <td>広告から来た人が、ページをしっかり読んでいるか</td>
+                  <td>
+                    <span class="analytics-phrase">広告から来た人が、</span
+                    ><span class="analytics-phrase">ページをしっかり</span
+                    ><span class="analytics-phrase">読んでいるか</span>
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">スクロール率</th>
-                  <td>ページのどこまで読まれたか</td>
+                  <td>
+                    <span class="analytics-phrase">ページのどこまで</span
+                    ><span class="analytics-phrase">読まれたか</span>
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">有効訪問</th>
-                  <td>一定時間以上の滞在など、関心を持って見た訪問の数</td>
+                  <td>
+                    <span class="analytics-phrase">一定時間以上の</span
+                    ><span class="analytics-phrase">滞在など、</span
+                    ><span class="analytics-phrase">関心を持って見た</span
+                    ><span class="analytics-phrase">訪問の数</span>
+                  </td>
                 </tr>
                 <tr>
-                  <th scope="row">主要ページへの到達</th>
-                  <td>料金ページやお問い合わせページまで進んだか</td>
+                  <th scope="row">
+                    <span class="analytics-phrase">主要ページ</span
+                    ><span class="analytics-phrase">への到達</span>
+                  </th>
+                  <td>
+                    <span class="analytics-phrase">料金ページや</span
+                    ><span class="analytics-phrase">お問い合わせ</span
+                    ><span class="analytics-phrase">ページまで進んだか</span>
+                  </td>
                 </tr>
                 <tr>
-                  <th scope="row">予約・問い合わせへの遷移</th>
-                  <td>成果に直結する行動につながったか</td>
+                  <th scope="row">
+                    <span class="analytics-phrase">予約・</span
+                    ><span class="analytics-phrase">問い合わせ</span
+                    ><span class="analytics-phrase">への遷移</span>
+                  </th>
+                  <td>
+                    <span class="analytics-phrase">成果に直結する</span
+                    ><span class="analytics-phrase">行動につながったか</span>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -205,43 +256,55 @@
         </div>
       </section>
       <section
-        class="section wire-section navy solution-section top-dark"
         id="section-2"
-        data-wire-section="解決策（一言で言い切る）"
+        class="section guide-statement top-dark analytics-quality"
+        aria-labelledby="analytics-quality-title"
       >
         <div class="container">
-          <h2>なぜ「質」で評価するのか</h2>
-          <p class="">
-            クリック数だけを追うと、すぐに離脱する訪問が増えても気づけません。関心を持ってページを見たかを計測し、成果につながる配信に予算を寄せていきます。
+          <h2 id="analytics-quality-title">
+            <span class="analytics-phrase">なぜ「質」で</span
+            ><span class="analytics-phrase">評価するのか</span>
+          </h2>
+          <p>
+            <span class="analytics-phrase">クリック数だけを追うと、</span
+            ><span class="analytics-phrase">すぐに離脱する訪問が</span
+            ><span class="analytics-phrase">増えても気づけません。</span>
+          </p>
+          <p>
+            <span class="analytics-phrase">関心を持って</span
+            ><span class="analytics-phrase">ページを見たかを計測し、</span
+            ><span class="analytics-phrase">成果につながる配信に</span
+            ><span class="analytics-phrase">予算を寄せていきます。</span>
           </p>
         </div>
       </section>
       <section
-        class="section wire-section image-section"
         id="section-3"
-        data-wire-section="使用イメージ"
+        class="section analytics-dashboard"
+        aria-labelledby="analytics-dashboard-title"
       >
-        <div class="container image-layout">
-          <div class="image-section-copy">
-            <h2>ダッシュボード（イメージ）</h2>
-            <p class="">
-              配信の結果は随時更新されます。伴走強化プラン以上では、月1回の改善レポートもお届けします。
+        <div class="container analytics-dashboard-layout">
+          <div class="analytics-dashboard-copy">
+            <h2 id="analytics-dashboard-title">
+              <span class="analytics-phrase">ダッシュボード</span
+              ><span class="analytics-phrase">（イメージ）</span>
+            </h2>
+            <p>
+              <span class="analytics-phrase">配信の結果は</span
+              ><span class="analytics-phrase">随時更新されます。</span
+              ><span class="analytics-phrase">伴走強化プラン以上では、</span
+              ><span class="analytics-phrase">月1回の改善レポートも</span
+              ><span class="analytics-phrase">お届けします。</span>
             </p>
           </div>
-          <div class="image-section-media">
-            <figure>
-              <img
-                src="/assets/images/M04.webp"
-                alt="製品画面のイメージ （訪問の質（イメージ）：指標3つ＋一覧）"
-                width="960"
-                height="600"
-                class=""
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>※掲載画像はイメージです。</figcaption>
-            </figure>
-          </div>
+          <img
+            src="/assets/images/features/analytics/dashboard.png"
+            alt="訪問の質を確認するダッシュボードのイメージ。平均滞在時間、スクロール率、主要ページ到達率と推移グラフを表示。"
+            width="770"
+            height="520"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </section>
       <section class="section shared-service">

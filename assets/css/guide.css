@@ -4,7 +4,8 @@
   .page-service-intro,
   .page-feature-url,
   .page-feature-area,
-  .page-feature-delivery
+  .page-feature-delivery,
+  .page-feature-analytics
 ) {
   --guide-scale: min(1vw, 14.58px);
   --guide-heading: clamp(26px, 2.55vw, 34px);
@@ -12,7 +13,14 @@
   --guide-body: clamp(15px, 1.2vw, 17px);
   --guide-section-space: clamp(56px, 6vw, 88px);
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-main {
   color: #080f2c;
   font-size: var(--guide-body);
@@ -22,12 +30,26 @@
   word-break: normal;
   overflow-wrap: normal;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-main
   :is(p, h2, h3) {
   text-wrap: pretty;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-phrase {
   display: inline-block;
   max-width: 100%;
@@ -41,22 +63,50 @@
   .guide-mobile-break {
   display: none;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-main
   .container {
   width: min(1200px, calc(100% - 80px));
   max-width: none;
   margin-inline: auto;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-main
   .section {
   padding: var(--guide-section-space) 0;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-main
   h2,
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-main
   h2:not(:first-child) {
   margin: 0 0 32px;
@@ -66,7 +116,14 @@
   line-height: 1.45;
   letter-spacing: 0;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-main
   h3 {
   font-size: var(--guide-card-title);
@@ -74,32 +131,67 @@
   line-height: 1.5;
   margin: 0;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-main
   p {
   margin: 0;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-main
   p
   + p {
   margin-top: 18px;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-main
   :is(ul, ol) {
   list-style: none;
   padding: 0;
   margin: 0;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-main
   .buttons {
   justify-content: center;
   gap: 22px;
   margin: 32px 0 0;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-main
   .top-button {
   min-width: 240px;
@@ -108,14 +200,28 @@
   font-size: 17px;
   font-weight: 800;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-main
   .top-link {
   font-size: 16px;
   font-weight: 800;
   margin-top: 0;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-blue {
   position: relative;
   isolation: isolate;
@@ -208,14 +314,28 @@
   font-weight: 700;
   line-height: 1.7;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-main
   .guide-statement {
   padding: 56px 0;
   min-height: 0;
   text-align: center;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-statement
   h2 {
   color: #ff9700;
@@ -225,7 +345,14 @@
   text-shadow: 0 3px 3px #000b;
   margin-bottom: 22px;
 }
-:is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
+:is(
+    .page-guide,
+    .page-service-intro,
+    .page-feature-url,
+    .page-feature-area,
+    .page-feature-delivery,
+    .page-feature-analytics
+  )
   .guide-statement
   p {
   font-size: var(--guide-body);
@@ -858,7 +985,8 @@
       .page-service-intro,
       .page-feature-url,
       .page-feature-area,
-      .page-feature-delivery
+      .page-feature-delivery,
+      .page-feature-analytics
     )
     .guide-main
     .section {
@@ -869,7 +997,8 @@
       .page-service-intro,
       .page-feature-url,
       .page-feature-area,
-      .page-feature-delivery
+      .page-feature-delivery,
+      .page-feature-analytics
     )
     .guide-main
     h2,
@@ -878,7 +1007,8 @@
       .page-service-intro,
       .page-feature-url,
       .page-feature-area,
-      .page-feature-delivery
+      .page-feature-delivery,
+      .page-feature-analytics
     )
     .guide-main
     h2:not(:first-child) {
@@ -890,7 +1020,8 @@
       .page-service-intro,
       .page-feature-url,
       .page-feature-area,
-      .page-feature-delivery
+      .page-feature-delivery,
+      .page-feature-analytics
     )
     .guide-main
     h3 {
@@ -901,7 +1032,8 @@
       .page-service-intro,
       .page-feature-url,
       .page-feature-area,
-      .page-feature-delivery
+      .page-feature-delivery,
+      .page-feature-analytics
     )
     .guide-main
     .buttons {
@@ -913,7 +1045,8 @@
       .page-service-intro,
       .page-feature-url,
       .page-feature-area,
-      .page-feature-delivery
+      .page-feature-delivery,
+      .page-feature-analytics
     )
     .guide-main
     .top-button {
@@ -1076,7 +1209,8 @@
       .page-service-intro,
       .page-feature-url,
       .page-feature-area,
-      .page-feature-delivery
+      .page-feature-delivery,
+      .page-feature-analytics
     )
     .guide-statement
     p {
