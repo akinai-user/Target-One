@@ -322,7 +322,11 @@
   font-family: var(--top-font);
   font-variant-numeric: lining-nums tabular-nums;
   font-weight: 800;
-  letter-spacing: -0.045em;
+  /* Leave room for the glyph ink when clipping the gradient to the new numeral face. */
+  display: inline-block;
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
+  letter-spacing: 0;
 }
 .top-hero-stats strong {
   font-size: clamp(39px, calc(var(--top-unit) * 3.65), 44px);

@@ -107,6 +107,7 @@
             '.top-faq-list > details',
             '.top-future',
             '.sub-page .page-hero-copy',
+            '.sub-page .shared-hero-copy',
             '.sub-page .page-hero-visual',
             '.sub-page main > .section > .container > h2',
             '.sub-page main > .section > .container > .eyebrow',
@@ -118,16 +119,24 @@
             '.sub-page .shared-hero-media',
             '.sub-page main .image-section-copy',
             '.sub-page main .check',
-            '.page-guide .guide-hero-copy',
-            '.page-guide .guide-concern-grid > li',
-            '.page-guide .guide-benefit',
-            '.page-guide .guide-case',
-            '.page-guide .guide-step-grid > li',
+            '.sub-page .guide-concern-grid > li',
+            '.sub-page .guide-benefit',
+            '.sub-page .guide-case',
+            '.sub-page .guide-step-grid > li',
+            '.sub-page .guide-preview figure',
+            '.sub-page .delivery-card',
+            '.sub-page .analytics-table-wrap',
+            '.sub-page .area-table-wrap',
+            '.sub-page .url-table-wrap',
+            '.sub-page .delivery-table-wrap',
+            '.sub-page .analytics-dashboard-copy',
+            '.sub-page .analytics-dashboard-layout > img',
             '.page-guide .guide-service-card',
-            '.page-guide .guide-preview figure',
           ].join(','),
         )
         .forEach((element) => {
+          // A child follows its parent's entrance instead of fading twice.
+          if (element.parentElement?.closest('.top-reveal')) return;
           element.classList.add('top-reveal', 'top-reveal-pending');
           pending.add(element);
           entrances.observe(element);
@@ -141,7 +150,7 @@
     });
     document
       .querySelectorAll(
-        '.top-hero, .top-dark, .top-results, .sub-page .page-hero, .sub-page .final-cta.navy, .page-guide .guide-preview',
+        '.top-hero, .top-dark, .top-results, .sub-page .page-hero, .sub-page .final-cta.navy, .sub-page .guide-preview, .analytics-dashboard',
       )
       .forEach((section) => atmosphere.observe(section));
 

@@ -1,0 +1,109 @@
+/* Site-wide type roles. Numeric faces contain only digits and numeric punctuation.
+   Subsets are served by Google Fonts; no DOM text replacement is needed. */
+@font-face {
+  font-family: 'Target One Numbers';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0025, U+002B-002E, U+0030-003A, U+00A5;
+  src: url(https://fonts.gstatic.com/l/font?kit=7cHpv4kjgoGqM7EPC9kuxVEFsBETR4OPCsWMkaLqntrv&skey=32d7acf8757dbad0&v=v13)
+    format('truetype');
+}
+@font-face {
+  font-family: 'Target One Numbers';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0025, U+002B-002E, U+0030-003A, U+00A5;
+  src: url(https://fonts.gstatic.com/l/font?kit=7cHqv4kjgoGqM7E3_-gc4Eg7uBQPW5-MD8KJkq_lkyBzbHjI&skey=4c8d0d0b13516148&v=v13)
+    format('truetype');
+}
+@font-face {
+  font-family: 'Target One Numbers';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0025, U+002B-002E, U+0030-003A, U+00A5;
+  src: url(https://fonts.gstatic.com/l/font?kit=7cHqv4kjgoGqM7E30-8c4Eg7uBQPW5-MD8KJkq_lkyBzbHjI&skey=a9a2225c15335812&v=v13)
+    format('truetype');
+}
+@font-face {
+  font-family: 'Target One Numbers';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0025, U+002B-002E, U+0030-003A, U+00A5;
+  src: url(https://fonts.gstatic.com/l/font?kit=7cHqv4kjgoGqM7E3t-4c4Eg7uBQPW5-MD8KJkq_lkyBzbHjI&skey=f60e73b1bbf362f3&v=v13)
+    format('truetype');
+}
+@font-face {
+  font-family: 'Target One Numbers';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  unicode-range: U+0025, U+002B-002E, U+0030-003A, U+00A5;
+  src: url(https://fonts.gstatic.com/l/font?kit=7cHqv4kjgoGqM7E3q-0c4Eg7uBQPW5-MD8KJkq_lkyBzbHjI&skey=c0113ae012ad56b&v=v13)
+    format('truetype');
+}
+@font-face {
+  font-family: 'Target One Numbers';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+0025, U+002B-002E, U+0030-003A, U+00A5;
+  src: url(https://fonts.gstatic.com/l/font?kit=7cHqv4kjgoGqM7E3j-wc4Eg7uBQPW5-MD8KJkq_lkyBzbHjI&skey=ed2d519ec0625a7a&v=v13)
+    format('truetype');
+}
+
+:root {
+  --font-japanese-fallback: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
+  --font-body: 'Target One Numbers', 'Outfit', 'Noto Sans JP', var(--font-japanese-fallback);
+  --font-heading:
+    'Target One Numbers', 'Outfit', 'Zen Kaku Gothic New', 'Noto Sans JP',
+    var(--font-japanese-fallback);
+  --font-english: 'Target One Numbers', 'Outfit', 'Noto Sans JP', var(--font-japanese-fallback);
+  --font-number: 'Target One Numbers', 'Outfit', 'Noto Sans JP', var(--font-japanese-fallback);
+}
+body,
+body.top-page {
+  font-family: var(--font-body);
+  font-variant-numeric: lining-nums;
+}
+/* Existing components also resolve their font through this shared body role. */
+.top-page {
+  --top-font: var(--font-body);
+}
+body :is(h1, h2, h3, h4, h5, h6, legend, th),
+.top-page :is(.nav-group summary, .nav-direct, .footer-toggle, .button, .top-button) {
+  font-family: var(--font-heading);
+}
+/* English section labels and the Q mark use the same geometric Latin face. */
+.top-page :is(.eyebrow, .top-eyebrow, .shared-hero-eyebrow, .consult-step-number),
+.top-page .faq summary > span:first-child {
+  font-family: var(--font-english);
+}
+.top-page .faq summary > span:first-child {
+  font-weight: 700;
+}
+.top-page :is(.top-gradient-number, .top-solution-number),
+.top-page table,
+.top-page input:is([type='number'], [type='tel'], [type='date'], [type='time']) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.top-page :is(.top-gradient-number, .top-solution-number) {
+  font-family: var(--font-number);
+}
+/* Optional roles for future content. Japanese always retains a Japanese fallback. */
+.type-heading {
+  font-family: var(--font-heading);
+}
+.type-body {
+  font-family: var(--font-body);
+}
+.type-english {
+  font-family: var(--font-english);
+}
+.type-number {
+  font-family: var(--font-number);
+  font-variant-numeric: lining-nums tabular-nums;
+}

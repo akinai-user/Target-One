@@ -13,11 +13,14 @@
 }
 .top-counter {
   display: inline-grid;
+  overflow: visible;
   font-variant-numeric: tabular-nums;
   vertical-align: baseline;
 }
 .top-counter > span {
   grid-area: 1 / 1;
+  padding-inline: 0.06em;
+  letter-spacing: 0;
   text-align: right;
   background: linear-gradient(#b5efed 0%, #31d5e1 35%, #00b5dc 61%, #0051c0 100%);
   background-clip: text;
@@ -544,5 +547,66 @@
   .top-page main :is(.top-button, .button, a.top-link, a.text-link),
   .top-page main :is(.top-button, .top-link, .top-card-link, .text-link) > :is(span, b) {
     transform: none !important;
+  }
+}
+
+/* Extend the same restrained motion to composed feature and service pages. */
+.top-page
+  :is(
+    .top-concern-grid > li,
+    .top-method-grid > li,
+    .top-benefit-grid > li,
+    .top-steps > li,
+    .guide-concern-grid > li,
+    .guide-benefit,
+    .guide-case,
+    .guide-step-grid > li,
+    .delivery-card
+  ) {
+  transition:
+    opacity 0.7s ease var(--reveal-delay, 0ms),
+    translate 0.85s var(--motion-ease) var(--reveal-delay, 0ms),
+    transform 0.4s var(--motion-ease),
+    box-shadow 0.4s ease;
+}
+.top-page :is(.guide-step-grid > li, .delivery-card, .shared-service-card) img {
+  transition: transform 0.55s var(--motion-ease);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .top-page
+    :is(
+      .top-concern-grid > li,
+      .top-method-grid > li,
+      .top-benefit-grid > li,
+      .top-steps > li,
+      .guide-concern-grid > li,
+      .guide-benefit,
+      .guide-case,
+      .guide-step-grid > li,
+      .delivery-card
+    ):hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px #164a861c;
+  }
+  .top-page :is(.guide-step-grid > li, .delivery-card, .shared-service-card):hover img {
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .analytics-dashboard.top-motion-visible .analytics-dashboard-layout > img {
+    animation: top-float 8s ease-in-out infinite;
+  }
+  .top-page .faq[open] > div {
+    animation: top-answer-enter 0.35s var(--motion-ease) both;
+  }
+}
+@keyframes top-answer-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
