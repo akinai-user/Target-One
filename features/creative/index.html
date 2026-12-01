@@ -50,6 +50,12 @@
             {
               "@type": "ListItem",
               "position": 2,
+              "name": "サービス紹介",
+              "item": "https://target-one.net/service/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
               "name": "クリエイティブ制作",
               "item": "https://target-one.net/features/creative/"
             }
@@ -66,11 +72,13 @@
     <link rel="stylesheet" href="/assets/css/top.css" />
     <link rel="stylesheet" href="/assets/css/pages.css" />
     <link rel="stylesheet" href="/assets/css/top-motion.css" />
+    <link rel="stylesheet" href="/assets/css/guide.css" />
     <link rel="stylesheet" href="/assets/css/sub-components.css" />
     <link rel="stylesheet" href="/assets/css/typography.css" />
     <script src="/assets/js/top-motion.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/feature-creative.css" />
   </head>
-  <body class="top-page sub-page page-service">
+  <body class="top-page sub-page page-service page-feature-creative">
     <a class="skip" href="#main">本文へ移動</a>
     <header class="header top-header">
       <div class="header-inner">
@@ -148,18 +156,22 @@
         </div>
       </div>
     </header>
-    <main id="main">
-      <section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+    <main id="main" class="guide-main creative-main">
+      <section class="shared-hero top-dark guide-hero guide-blue" aria-labelledby="guide-title">
         <div class="container">
           <nav class="breadcrumb" aria-label="パンくずリスト">
-            <a class="" href="/">TOP</a><span>›</span
-            ><span aria-current="page">クリエイティブ制作</span>
+            <a href="/">TOP</a><span aria-hidden="true">›</span><a href="/service/">サービス紹介</a
+            ><span aria-hidden="true">›</span><span aria-current="page">クリエイティブ制作</span>
           </nav>
           <p class="shared-hero-eyebrow">FEATURES</p>
-          <div class="shared-hero-copy page-hero-copy">
-            <h1 id="page-title">
-              <span class="shared-hero-title-accent"
-                >クリエイティブ制作：広告素材がなくてもすぐに配信開始</span
+          <div class="shared-hero-copy guide-hero-copy">
+            <h1 id="guide-title">
+              <span class="creative-hero-label"
+                ><span class="shared-hero-title-accent">クリエイティブ制作</span
+                ><span class="creative-hero-separator">：</span></span
+              ><span class="creative-hero-message"
+                ><span class="creative-phrase">広告素材がなくても</span
+                ><span class="creative-phrase">すぐに配信開始</span></span
               >
             </h1>
             <p class="shared-hero-lead">
@@ -168,11 +180,28 @@
           </div>
         </div>
       </section>
-      <section class="section wire-section" id="section-1" data-wire-section="表：制作できるもの">
+      <section
+        id="section-1"
+        class="section creative-products"
+        aria-labelledby="creative-products-title"
+      >
         <div class="container">
-          <h2>制作できるもの</h2>
-          <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
-            <table>
+          <h2 id="creative-products-title">制作できるもの</h2>
+          <p class="creative-scroll-hint" id="creative-table-hint">表は横にスクロールできます →</p>
+          <div
+            class="creative-table-wrap"
+            tabindex="0"
+            role="region"
+            aria-labelledby="creative-products-title"
+            aria-describedby="creative-table-hint"
+          >
+            <table class="creative-table">
+              <colgroup>
+                <col class="creative-kind-col" />
+                <col class="creative-spec-col" />
+                <col class="creative-price-col" />
+                <col />
+              </colgroup>
               <thead>
                 <tr>
                   <th scope="col">種類</th>
@@ -185,98 +214,138 @@
                 <tr>
                   <th scope="row">静止画</th>
                   <td>正方形・横長</td>
-                  <td>¥8,000／枚</td>
-                  <td>ABテスト・サイズ最適化</td>
+                  <td><span class="creative-price">¥<strong>8,000</strong>／枚</span></td>
+                  <td>
+                    <span class="creative-phrase">ABテスト・</span
+                    ><span class="creative-phrase">サイズ最適化</span>
+                  </td>
                 </tr>
                 <tr>
                   <th scope="row">動画</th>
-                  <td>15〜30秒</td>
-                  <td>¥16,000／本</td>
-                  <td>複数パターン制作</td>
+                  <td><span class="creative-phrase">15〜30秒</span></td>
+                  <td><span class="creative-price">¥<strong>16,000</strong>／本</span></td>
+                  <td>
+                    <span class="creative-phrase">複数パターン</span
+                    ><span class="creative-phrase">制作</span>
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="">
-            伴走強化・おまかせ代行・丸投げフル代行プランには、月の制作本数が含まれます（おまかせ代行は静止画3本・動画2本まで）。
+          <p class="creative-products-note">
+            伴走強化・おまかせ代行・丸投げフル代行プランには、月の制作本数が含まれます（おまかせ代行は<span
+              class="creative-phrase"
+              >静止画3本・</span
+            ><span class="creative-phrase">動画2本まで</span>）。
           </p>
         </div>
       </section>
       <section
-        class="section wire-section pale steps-section"
         id="section-2"
-        data-wire-section="ステップ：制作の流れ"
+        class="section creative-process"
+        aria-labelledby="creative-process-title"
       >
         <div class="container">
-          <h2>制作の流れ</h2>
-          <div class="cards step-cards cols-4">
-            <article class="card sub-card" data-category="">
-              <div class="card-heading">
+          <h2 id="creative-process-title">制作の流れ</h2>
+          <ol class="creative-step-grid">
+            <li class="creative-step">
+              <div class="creative-step-heading">
                 <img
-                  src="/assets/images/top/support-consult.webp"
+                  src="/assets/images/features/creative/step-hearing.png"
                   alt=""
-                  width="113"
-                  height="108"
-                  class="card-icon"
+                  width="130"
+                  height="120"
                   loading="lazy"
                   decoding="async"
-                /><span class="card-index">01</span>
-                <h3>ヒアリング</h3>
+                />
+                <h3>
+                  <span class="creative-step-number">01</span>
+                  <span class="creative-phrase">ヒアリング</span>
+                </h3>
               </div>
-              <p>強み、お客様の層、競合との違いをお伺いします。</p>
-            </article>
-            <article class="card sub-card" data-category="">
-              <div class="card-heading">
+              <p>
+                <span class="creative-phrase">強み、</span
+                ><span class="creative-phrase">お客様の層、</span
+                ><span class="creative-phrase">競合との違いを</span
+                ><span class="creative-phrase">お伺いします。</span>
+              </p>
+            </li>
+            <li class="creative-step">
+              <div class="creative-step-heading">
                 <img
-                  src="/assets/images/top/support-plan.webp"
+                  src="/assets/images/features/creative/step-planning.png"
                   alt=""
-                  width="108"
-                  height="108"
-                  class="card-icon"
+                  width="124"
+                  height="112"
                   loading="lazy"
                   decoding="async"
-                /><span class="card-index">02</span>
-                <h3>構成案</h3>
+                />
+                <h3>
+                  <span class="creative-step-number">02</span>
+                  <span class="creative-phrase">構成案</span>
+                </h3>
               </div>
-              <p>競合と比べて選ばれる理由が伝わる訴求軸を提案します。</p>
-            </article>
-            <article class="card sub-card" data-category="">
-              <div class="card-heading">
+              <p>
+                <span class="creative-phrase">競合と比べて</span
+                ><span class="creative-phrase">選ばれる理由が</span
+                ><span class="creative-phrase">伝わる訴求軸を</span
+                ><span class="creative-phrase">提案します。</span>
+              </p>
+            </li>
+            <li class="creative-step">
+              <div class="creative-step-heading">
                 <img
-                  src="/assets/images/top/support-start.webp"
+                  src="/assets/images/features/creative/step-production.png"
                   alt=""
-                  width="114"
-                  height="108"
-                  class="card-icon"
+                  width="180"
+                  height="104"
                   loading="lazy"
                   decoding="async"
-                /><span class="card-index">03</span>
-                <h3>制作</h3>
+                />
+                <h3>
+                  <span class="creative-step-number">03</span>
+                  <span class="creative-phrase">制作</span>
+                </h3>
               </div>
-              <p>デザイナーがバナーや動画を制作します。</p>
-            </article>
-            <article class="card sub-card" data-category="">
-              <div class="card-heading">
+              <p>
+                <span class="creative-phrase">デザイナーが</span
+                ><span class="creative-phrase">バナーや動画を</span
+                ><span class="creative-phrase">制作します。</span>
+              </p>
+            </li>
+            <li class="creative-step">
+              <div class="creative-step-heading">
                 <img
-                  src="/assets/images/top/method-analytics.webp"
+                  src="/assets/images/features/creative/step-delivery.png"
                   alt=""
-                  width="108"
-                  height="84"
-                  class="card-icon"
+                  width="128"
+                  height="98"
                   loading="lazy"
                   decoding="async"
-                /><span class="card-index">04</span>
-                <h3>確認・入稿</h3>
+                />
+                <h3>
+                  <span class="creative-step-number">04</span>
+                  <span class="creative-phrase">確認・入稿</span>
+                </h3>
               </div>
-              <p>内容をご確認いただき、修正後に配信を始めます。</p>
-            </article>
-          </div>
+              <p>
+                <span class="creative-phrase">内容を</span
+                ><span class="creative-phrase">ご確認いただき、</span
+                ><span class="creative-phrase">修正後に</span
+                ><span class="creative-phrase">配信を始めます。</span>
+              </p>
+            </li>
+          </ol>
         </div>
       </section>
-      <section class="section wire-section" id="section-3" data-wire-section="【仮】制作事例">
+      <section
+        id="section-3"
+        class="section creative-examples"
+        aria-labelledby="creative-examples-title"
+      >
         <div class="container">
-          <h2>制作事例</h2>
-          <p class="notice">
+          <h2 id="creative-examples-title">制作事例</h2>
+          <p class="creative-examples-placeholder">
             このセクションに載せる内容（仮） ・掲載許諾を得たバナー・動画の実例を掲載
           </p>
         </div>
