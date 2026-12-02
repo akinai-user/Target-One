@@ -20,6 +20,8 @@
     "format": "prettier --write . --ignore-unknown",
     "format:check": "prettier --check . --ignore-unknown",
     "build:production": "npm run build -- --mode production",
+    "build:staging": "npm run build -- --mode staging",
+    "preview:staging": "vite preview --mode staging --outDir ../upload-staging --base /",
     "preview:production": "vite preview --mode production --base /",
     "test": "node --test src/tools/*.test.mjs"
   },

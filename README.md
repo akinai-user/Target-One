@@ -148,6 +148,28 @@ npm run preview
 
 ## 本番サーバーへの公開・ベースパス
 
+### FileZillaでステージングへアップロード
+
+```sh
+npm run build:staging
+npm run preview:staging
+```
+
+`upload-staging/` にステージング専用の公開ファイルを生成します。確認URLは http://127.0.0.1:4173/ です。FileZillaでは **`upload-staging/` の中身すべて**をステージングの公開ルートへアップロードしてください。フォルダー自体をアップロードする必要はありません。編集後は再び `npm run build:staging` を実行してからアップロードします。
+
+公開対象は `src/data/staging.json` の6ページ（`/`、`/guide/`、`/service/`、`/features/url/`、`/features/area/`、`/features/delivery/`）です。公開範囲を増やす場合はこの一覧にURLを追加します。必要なCSS・JSと共通画像を含め、未公開HTMLは生成しません。メニュー・フッターから未公開項目を除き、本文のカード・ボタンは見た目を維持したまま未公開ページへのリンクを無効化します。フォームの実送信は停止のままです。
+
+**サーバーにすでに置いた未公開ページのHTMLは、アップロードだけでは消えません。** 残っている場合は対象外のHTMLを別途削除してください。通常の静的配信では存在しないページは404になります。サーバーに全URLをトップページへ転送する設定がある場合は、その設定の調整が必要です。独自の404画面を使うには、サーバー側で `404.html` をエラーページに指定してください。
+
+ステージングがサブディレクトリにある場合は、配置先に合わせて生成します（下記URLは例）。
+
+```sh
+npm run build:staging -- --base /preview/ --site-url https://staging.example.com/preview/
+npm run preview:staging -- --base /preview/
+```
+
+GitHub Pages向けの `npm run build` は従来どおり全ページを `dist/` へ生成します。`upload-staging/` は生成物のためGit管理対象外です。
+
 ```sh
 npm run build:production
 npm run preview:production

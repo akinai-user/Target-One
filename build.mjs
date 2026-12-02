@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import ejs from 'ejs';
 import * as sass from 'sass';
 import { build as viteBuild, loadEnv } from 'vite';
+import { stagingNavigation, stagingHtml } from './src/tools/staging.mjs';
 
 export const root = fileURLToPath(new URL('./', import.meta.url));
 export const source = path.join(root, 'src');
@@ -59,7 +60,10 @@ export function environment(mode = 'pages', overrides = {}) {
     url.password
   )
     throw new Error('SITE_URL must be an HTTP(S) site root.');
-  return { mode, base, siteUrl: siteUrl.replace(/\/+$/, '') + '/' };
+  const env = { mode, base, siteUrl: siteUrl.replace(/\/+$/, '') + '/' };
+  if (mode === 'staging')
+    env.publishedPages = JSON.parse(readFileSync(path.join(source, 'data/staging.json'), 'utf8'));
+  return env;
 }
 
 export function sitePath(value, env) {
@@ -119,6 +123,8 @@ export function pageUrl(file) {
  */
 export async function renderPage(url, env, { dev = false, data } = {}) {
   data ??= await readData();
+  if (env.mode === 'staging')
+    data = { ...data, navigation: stagingNavigation(data.navigation, env.publishedPages) };
   const page = data.pages[url];
   if (!page || page.url !== url) throw new Error(`Missing page data: ${url}`);
   const filename = path.join(source, 'pages', url, 'index.ejs');
@@ -146,20 +152,32 @@ export async function renderPage(url, env, { dev = false, data } = {}) {
   // 開発中のアセットのベースパスはViteが付ける。
   // ナビゲーションとフォームだけをここで変換し、ベースパスの二重適用を防ぐ。
   html = dev ? html.replace(/<(?:a|form)\b[^>]*>/g, prefixPaths) : prefixPaths(html);
+  if (env.mode === 'staging') html = stagingHtml(html, url, env);
   return html;
 }
 
 export async function buildSite(env = environment()) {
+  const output = path.join(root, env.mode === 'staging' ? 'upload-staging' : 'dist');
   const data = await readData();
   if (env.mode === 'pages' && data.site.runtime.formEnabled)
     throw new Error('PHP contact forms must stay disabled on GitHub Pages.');
   const files = await pageFiles();
-  const urls = files.map(pageUrl);
+  const allUrls = files.map(pageUrl);
   if (
-    urls.length !== Object.keys(data.pages).length ||
-    Object.keys(data.pages).some((url) => !urls.includes(url))
+    allUrls.length !== Object.keys(data.pages).length ||
+    Object.keys(data.pages).some((url) => !allUrls.includes(url))
   )
     throw new Error('pages.json and src/pages/ must contain the same URLs.');
+  const urls = env.mode === 'staging' ? env.publishedPages : allUrls;
+  if (
+    !Array.isArray(urls) ||
+    !urls.includes('/') ||
+    new Set(urls).size !== urls.length ||
+    urls.some((url) => !allUrls.includes(url))
+  )
+    throw new Error('Staging pages must be unique existing page URLs and include /.');
+  if (env.mode === 'staging' && data.site.runtime.formEnabled)
+    throw new Error('Contact forms must stay disabled in the staging preview.');
   // 編集元のsrcは残し、生成先のdistだけを作り直して古い生成物を除く。
   await rm(output, { recursive: true, force: true });
   await mkdir(path.join(output, 'assets/css'), { recursive: true });
@@ -237,7 +255,7 @@ if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === imp
     return index < 0 ? undefined : args[index + 1];
   };
   const mode = option('--mode') ?? 'pages';
-  if (!['pages', 'production'].includes(mode))
-    throw new Error('Build mode must be pages or production.');
+  if (!['pages', 'production', 'staging'].includes(mode))
+    throw new Error('Build mode must be pages, production or staging.');
   await buildSite(environment(mode, { base: option('--base'), siteUrl: option('--site-url') }));
 }
