@@ -1,0 +1,129 @@
+/* 比較ページの図・表・カードを共用し、リスティング広告との2列比較に調整する。 */
+.top-page.page-comparison-listing {
+  .listing-main {
+    .comparison-visual-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 1000px;
+      gap: clamp(32px, 6vw, 90px);
+      margin-inline: auto;
+      padding-inline: 0;
+    }
+
+    .comparison-conclusion .listing-complement {
+      margin-top: 8px;
+      font-size: 0.93em;
+    }
+
+    .comparison-explanation {
+      font-weight: 500;
+    }
+
+    .listing-sentence {
+      display: block;
+      text-wrap: pretty;
+    }
+
+    .listing-keyword {
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+      text-decoration-thickness: 2px;
+    }
+
+    .listing-keyword-orange {
+      text-decoration-color: #ff7b00;
+      text-decoration-thickness: 3px;
+    }
+
+    p.listing-target-explanation {
+      margin-top: 30px;
+      font-weight: 700;
+    }
+
+    .comparison-table-section > .container {
+      max-width: 1000px;
+    }
+
+    .listing-table {
+      min-width: 640px;
+      th,
+      td {
+        text-wrap: pretty;
+      }
+      .listing-label-col {
+        width: 21%;
+      }
+      .listing-search-col {
+        width: 33%;
+      }
+      .listing-target-col {
+        width: 46%;
+      }
+    }
+
+    .comparison-card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .comparison-choice {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      h3 {
+        margin-bottom: 22px;
+        font-size: clamp(20px, 2vw, 28px);
+        text-align: center;
+      }
+    }
+
+    .comparison-choice-target {
+      padding: 28px 24px;
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .listing-main {
+      .comparison-visual-grid {
+        gap: 30px;
+      }
+      .comparison-choice {
+        padding: 26px 22px;
+      }
+      .comparison-choice-target {
+        padding: 22px 18px;
+      }
+    }
+  }
+
+  @media (max-width: 767px) {
+    .listing-main {
+      .comparison-visual-grid {
+        grid-template-columns: 1fr;
+        width: min(100%, 380px);
+        gap: 24px;
+      }
+      .comparison-conclusion .listing-complement {
+        margin-top: 16px;
+      }
+      .listing-sentence {
+        display: inline;
+      }
+      .comparison-card-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .comparison-choice h3 {
+        font-size: 22px;
+        margin-bottom: 18px;
+      }
+      .comparison-choice p {
+        text-wrap: pretty;
+      }
+      .listing-table {
+        min-width: 640px;
+        font-size: 14px;
+      }
+    }
+  }
+}

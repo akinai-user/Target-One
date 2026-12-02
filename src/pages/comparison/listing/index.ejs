@@ -1,36 +1,112 @@
-<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+<section class="shared-hero top-dark" aria-labelledby="page-title">
   <div class="container">
     <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
     <p class="shared-hero-eyebrow">COMPARISON</p>
-    <div class="shared-hero-copy page-hero-copy">
+    <div class="shared-hero-copy">
       <h1 id="page-title">
-        <span class="shared-hero-title-accent">リスティング広告との違い</span>
+        <span class="comparison-phrase shared-hero-title-accent">リスティング広告</span
+        ><span class="comparison-phrase">との違い</span>
       </h1>
       <p class="shared-hero-lead">
-        リスティング広告は「検索した人」に、Target-Oneは「競合サイトを見ている人」に届きます。
+        <span class="comparison-phrase">リスティング広告は</span
+        ><span class="comparison-phrase">「検索した人」に、</span
+        ><span class="comparison-phrase">Target-Oneは</span
+        ><span class="comparison-phrase">「競合サイトを</span
+        ><span class="comparison-phrase">見ている人」に届きます。</span>
       </p>
     </div>
   </div>
 </section>
-<section class="section wire-section" id="section-1" data-wire-section="問いかけ見出し＋結論">
+<section
+  class="comparison-section comparison-intro"
+  id="section-1"
+  aria-labelledby="listing-intro-title"
+>
   <div class="container">
-    <h2>リスティング広告と、何が違うの？</h2>
-    <p class="">
-      リスティング広告は「検索した人」に、Target-Oneは「競合サイトを見ている人」に届きます。狙う層が違うので、併用すると取りこぼしを減らせます。
+    <h2 id="listing-intro-title">
+      <span class="comparison-phrase">リスティング広告と、</span
+      ><span class="comparison-phrase">何が違うの？</span>
+    </h2>
+    <p class="comparison-conclusion">
+      <span class="comparison-conclusion-line"
+        ><span class="comparison-phrase">リスティング広告は</span
+        ><span class="comparison-phrase">「検索した人」に、</span></span
+      >
+      <span class="comparison-conclusion-line"
+        ><span class="comparison-phrase">Target-Oneは</span
+        ><strong><span class="comparison-phrase">「競合サイトを</span></strong
+        ><span class="comparison-phrase"><strong>見ている人」</strong>に届きます。</span></span
+      >
+      <span class="comparison-conclusion-line listing-complement"
+        ><span class="comparison-phrase">狙う層が違うので、</span
+        ><span class="comparison-phrase">併用すると</span
+        ><span class="comparison-phrase">取りこぼしを減らせます。</span></span
+      >
     </p>
-    <p class="">
-      リスティング広告は、競合が同じキーワードに入札するほどクリック単価が上がります。人気のキーワードでは、1クリックあたりの費用が高くなりがちです。
-    </p>
-    <p class="">
-      Target-Oneは月額制で、指定したURLの閲覧者に配信します。キーワードの入札競争とは別の枠で見込み客に接触できます。
-    </p>
+    <figure class="comparison-visual">
+      <div class="comparison-visual-grid">
+        <% for (const kind of ['search', 'target']) { %>
+        <div class="comparison-example comparison-example-<%= kind %>">
+          <p class="comparison-example-label">
+            <%= kind === 'search' ? 'SEOやリスティング広告' : 'Target-One' %>
+          </p>
+          <p class="comparison-example-message">
+            <% if (kind === 'search') { %>検索で<br />見つけてもらう<% } else { %>競合と比較している<br />瞬間に届ける<% } %>
+          </p>
+          <%- include('/pages/comparison/_phone', { kind }) %>
+        </div>
+        <% } %>
+      </div>
+      <figcaption>
+        ※画像はイメージです。実際の広告掲載面や表示形式とは異なる場合があります。
+      </figcaption>
+    </figure>
+    <div class="comparison-explanation">
+      <p>
+        <span class="listing-sentence"
+          ><span class="comparison-phrase">リスティング広告は、</span
+          ><span class="comparison-phrase">競合が同じキーワードに</span
+          ><span class="comparison-phrase">入札するほど</span
+          ><span class="comparison-phrase"
+            ><span class="listing-keyword">クリック単価</span>が上がります。</span
+          ></span
+        ><span class="listing-sentence"
+          ><span class="comparison-phrase">人気のキーワードでは、</span
+          ><span class="comparison-phrase">1クリックあたりの費用が</span
+          ><span class="comparison-phrase">高くなりがちです。</span></span
+        >
+      </p>
+      <p class="listing-target-explanation">
+        <span class="comparison-phrase"
+          ><span class="listing-keyword listing-keyword-orange">Target-Oneは月額制</span>で、</span
+        ><span class="comparison-phrase">指定したURLの</span
+        ><span class="comparison-phrase">閲覧者に配信します。</span
+        ><span class="comparison-phrase">キーワードの入札競争とは</span
+        ><span class="comparison-phrase">別の枠で</span
+        ><span class="comparison-phrase">見込み客に接触できます。</span>
+      </p>
+    </div>
   </div>
 </section>
-<section class="section wire-section pale" id="section-2" data-wire-section="比較表">
+<section
+  class="comparison-section comparison-table-section"
+  id="section-2"
+  aria-labelledby="listing-table-title"
+>
   <div class="container">
-    <h2>比較表</h2>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
-      <table>
+    <h2 id="listing-table-title">比較表</h2>
+    <div
+      class="comparison-table-wrap"
+      tabindex="0"
+      role="region"
+      aria-labelledby="listing-table-title"
+    >
+      <table class="comparison-table listing-table">
+        <colgroup>
+          <col class="listing-label-col" />
+          <col class="listing-search-col" />
+          <col class="listing-target-col" />
+        </colgroup>
         <thead>
           <tr>
             <th scope="col">項目</th>
@@ -40,19 +116,35 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row">配信のきっかけ</th>
-            <td>キーワードで検索したこと</td>
-            <td class="target-cell">指定したページを閲覧したこと</td>
+            <th scope="row">
+              <span class="comparison-phrase">配信の</span
+              ><span class="comparison-phrase">きっかけ</span>
+            </th>
+            <td>
+              <span class="comparison-phrase">キーワードで</span
+              ><span class="comparison-phrase">検索したこと</span>
+            </td>
+            <td class="target-cell">
+              <span class="comparison-phrase">指定したページを</span
+              ><span class="comparison-phrase">閲覧したこと</span>
+            </td>
           </tr>
           <tr>
-            <th scope="row">表示される場所</th>
+            <th scope="row">
+              <span class="comparison-phrase">表示される</span
+              ><span class="comparison-phrase">場所</span>
+            </th>
             <td>検索結果</td>
-            <td class="target-cell">ニュースサイト、アプリ、YouTubeなど</td>
+            <td class="target-cell">
+              <span class="comparison-phrase">ニュースサイト、</span
+              ><span class="comparison-phrase">アプリ、</span
+              ><span class="comparison-phrase">YouTubeなど</span>
+            </td>
           </tr>
           <tr>
             <th scope="row">届く相手</th>
-            <td>今まさに探している人</td>
-            <td class="target-cell">競合と比較している人</td>
+            <td><span class="comparison-phrase">今まさに探している人</span></td>
+            <td class="target-cell"><span class="comparison-phrase">競合と比較している人</span></td>
           </tr>
           <tr>
             <th scope="row">広告の形式</th>
@@ -62,32 +154,56 @@
           <tr>
             <th scope="row">費用の考え方</th>
             <td>クリックごとに課金</td>
-            <td class="target-cell">月額制（配信費込み）</td>
+            <td class="target-cell">
+              <span class="comparison-phrase">月額制</span
+              ><span class="comparison-phrase">（配信費込み）</span>
+            </td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="">成果は業種・地域・予算によって異なり、特定の成果を保証するものではありません。</p>
+    <p class="comparison-table-note">
+      成果は業種・地域・予算によって異なり、特定の成果を保証するものではありません。
+    </p>
   </div>
 </section>
 <section
-  class="section wire-section"
+  class="comparison-section comparison-choices"
   id="section-3"
-  data-wire-section="使い分け（どちらが向いているか）"
+  aria-labelledby="listing-choices-title"
 >
   <div class="container">
-    <h2>どちらが向いているか</h2>
-    <div class="cards cols-2">
-      <article class="card sub-card" data-category="">
-        <span class="card-index">01</span>
-        <h3>リスティング広告が向いている</h3>
-        <p>検索してくれる人に、確実に見つけてもらいたいとき。</p>
-      </article>
-      <article class="card sub-card" data-category="">
-        <span class="card-index">02</span>
-        <h3>Target-Oneが向いている</h3>
+    <h2 id="listing-choices-title">
+      <span class="comparison-phrase">どちらが</span
+      ><span class="comparison-phrase">向いているか</span>
+    </h2>
+    <div class="comparison-card-grid">
+      <article class="comparison-choice">
+        <h3>
+          <span class="comparison-phrase">リスティング広告が</span
+          ><span class="comparison-phrase">向いている</span>
+        </h3>
         <p>
-          検索の前後に競合を見比べている人を取り込みたいとき。社名を知ってもらうことで、指名検索のきっかけにもなります。
+          <span class="comparison-phrase">検索してくれる人に、</span
+          ><span class="comparison-phrase">確実に</span
+          ><span class="comparison-phrase">見つけてもらいたいとき。</span>
+        </p>
+      </article>
+      <article class="comparison-choice comparison-choice-target">
+        <h3>
+          <span class="comparison-phrase"><strong>Target-One</strong>が</span
+          ><span class="comparison-phrase">向いている</span>
+        </h3>
+        <p>
+          <span class="listing-sentence"
+            ><span class="comparison-phrase">検索の前後に</span
+            ><span class="comparison-phrase">競合を見比べている人を</span
+            ><span class="comparison-phrase">取り込みたいとき。</span></span
+          ><span class="listing-sentence"
+            ><span class="comparison-phrase">社名を知ってもらうことで、</span
+            ><span class="comparison-phrase">指名検索の</span
+            ><span class="comparison-phrase">きっかけにもなります。</span></span
+          >
         </p>
       </article>
     </div>

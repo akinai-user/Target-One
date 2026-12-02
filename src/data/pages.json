@@ -3167,12 +3167,22 @@
         }
       ]
     ],
-    "styles": ["style", "top", "pages", "top-motion", "sub-components", "typography"],
+    "styles": [
+      "style",
+      "top",
+      "pages",
+      "top-motion",
+      "comparison",
+      "comparison-listing",
+      "sub-components",
+      "typography"
+    ],
     "bodyAttributes": {
-      "class": "top-page sub-page page-service"
+      "class": "top-page sub-page page-service page-comparison page-comparison-listing"
     },
     "mainAttributes": {
-      "id": "main"
+      "id": "main",
+      "class": "comparison-main listing-main"
     },
     "htmlAttributes": {
       "lang": "ja"
