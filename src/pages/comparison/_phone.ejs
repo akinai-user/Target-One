@@ -1,0 +1,30 @@
+<%# 比較図のスマートフォンはHTML/CSSで描画し、文字を画像化しない。 %>
+<div class="comparison-phone" aria-hidden="true">
+  <div class="comparison-phone-status"><span>10:24</span><span>▮▮ ◒ ▰</span></div>
+  <% if (kind === 'search') { %>
+  <div class="comparison-phone-search">⌕ エステ 新宿</div>
+  <% for (const name of ['A', 'B', 'C']) { %>
+  <div class="comparison-search-result">
+    <small>広告</small> <b>競合サロン<%= name %></b><i></i><i></i><i></i>
+  </div>
+  <% } %>
+  <% } else if (kind === 'social') { %>
+  <div class="comparison-phone-heading">おすすめ <span>▽</span></div>
+  <div class="comparison-stories"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="comparison-social-name">● salon_official</div>
+  <img src="/assets/images/top/salon.webp" alt="" width="320" height="200" loading="lazy" />
+  <div class="comparison-social-actions">♡ ♧ ➤ <span>♧</span></div>
+  <div class="comparison-search-result"><i></i><i></i><i></i></div>
+  <% } else { %>
+  <div class="comparison-phone-heading">☰　エステサロン比較</div>
+  <p class="comparison-ranking-title">新宿のエステサロン<br />おすすめ比較５選</p>
+  <img src="/assets/images/top/salon.webp" alt="" width="320" height="200" loading="lazy" />
+  <div class="comparison-search-result"><i></i><i></i><i></i></div>
+  <div class="comparison-phone-ad">
+    <img src="/assets/images/top/salon.webp" alt="" width="320" height="200" loading="lazy" />
+    <div>
+      <small>広告</small><b>新宿の<br />○○エステ</b>
+    </div>
+  </div>
+  <% } %>
+</div>

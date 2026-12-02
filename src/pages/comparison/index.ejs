@@ -1,37 +1,92 @@
-<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+<section class="shared-hero top-dark comparison-hero" aria-labelledby="page-title">
   <div class="container">
     <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
     <p class="shared-hero-eyebrow">COMPARISON</p>
-    <div class="shared-hero-copy page-hero-copy">
+    <div class="shared-hero-copy">
       <h1 id="page-title">
-        <span class="shared-hero-title-accent">Target-Oneと他の広告施策との違い</span>
+        <span class="comparison-phrase">Target-Oneと</span
+        ><span class="comparison-phrase"
+          ><span class="shared-hero-title-accent">他の広告施策</span>との違い</span
+        >
       </h1>
-      <p class="shared-hero-lead">SEO、リスティング広告、SNS広告と、何が違うのかを整理しました。</p>
+      <p class="shared-hero-lead">
+        <span class="comparison-phrase">SEO、リスティング広告、</span
+        ><span class="comparison-phrase">SNS広告と、</span
+        ><span class="comparison-phrase">何が違うのかを整理しました。</span>
+      </p>
     </div>
   </div>
 </section>
-<section class="section wire-section" id="section-1" data-wire-section="問いかけ見出し＋結論">
+<section class="comparison-section comparison-intro" aria-labelledby="comparison-intro-title">
   <div class="container">
-    <h2>SEOやリスティング広告と、何が違うの？</h2>
-    <p class="">
-      一番の違いは、届くタイミングです。Target-Oneは「競合と比較している瞬間」の人に届きます。
+    <h2 id="comparison-intro-title">
+      <span class="comparison-phrase">SEOや</span
+      ><span class="comparison-phrase">リスティング広告と、</span
+      ><span class="comparison-phrase">何が違うの？</span>
+    </h2>
+    <p class="comparison-conclusion">
+      <span class="comparison-conclusion-line"
+        ><span class="comparison-phrase">一番の違いは、</span
+        ><span class="comparison-phrase"><strong>届くタイミング</strong>です。</span></span
+      ><span class="comparison-conclusion-line"
+        ><span class="comparison-phrase">Target-Oneは</span
+        ><strong
+          ><span class="comparison-phrase">「競合と</span
+          ><span class="comparison-phrase">比較している瞬間」</span></strong
+        ><span class="comparison-phrase">の人に届きます。</span></span
+      >
     </p>
-    <p class="">
-      SEOやリスティング広告は、お客様が検索したときに見つけてもらう施策です。検索されなければ届かず、競合が上位にいると取りこぼします。
-    </p>
-    <p class="">
-      SNS広告は広く届きますが、興味関心の推定がもとになるため、今まさに比べている人かどうかはわかりません。
-    </p>
-    <p class="">
-      Target-Oneは、実際に競合や比較サイトのページを見た人に届けます。ほかの施策を置き換えるのではなく、取りこぼしを補う位置づけです。
-    </p>
+    <figure class="comparison-visual">
+      <div class="comparison-visual-grid">
+        <% for (const kind of ['search', 'social', 'target']) { %>
+        <div class="comparison-example comparison-example-<%= kind %>">
+          <p class="comparison-example-label">
+            <%= {search: 'SEOやリスティング広告', social: 'SNS広告', target: 'Target-One'}[kind] %>
+          </p>
+          <p class="comparison-example-message">
+            <% if (kind === 'search') { %>検索で<br />見つけてもらう<% } else if (kind === 'social') { %>幅広い層に<br />届ける<% } else { %>競合と比較している<br />瞬間に届ける<% } %>
+          </p>
+          <%- include('/pages/comparison/_phone', { kind }) %>
+        </div>
+        <% } %>
+      </div>
+      <figcaption>
+        ※画像はイメージです。実際の広告掲載面や表示形式とは異なる場合があります。
+      </figcaption>
+    </figure>
+    <div class="comparison-explanation">
+      <p>
+        SEOやリスティング広告は、お客様が検索したときに見つけてもらう施策です。検索されなければ届かず、競合が上位にいると取りこぼします。
+      </p>
+      <p>
+        SNS広告は広く届きますが、興味関心の推定がもとになるため、今まさに比べている人かどうかはわかりません。
+      </p>
+      <p>
+        Target-Oneは、実際に競合や比較サイトのページを見た人に届けます。ほかの施策を置き換えるのではなく、取りこぼしを補う位置づけです。
+      </p>
+    </div>
   </div>
 </section>
-<section class="section wire-section pale" id="section-2" data-wire-section="比較表">
+<section
+  class="comparison-section comparison-table-section"
+  aria-labelledby="comparison-table-title"
+>
   <div class="container">
-    <h2>比較表</h2>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
-      <table>
+    <h2 id="comparison-table-title">比較表</h2>
+    <div
+      class="comparison-table-wrap"
+      tabindex="0"
+      role="region"
+      aria-labelledby="comparison-table-title"
+    >
+      <table class="comparison-table">
+        <colgroup>
+          <col class="comparison-label-col" />
+          <col />
+          <col />
+          <col />
+          <col class="comparison-target-col" />
+        </colgroup>
         <thead>
           <tr>
             <th scope="col">項目</th>
@@ -43,7 +98,10 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row">届くタイミング</th>
+            <th scope="row">
+              <span class="comparison-phrase">届く</span
+              ><span class="comparison-phrase">タイミング</span>
+            </th>
             <td>自発的に検索したとき</td>
             <td>検索した直後</td>
             <td>フィードを見ているとき</td>
@@ -59,60 +117,96 @@
           <tr>
             <th scope="row">主な課題</th>
             <td>競合が上位だと取りこぼす</td>
-            <td>クリック単価が上がりやすい</td>
+            <td>
+              <span class="comparison-phrase">クリック単価が</span
+              ><span class="comparison-phrase">上がりやすい</span>
+            </td>
             <td>意図の強さにばらつき</td>
-            <td class="target-cell">閲覧数が少ないURLは配信量が限られる</td>
+            <td class="target-cell">
+              <span class="comparison-phrase">閲覧数が少ないURLは</span
+              ><span class="comparison-phrase">配信量が限られる</span>
+            </td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="">
+    <p class="comparison-table-note">
       比較は一般的な特徴をまとめたものです。成果は業種・地域・予算によって異なり、特定の成果を保証するものではありません。
     </p>
   </div>
 </section>
-<section
-  class="section wire-section"
-  id="section-3"
-  data-wire-section="使い分け（どちらが向いているか）"
->
+<section class="comparison-section comparison-choices" aria-labelledby="comparison-choices-title">
   <div class="container">
-    <h2>どちらが向いているか</h2>
-    <div class="cards cols-3">
-      <article class="card sub-card" data-category="">
-        <span class="card-index">01</span>
-        <h3>検索してくれる人を取りたい</h3>
-        <p>SEO・リスティング広告が向いています。</p>
+    <h2 id="comparison-choices-title">どちらが向いているか</h2>
+    <div class="comparison-card-grid">
+      <article class="comparison-choice">
+        <h3>
+          <span class="comparison-phrase">検索してくれる人を</span
+          ><span class="comparison-phrase">取りたい</span>
+        </h3>
+        <p>
+          <span class="comparison-phrase">SEO・リスティング広告が</span
+          ><span class="comparison-phrase">向いています。</span>
+        </p>
       </article>
-      <article class="card sub-card" data-category="">
-        <span class="card-index">02</span>
-        <h3>まず広く知ってもらいたい</h3>
-        <p>SNS広告が向いています。</p>
+      <article class="comparison-choice">
+        <h3>
+          <span class="comparison-phrase">まず広く</span
+          ><span class="comparison-phrase">知ってもらいたい</span>
+        </h3>
+        <p>
+          <span class="comparison-phrase">SNS広告が</span
+          ><span class="comparison-phrase">向いています。</span>
+        </p>
       </article>
-      <article class="card sub-card" data-category="">
-        <span class="card-index">03</span>
-        <h3>競合と比べている人を取り込みたい</h3>
-        <p>Target-Oneが向いています。今の施策と組み合わせて使えます。</p>
+      <article class="comparison-choice comparison-choice-target">
+        <h3>
+          <span class="comparison-phrase">競合と比べている人を</span
+          ><span class="comparison-phrase">取り込みたい</span>
+        </h3>
+        <p>
+          <span class="comparison-phrase"><strong>Target-One</strong>が向いています。</span
+          ><span class="comparison-phrase">今の施策と</span
+          ><span class="comparison-phrase">組み合わせて使えます。</span>
+        </p>
       </article>
     </div>
-    <h2>施策ごとの詳しい違い</h2>
-    <div class="cards cols-3">
-      <a class="card sub-card" href="/comparison/listing/" data-category=""
-        ><span class="card-index">01</span>
-        <h3>リスティング広告との違い</h3>
-        <p>詳しく見る →</p>
-        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
-      ><a class="card sub-card" href="/comparison/remarketing/" data-category=""
-        ><span class="card-index">02</span>
-        <h3>リマーケティングとの違い</h3>
-        <p>詳しく見る →</p>
-        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
-      ><a class="card sub-card" href="/comparison/sns/" data-category=""
-        ><span class="card-index">03</span>
-        <h3>SNS広告との違い</h3>
-        <p>詳しく見る →</p>
-        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
-      >
+    <h2 class="comparison-detail-title" id="comparison-detail-title">施策ごとの詳しい違い</h2>
+    <div class="comparison-card-grid" aria-labelledby="comparison-detail-title">
+      <% for (const item of [{url: 'listing', title: 'リスティング広告'}, {url: 'remarketing', title: 'リマーケティング'}, {url: 'sns', title: 'SNS広告'}]) { %>
+      <a class="comparison-detail" href="/comparison/<%= item.url %>/">
+        <h3>
+          <span class="comparison-phrase"><%= item.title %></span
+          ><span class="comparison-phrase">との違い</span>
+        </h3>
+        <span>詳しく見る <b aria-hidden="true">→</b></span>
+        <svg
+          class="comparison-detail-icon"
+          viewBox="0 0 100 100"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="8"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <% if (item.url === 'listing') { %>
+          <circle cx="50" cy="50" r="39" />
+          <ellipse cx="50" cy="50" rx="18" ry="39" />
+          <path d="M13 36h74M13 64h74" />
+          <% } else if (item.url === 'remarketing') { %>
+          <path
+            d="m5 47 45-40 45 40H78v43H60V62H40v28H22V47Z"
+            fill="currentColor"
+            stroke-linejoin="round"
+          />
+          <% } else { %>
+          <rect x="10" y="10" width="80" height="80" rx="23" />
+          <circle cx="50" cy="50" r="19" />
+          <circle cx="74" cy="27" r="5" fill="currentColor" stroke="none" />
+          <% } %>
+        </svg>
+      </a>
+      <% } %>
     </div>
   </div>
 </section>
