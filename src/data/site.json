@@ -1,0 +1,18 @@
+{
+  "name": "Target-One",
+  "siteUrl": "https://target-one.net/",
+  "pagesUrl": "https://akinai-user.github.io/Target-One/",
+  "company": {
+    "name": "株式会社AKINAI",
+    "phone": "050-1780-2231",
+    "email": "info@target-one.net",
+    "serviceNotice": "Target-Oneは、株式会社AKINAIのプロジェクト「ヨコドリ」が提供するサービスです。",
+    "copyright": "© 2026 AKINAI Inc. All Rights Reserved."
+  },
+  "runtime": {
+    "formEnabled": false,
+    "endpoint": "/api/contact.php",
+    "gtmId": "",
+    "ga4Id": ""
+  }
+}

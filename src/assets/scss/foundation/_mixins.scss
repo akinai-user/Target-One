@@ -1,0 +1,6 @@
+// 共通のメディアクエリー。呼び出した位置に出力し、既存の上書き順を保つ。
+@mixin down($width) {
+  @media (max-width: $width) {
+    @content;
+  }
+}

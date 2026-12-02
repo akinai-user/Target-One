@@ -1,0 +1,16 @@
+<%# 全ページ共通の枠組み。ページ固有の本文に共通パーツを組み合わせ、ローダーと確認ダイアログは必要なページだけ表示する。 -%>
+<!doctype html>
+<html <%- attributes(page.htmlAttributes) %>>
+  <head>
+    <%- include('/components/head') %>
+  </head>
+  <body <%- attributes(page.bodyAttributes) %>>
+    <% if (page.loader) { %><%- include('/components/loader') %><% } %>
+    <a class="skip" href="#main">本文へ移動</a>
+    <%- include('/components/header') %>
+    <main <%- attributes(page.mainAttributes) %>><%- content %></main>
+    <%- include('/components/footer') %>
+    <%- include('/components/mobile-cta') %>
+    <% if (page.modal) { %><%- include('/components/modal') %><% } %>
+  </body>
+</html>

@@ -1,6 +1,0 @@
-{
-  "breadcrumb": "<nav class=\"breadcrumb\" aria-label=\"パンくずリスト\"><a href=\"/\">TOP</a><span aria-hidden=\"true\">›</span><a href=\"/service/\">サービス紹介</a><span aria-hidden=\"true\">›</span><span aria-current=\"page\">効果測定・レポート</span></nav>",
-  "eyebrow": "FEATURES",
-  "title": "<span class=\"analytics-hero-label\"><span class=\"shared-hero-title-accent\">効果測定・レポート</span><span class=\"analytics-hero-separator\">：</span></span><span class=\"analytics-hero-message\"><span class=\"analytics-phrase\">クリックの先の</span><span class=\"analytics-phrase\">「質」まで評価</span></span>",
-  "lead": "<span class=\"analytics-phrase\">クリック数だけでなく、</span><span class=\"analytics-phrase\">滞在時間・スクロール率・</span><span class=\"analytics-phrase\">有効訪問・到達を計測し、</span><span class=\"analytics-phrase\">訪問の「質」で広告を評価します。</span><span class=\"analytics-phrase\">結果はダッシュボードで</span><span class=\"analytics-phrase\">随時確認できます。</span>"
-}

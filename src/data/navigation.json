@@ -1,0 +1,291 @@
+{
+  "header": [
+    {
+      "label": "サービス",
+      "items": [
+        {
+          "href": "/guide/",
+          "label": "指定URLターゲティング広告とは",
+          "class": "nav-link"
+        },
+        {
+          "href": "/service/",
+          "label": "サービス紹介",
+          "class": "nav-link"
+        },
+        {
+          "href": "/features/url/",
+          "label": "URL指定",
+          "class": "nav-link"
+        },
+        {
+          "href": "/features/area/",
+          "label": "エリア・属性指定",
+          "class": "nav-link"
+        },
+        {
+          "href": "/features/delivery/",
+          "label": "配信面（GDN・YouTube）",
+          "class": "nav-link"
+        },
+        {
+          "href": "/features/analytics/",
+          "label": "効果測定・レポート",
+          "class": "nav-link"
+        },
+        {
+          "href": "/features/creative/",
+          "label": "クリエイティブ制作",
+          "class": "nav-link"
+        },
+        {
+          "href": "/comparison/",
+          "label": "他の広告との違い",
+          "class": "nav-link"
+        },
+        {
+          "href": "/comparison/listing/",
+          "label": "リスティング広告との違い",
+          "class": "nav-link"
+        },
+        {
+          "href": "/comparison/remarketing/",
+          "label": "リマーケティング広告との違い",
+          "class": "nav-link"
+        },
+        {
+          "href": "/comparison/sns/",
+          "label": "SNS広告との違い",
+          "class": "nav-link"
+        },
+        {
+          "href": "/how-to-choose/",
+          "label": "競合ターゲティング広告の選び方",
+          "class": "nav-link"
+        }
+      ]
+    },
+    {
+      "label": "活用方法・事例",
+      "items": [
+        {
+          "href": "/industry/",
+          "label": "業種別の活用方法",
+          "class": "nav-link"
+        },
+        {
+          "href": "/industry/dental/",
+          "label": "歯科・クリニック",
+          "class": "nav-link"
+        },
+        {
+          "href": "/industry/gym/",
+          "label": "ジム・フィットネス",
+          "class": "nav-link"
+        },
+        {
+          "href": "/industry/salon/",
+          "label": "エステ・整体",
+          "class": "nav-link"
+        },
+        {
+          "href": "/industry/restaurant/",
+          "label": "飲食店",
+          "class": "nav-link"
+        },
+        {
+          "href": "/industry/real-estate/",
+          "label": "不動産・住宅",
+          "class": "nav-link"
+        },
+        {
+          "href": "/industry/school/",
+          "label": "教育・スクール",
+          "class": "nav-link"
+        },
+        {
+          "href": "/case/",
+          "label": "導入事例",
+          "class": "nav-link"
+        }
+      ]
+    },
+    {
+      "label": "料金プラン",
+      "href": "/plan/",
+      "class": "nav-direct"
+    },
+    {
+      "label": "導入・サポート",
+      "items": [
+        {
+          "href": "/flow/",
+          "label": "導入の流れ",
+          "class": "nav-link"
+        },
+        {
+          "href": "/support/",
+          "label": "サポート体制",
+          "class": "nav-link"
+        },
+        {
+          "href": "/faq/",
+          "label": "よくある質問",
+          "class": "nav-link"
+        }
+      ]
+    },
+    {
+      "label": "お役立ち情報",
+      "items": [
+        {
+          "href": "/column/",
+          "label": "コラム",
+          "class": "nav-link"
+        },
+        {
+          "href": "/glossary/",
+          "label": "用語集",
+          "class": "nav-link"
+        },
+        {
+          "href": "/data/",
+          "label": "調査レポート",
+          "class": "nav-link"
+        },
+        {
+          "href": "/news/",
+          "label": "お知らせ",
+          "class": "nav-link"
+        }
+      ]
+    }
+  ],
+  "footer": [
+    {
+      "label": "サービス",
+      "id": "footer-links-1",
+      "items": [
+        {
+          "href": "/guide/",
+          "label": "指定URLターゲティング広告とは"
+        },
+        {
+          "href": "/service/",
+          "label": "サービス紹介"
+        },
+        {
+          "href": "/comparison/",
+          "label": "他の広告との違い"
+        },
+        {
+          "href": "/how-to-choose/",
+          "label": "競合ターゲティング広告の選び方"
+        }
+      ]
+    },
+    {
+      "label": "活用方法・事例",
+      "id": "footer-links-2",
+      "items": [
+        {
+          "href": "/industry/",
+          "label": "業種別の活用方法"
+        },
+        {
+          "href": "/case/",
+          "label": "導入事例"
+        }
+      ]
+    },
+    {
+      "label": "料金・導入・サポート",
+      "id": "footer-links-3",
+      "items": [
+        {
+          "href": "/plan/",
+          "label": "料金プラン"
+        },
+        {
+          "href": "/flow/",
+          "label": "導入の流れ"
+        },
+        {
+          "href": "/support/",
+          "label": "サポート体制"
+        },
+        {
+          "href": "/faq/",
+          "label": "よくある質問"
+        }
+      ]
+    },
+    {
+      "label": "お役立ち情報",
+      "id": "footer-links-4",
+      "items": [
+        {
+          "href": "/column/",
+          "label": "コラム"
+        },
+        {
+          "href": "/glossary/",
+          "label": "用語集"
+        },
+        {
+          "href": "/data/",
+          "label": "調査レポート"
+        },
+        {
+          "href": "/news/",
+          "label": "お知らせ"
+        }
+      ]
+    },
+    {
+      "label": "お問い合わせ・会社情報",
+      "id": "footer-links-5",
+      "items": [
+        {
+          "href": "/request/",
+          "label": "資料請求"
+        },
+        {
+          "href": "/contact/",
+          "label": "無料相談・お問い合わせ"
+        },
+        {
+          "href": "/company/",
+          "label": "運営会社"
+        },
+        {
+          "href": "/yokodori/",
+          "label": "ヨコドリについて"
+        },
+        {
+          "href": "/privacy/",
+          "label": "プライバシーポリシー"
+        },
+        {
+          "href": "/terms/",
+          "label": "利用規約"
+        },
+        {
+          "href": "/tokushoho/",
+          "label": "特定商取引法に基づく表記"
+        }
+      ]
+    }
+  ],
+  "links": {
+    "request": {
+      "href": "/request/",
+      "label": "資料請求"
+    },
+    "contact": {
+      "href": "/contact/",
+      "label": "無料相談を申し込む",
+      "shortLabel": "無料相談"
+    }
+  }
+}

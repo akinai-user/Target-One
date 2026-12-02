@@ -1,0 +1,40 @@
+<%# 共通フッター。会社表記とリンクを共通データから出力し、SPでの開閉はTypeScript側で制御する。 -%>
+<footer class="top-footer">
+  <div class="top-container">
+    <div class="top-footer-grid">
+      <div class="top-footer-about">
+        <a href="/" class="top-footer-name" aria-label="<%= site.name %> トップ"
+          ><img
+            src="/assets/images/top/logo.webp"
+            alt="<%= site.name %> 指定URLターゲティング広告"
+            width="245"
+            height="57"
+            loading="lazy"
+            decoding="async"
+        /></a>
+      </div>
+      <% for (const group of navigation.footer) { %>
+      <div class="top-footer-group">
+        <h2>
+          <button
+            class="footer-toggle"
+            aria-expanded="true"
+            aria-controls="<%= group.id %>"
+            disabled
+          >
+            <%= group.label %>
+          </button>
+        </h2>
+        <div class="top-footer-links" id="<%= group.id %>">
+          <% for (const item of group.items) { %><a href="<%= item.href %>"><%= item.label %></a
+          ><% } %>
+        </div>
+      </div>
+      <% } %>
+    </div>
+    <div class="top-footer-bottom">
+      <p><%= site.company.serviceNotice %></p>
+      <p><%= site.company.copyright %></p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,133 @@
+<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
+    <p class="shared-hero-eyebrow">FLOW</p>
+    <div class="shared-hero-copy page-hero-copy">
+      <h1 id="page-title"><span class="shared-hero-title-accent">導入の流れ</span></h1>
+      <p class="shared-hero-lead">
+        無料相談から配信開始までの流れです。毎月1〜9日のお申し込みは入稿完了次第当月中に、10日以降のお申し込みは翌月1日から掲載を開始します。
+      </p>
+    </div>
+  </div>
+</section>
+<section
+  class="section wire-section steps-section"
+  id="section-1"
+  data-wire-section="ステップ：配信開始までの流れ"
+>
+  <div class="container">
+    <h2>配信開始までの流れ</h2>
+    <div class="cards step-cards cols-4">
+      <article class="card sub-card" data-category="">
+        <div class="card-heading">
+          <img
+            src="/assets/images/top/support-consult.webp"
+            alt=""
+            width="113"
+            height="108"
+            class="card-icon"
+            loading="lazy"
+            decoding="async"
+          /><span class="card-index">01</span>
+          <h3>無料相談</h3>
+        </div>
+        <p>
+          御社・当社　｜　30〜60分 商圏・業種をお伺いし、競合URLや比較ページの棚卸しを行います。
+        </p>
+      </article>
+      <article class="card sub-card" data-category="">
+        <div class="card-heading">
+          <img
+            src="/assets/images/top/support-plan.webp"
+            alt=""
+            width="108"
+            height="108"
+            class="card-icon"
+            loading="lazy"
+            decoding="async"
+          /><span class="card-index">02</span>
+          <h3>競合分析・ご提案</h3>
+        </div>
+        <p>
+          当社　｜　24時間以内にご連絡
+          指定するURL、エリア、プランをご提案します。小規模での効果検証からでも始められます。
+        </p>
+      </article>
+      <article class="card sub-card" data-category="">
+        <div class="card-heading">
+          <img
+            src="/assets/images/top/support-start.webp"
+            alt=""
+            width="114"
+            height="108"
+            class="card-icon"
+            loading="lazy"
+            decoding="async"
+          /><span class="card-index">03</span>
+          <h3>ご契約・初期設定</h3>
+        </div>
+        <p>
+          御社・当社　｜　1〜2営業日
+          アカウント設定、ターゲティング設計、クリエイティブの準備を行います。
+        </p>
+      </article>
+      <article class="card sub-card" data-category="">
+        <div class="card-heading">
+          <img
+            src="/assets/images/top/method-analytics.webp"
+            alt=""
+            width="108"
+            height="84"
+            class="card-icon"
+            loading="lazy"
+            decoding="async"
+          /><span class="card-index">04</span>
+          <h3>配信開始</h3>
+        </div>
+        <p>
+          当社　｜　最短3営業日
+          配信を開始し、3か月で配信の反応と全体の成果を確認します。確定日は準備状況と広告審査を踏まえてご案内します。
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+<section
+  class="section wire-section pale"
+  id="section-2"
+  data-wire-section="表：ご用意いただくもの"
+>
+  <div class="container">
+    <h2>ご用意いただくもの</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">もの</th>
+            <th scope="col">内容</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">競合や比較サイトの情報</th>
+            <td>思い当たる競合や、よく比べられるサイトがあれば教えてください</td>
+          </tr>
+          <tr>
+            <th scope="row">配信したいエリア</th>
+            <td>店舗の住所や、営業しているエリア</td>
+          </tr>
+          <tr>
+            <th scope="row">広告の素材</th>
+            <td>お持ちのバナーや動画。ない場合はクリエイティブ制作で作成します</td>
+          </tr>
+          <tr>
+            <th scope="row">リンク先のページ</th>
+            <td>広告から案内するページのURL</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<%- include('/components/service-links') %>
+<%- include('/components/cta') %>

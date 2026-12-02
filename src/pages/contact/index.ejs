@@ -1,0 +1,82 @@
+<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
+    <p class="shared-hero-eyebrow">CONTACT</p>
+    <div class="shared-hero-copy page-hero-copy">
+      <h1 id="page-title">
+        <span class="shared-hero-title-accent">無料相談・お問い合わせ</span>
+      </h1>
+      <p class="shared-hero-lead">
+        商圏・業種に応じた具体的なご提案をお伝えします。お見積りは無料です。お問い合わせには24時間以内に対応します。
+      </p>
+    </div>
+  </div>
+</section>
+<section
+  class="section wire-section steps-section"
+  id="section-1"
+  data-wire-section="無料相談の流れ（A案のみ）"
+>
+  <div class="container">
+    <h2>大手広告代理店出身のプロに無料相談</h2>
+    <p class="">
+      Target-Oneは比較検討層に絞って配信する指定URLターゲティング広告です。まずは無料相談で御社に合った配信設計をご提案します。お気軽にご活用ください。
+    </p>
+    <div class="cards step-cards cols-3">
+      <article class="card sub-card" data-category="">
+        <div class="card-heading">
+          <img
+            src="/assets/images/top/support-consult.webp"
+            alt=""
+            width="113"
+            height="108"
+            class="card-icon"
+            loading="lazy"
+            decoding="async"
+          /><span class="card-index">01</span>
+          <h3>フォームの入力</h3>
+        </div>
+      </article>
+      <article class="card sub-card" data-category="">
+        <div class="card-heading">
+          <img
+            src="/assets/images/top/support-plan.webp"
+            alt=""
+            width="108"
+            height="108"
+            class="card-icon"
+            loading="lazy"
+            decoding="async"
+          /><span class="card-index">02</span>
+          <h3>日時確定</h3>
+        </div>
+        <p>お電話・メールにてご連絡させていただきます。</p>
+      </article>
+      <article class="card sub-card" data-category="">
+        <div class="card-heading">
+          <img
+            src="/assets/images/top/support-start.webp"
+            alt=""
+            width="114"
+            height="108"
+            class="card-icon"
+            loading="lazy"
+            decoding="async"
+          /><span class="card-index">03</span>
+          <h3>当日</h3>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section
+  class="section wire-section top-contact top-dark"
+  id="section-2"
+  data-wire-section="お問い合わせフォーム"
+>
+  <div class="container">
+    <h2>無料相談のお申し込み</h2>
+    <%- include('/components/form', { kind: 'contact' }) %>
+  </div>
+</section>
+<%- include('/components/service-links') %>

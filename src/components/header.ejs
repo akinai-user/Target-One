@@ -1,0 +1,48 @@
+<%# 共通ヘッダー。リンクはナビゲーションJSONからHTMLとして出力し、TOPの相談導線はページ内リンクを使う。 -%>
+<header class="header top-header">
+  <div class="header-inner">
+    <a class="top-logo" href="/" aria-label="<%= site.name %> トップ">
+      <img
+        src="/assets/images/top/logo.webp"
+        alt="<%= site.name %> 指定URLターゲティング広告"
+        width="245"
+        height="57"
+        class=""
+        fetchpriority="high"
+        decoding="async"
+      />
+    </a>
+    <button
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="navigation"
+      aria-label="メニューを開く"
+    >
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav id="navigation" aria-label="メインナビゲーション">
+      <% for (const group of navigation.header) { %>
+      <% if (group.items) { %>
+      <details class="nav-group">
+        <summary><%= group.label %></summary>
+        <div class="dropdown">
+          <% for (const item of group.items) { %>
+          <a class="<%= item.class %>" href="<%= item.href %>"><%= item.label %></a>
+          <% } %>
+        </div>
+      </details>
+      <% } else { %>
+      <a class="<%= group.class %>" href="<%= group.href %>"><%= group.label %></a>
+      <% } %>
+      <% } %>
+    </nav>
+    <div class="header-cta">
+      <a class="top-button top-button-outline" href="<%= navigation.links.request.href %>"
+        ><%= navigation.links.request.label %></a
+      >
+      <a class="top-button top-button-orange" href="<%= page.contactHref %>"
+        ><%= navigation.links.contact.shortLabel %></a
+      >
+    </div>
+  </div>
+</header>

@@ -1,0 +1,49 @@
+<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
+    <p class="shared-hero-eyebrow">DOCUMENT</p>
+    <div class="shared-hero-copy page-hero-copy">
+      <h1 id="page-title"><span class="shared-hero-title-accent">資料請求</span></h1>
+      <p class="shared-hero-lead">
+        Target-Oneの仕組み、料金プラン、業種別の活用方法をまとめたサービス資料を、無料でお送りします。
+      </p>
+    </div>
+  </div>
+</section>
+<section class="section wire-section" id="section-1" data-wire-section="資料の紹介＋フォーム">
+  <div class="container document-layout">
+    <div class="document-intro">
+      <figure>
+        <img
+          src="/assets/images/M10.webp"
+          alt="資料の表紙 （サービス資料）"
+          width="600"
+          height="800"
+          class=""
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>※掲載画像はイメージです。</figcaption>
+      </figure>
+      <p class="">#サービス概要 #料金 #活用方法</p>
+      <p class="">
+        Target-Oneがどんなサービスか、何ができて、いくらかかるのかを15ページにまとめた資料です。
+      </p>
+      <h2>こんな方におすすめ</h2>
+      <p class="check">✓ 競合に流れているお客様を取り戻したい方</p>
+      <p class="check">✓ 今の広告の費用対効果に悩んでいる方</p>
+      <p class="check">✓ 社内で検討するための資料がほしい方</p>
+      <h2>この資料でわかること</h2>
+      <p class="check">✓ 指定URLターゲティング広告の仕組み</p>
+      <p class="check">✓ 他の広告施策との違い</p>
+      <p class="check">✓ 料金プランと導入の流れ</p>
+      <p class="check">✓ 業種別の活用方法</p>
+    </div>
+    <div class="document-form">
+      <h2>必要事項を入力してください</h2>
+      <%- include('/components/form', { kind: 'request' }) %>
+    </div>
+  </div>
+</section>
+<%- include('/components/service-links') %>
+<%- include('/components/cta') %>

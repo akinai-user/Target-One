@@ -1,0 +1,55 @@
+// 共通のCSS変数と見出しの基本設定。出力順を保つため、変数定義と本文ルールを分ける。
+@use 'variables' as tokens;
+
+@mixin properties {
+  :root {
+    --navy: #{tokens.$navy};
+    --deep: #{tokens.$deep};
+    --blue: #{tokens.$blue};
+    --orange: #{tokens.$orange};
+    --ink: #{tokens.$ink};
+    --muted: #68798e;
+    --line: #dce5ef;
+    --pale: #f3f7fc;
+    --white: #{tokens.$white};
+  }
+}
+
+@mixin styles {
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  p {
+    + p {
+      margin-top: tokens.$paragraph-gap;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: tokens.$font-heading-weight;
+    line-height: 1.6;
+    letter-spacing: tokens.$font-heading-tracking;
+  }
+
+  h2 {
+    font-size: 29px;
+    margin-bottom: 30px;
+  }
+
+  h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    &:not(:first-child) {
+      margin-top: 32px;
+    }
+  }
+}

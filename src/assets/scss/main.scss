@@ -1,0 +1,42 @@
+@use 'sass:meta';
+@use 'sass:map';
+@use 'foundation/base';
+@use 'foundation/reset';
+@use 'layout/site';
+@use 'components/shared';
+@forward 'foundation/variables';
+
+// ページ設定で指定したスタイルだけを、既存のカスケード順を保って読み込む。
+$layers: ('style', 'top', 'pages', 'top-motion', 'sub-components', 'typography') !default;
+// ページ固有のSCSSはEJSと同じフォルダ、共通パーツはassets/scss内から読み込む。
+$modules: (
+  'top': '../../pages/style',
+  'pages': 'components/sub-pages',
+  'top-motion': 'components/animation',
+  'sub-components': 'components/sub-components',
+  'typography': 'foundation/typography',
+  'guide': 'components/guide',
+  'top-contact': '../../pages/contact',
+  'service': '../../pages/service/style',
+  'feature-delivery': '../../pages/features/delivery/style',
+  'feature-area': '../../pages/features/area/style',
+  'feature-creative': '../../pages/features/creative/style',
+  'feature-analytics': '../../pages/features/analytics/style',
+  'feature-url': '../../pages/features/url/style',
+);
+@each $layer in $layers {
+  // 共通の基礎・レイアウト・UIは、順序を変えると表示が変わるため一括で並べ替えない。
+  @if $layer == 'style' {
+    @include base.properties;
+    @include reset.styles;
+    @include base.styles;
+    @include site.shell;
+    @include shared.styles;
+    @include site.footer;
+    @include shared.responsive;
+  } @else if map.has-key($modules, $layer) {
+    @include meta.load-css(map.get($modules, $layer));
+  } @else {
+    @error 'Unknown style layer: #{$layer}';
+  }
+}

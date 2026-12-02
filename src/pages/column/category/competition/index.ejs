@@ -1,0 +1,34 @@
+<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
+    <p class="shared-hero-eyebrow">COLUMN</p>
+    <div class="shared-hero-copy page-hero-copy">
+      <h1 id="page-title"><span class="shared-hero-title-accent">競合対策のコラム</span></h1>
+      <p class="shared-hero-lead">
+        競合対策やWeb広告の運用、業種別の集客方法など、集客に役立つ情報をお届けします。
+      </p>
+    </div>
+  </div>
+</section>
+<section class="section wire-section" id="section-1" data-wire-section="一覧">
+  <div class="container">
+    <div class="cards cols-3">
+      <a class="card sub-card" href="/column/remarketing/" data-category="競合対策"
+        ><img
+          src="/assets/images/M06.webp"
+          alt="コラムのイメージ"
+          width="1200"
+          height="630"
+          class="card-photo"
+          loading="lazy"
+          decoding="async"
+        /><span class="card-index">競合対策</span>
+        <h3>【仮】リマーケティングだけでは届かない「まだ自社を知らない見込み客」とは</h3>
+        <p>競合対策｜2026.10.10 #リマーケティング</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      >
+    </div>
+  </div>
+</section>
+<%- include('/components/service-links') %>
+<%- include('/components/cta') %>

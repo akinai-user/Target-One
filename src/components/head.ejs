@@ -1,0 +1,20 @@
+<%# 共通のhead。既存のmeta・OGP・JSON-LDをページ設定から出力し、環境に応じたアセットを読み込む。 -%>
+<% for (const meta of page.meta) {
+  const values = { ...meta };
+  if (meta.name === 'description') values.content = page.description;
+  if (meta.property?.startsWith('og:')) values.content = page.ogp[meta.property.slice(3)];
+%><meta <%- attributes(values) %> /><% } %>
+<title><%= page.title %></title>
+<% if (page.canonical) { %><link rel="canonical" href="<%= page.canonical %>" /><% } %>
+<% for (const link of page.links) { %><link <%- attributes(link) %> /><% } %>
+<% for (const schema of page.schemas) { %>
+<script type="application/ld+json">
+  <%- serializeJsonLd(schema) %>
+</script>
+<% } %>
+<link rel="stylesheet" href="/assets/css/<%= cssFile %>" />
+<% if (dev) { %>
+<script type="module" src="/assets/ts/main.ts"></script>
+<% } else { %>
+<script defer src="/assets/js/main.js"></script>
+<% } %>

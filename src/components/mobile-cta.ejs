@@ -1,0 +1,8 @@
+<%# SP用の固定CTA。TOPではページ内の相談フォームへ、下層ページでは相談ページへ案内する。 -%>
+<div class="mobile-cta">
+  <a class="top-button top-button-outline" href="<%= navigation.links.request.href %>"
+    ><%= navigation.links.request.label %></a
+  ><a class="top-button top-button-orange" href="<%= page.contactHref %>"
+    ><%= navigation.links.contact.label %></a
+  >
+</div>

@@ -1,0 +1,25 @@
+<%# 下層ページ共通の相談案内。ボタンの導線と連絡先は共通データで管理する。 -%>
+<section class="section shared-contact top-dark">
+  <div class="container">
+    <h2><span class="cta-accent">無料相談</span>に申し込む</h2>
+    <p>
+      商圏・業種に応じた具体的なご提案をお伝えします。<br />お問い合わせには24時間以内に対応します。
+    </p>
+    <div class="buttons">
+      <a class="top-button top-button-orange" href="<%= navigation.links.contact.href %>"
+        ><%= navigation.links.contact.label %></a
+      ><a class="top-button top-button-outline" href="<%= navigation.links.request.href %>"
+        ><%= navigation.links.request.label %></a
+      >
+    </div>
+    <p class="shared-contact-address">
+      <span
+        >お電話：<a href="tel:<%= site.company.phone.replace(/-/g, '') %>"
+          ><%= site.company.phone %></a
+        ></span
+      >　<span
+        >メール：<a href="mailto:<%= site.company.email %>"><%= site.company.email %></a></span
+      >
+    </p>
+  </div>
+</section>

@@ -2,11 +2,29 @@
   "devDependencies": {
     "@prettier/plugin-php": "^0.26.0",
     "@prettier/plugin-xml": "^3.4.2",
-    "prettier": "^3.10.1"
+    "@types/node": "^22.20.7",
+    "ejs": "^7.0.2",
+    "prettier": "^3.10.1",
+    "prettier-plugin-ejs": "^1.0.4",
+    "sass": "^1.108.2",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.0"
   },
   "private": true,
   "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && node src/tools/check.mjs",
+    "build": "npm run typecheck && node build.mjs",
+    "preview": "vite preview --mode pages",
     "format": "prettier --write . --ignore-unknown",
-    "format:check": "prettier --check . --ignore-unknown"
-  }
+    "format:check": "prettier --check . --ignore-unknown",
+    "build:production": "npm run build -- --mode production",
+    "preview:production": "vite preview --mode production --base /",
+    "test": "node --test src/tools/*.test.mjs"
+  },
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  },
+  "type": "module"
 }

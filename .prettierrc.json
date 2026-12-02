@@ -1,5 +1,5 @@
 {
-  "plugins": ["@prettier/plugin-php", "@prettier/plugin-xml"],
+  "plugins": ["@prettier/plugin-php", "@prettier/plugin-xml", "prettier-plugin-ejs"],
   "printWidth": 100,
   "tabWidth": 2,
   "useTabs": false,
@@ -20,6 +20,13 @@
       "options": {
         "parser": "xml",
         "xmlWhitespaceSensitivity": "ignore"
+      }
+    },
+    {
+      "files": "*.ejs",
+      "options": {
+        "parser": "html",
+        "htmlWhitespaceSensitivity": "css"
       }
     }
   ]

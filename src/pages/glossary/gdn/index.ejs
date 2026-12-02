@@ -1,0 +1,55 @@
+<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
+    <p class="shared-hero-eyebrow">GLOSSARY</p>
+    <div class="shared-hero-copy page-hero-copy">
+      <h1 id="page-title">
+        <span class="shared-hero-title-accent">GDN（Googleディスプレイネットワーク）とは</span>
+      </h1>
+      <p class="shared-hero-lead">
+        Googleが提携するWebサイトやアプリに、バナーなどの広告を表示できる配信網。
+      </p>
+    </div>
+  </div>
+</section>
+<section class="section wire-section" id="section-1" data-wire-section="詳しい説明">
+  <div class="container">
+    <h2>GDN（Googleディスプレイネットワーク）の活用</h2>
+    <p class="">Googleが提携するWebサイトやアプリに、バナーなどの広告を表示できる配信網。</p>
+    <div class="cards cols-3">
+      <a class="card sub-card" href="/guide/" data-category=""
+        ><div class="card-heading">
+          <img
+            src="/assets/images/top/method-url.webp"
+            alt=""
+            width="112"
+            height="80"
+            class="card-icon"
+            loading="lazy"
+            decoding="async"
+          /><span class="card-index">01</span>
+          <h3>指定URLターゲティング広告とは</h3>
+        </div>
+        <p>関連する仕組みを読む →</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      ><a class="card sub-card" href="/features/analytics/" data-category=""
+        ><div class="card-heading">
+          <img
+            src="/assets/images/top/method-analytics.webp"
+            alt=""
+            width="108"
+            height="84"
+            class="card-icon"
+            loading="lazy"
+            decoding="async"
+          /><span class="card-index">02</span>
+          <h3>効果測定・レポート</h3>
+        </div>
+        <p>指標の活用方法を読む →</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      >
+    </div>
+  </div>
+</section>
+<%- include('/components/service-links') %>
+<%- include('/components/cta') %>

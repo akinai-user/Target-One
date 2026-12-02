@@ -1,0 +1,213 @@
+/* /features/area/ 専用。エリア指定方法とURL指定との組み合わせを表示する。 */
+.page-feature-area {
+  .area-main {
+    .area-methods {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding-bottom: clamp(72px, 8vw, 112px);
+      background: #fff;
+    }
+  }
+
+  .area-methods {
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      width: clamp(240px, 28vw, 430px);
+      aspect-ratio: 1;
+      background: url('../images/features/url-target.svg') center / contain no-repeat;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    &::before {
+      top: -40px;
+      left: -110px;
+    }
+
+    &::after {
+      bottom: -40px;
+      right: -110px;
+    }
+  }
+
+  .area-main {
+    .area-methods {
+      h2 {
+        margin-bottom: 44px;
+      }
+    }
+  }
+
+  .area-table-wrap {
+    overflow: hidden;
+    border: 1px solid #d2e2f7;
+    border-radius: 18px;
+    box-shadow: 0 10px 22px #{'#164a861c'};
+    background: #fff;
+  }
+
+  .area-main {
+    .area-table {
+      width: 100%;
+      min-width: 0;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: var(--guide-body);
+      line-height: 1.8;
+    }
+  }
+
+  .area-method-col {
+    width: 38%;
+  }
+
+  .area-main {
+    .area-table {
+      :is(th, td) {
+        min-width: 0;
+        padding: 20px 28px;
+        border: 0;
+        border-right: 1px solid #d8e6f7;
+        border-bottom: 1px solid #d8e6f7;
+        text-align: left;
+        vertical-align: middle;
+        white-space: normal;
+        line-break: strict;
+        overflow-wrap: normal;
+      }
+    }
+  }
+
+  .area-table {
+    thead {
+      background:
+        linear-gradient(135deg, transparent 87%, #0951af 87.2%, #0b3370 93%, transparent 93.2%),
+        linear-gradient(#184b90, #092650);
+    }
+  }
+
+  .area-main {
+    .area-table {
+      thead th {
+        color: #fff;
+        background: transparent;
+        font-size: var(--guide-card-title);
+        font-weight: 800;
+        border-right-color: #7699c8;
+      }
+
+      tbody th {
+        color: #072653;
+        background: #edf4fc;
+        font-size: var(--guide-card-title);
+        font-weight: 800;
+      }
+    }
+  }
+
+  .area-table {
+    td {
+      color: #080f2c;
+      background: #fff;
+    }
+  }
+
+  .area-main {
+    .area-table {
+      tr > :last-child {
+        border-right: 0;
+      }
+
+      tbody tr:last-child > * {
+        border-bottom: 0;
+      }
+    }
+
+    .area-combination {
+      h2 {
+        font-size: clamp(30px, 3.5vw, 48px);
+        margin-bottom: 24px;
+      }
+
+      p {
+        max-width: 1100px;
+      }
+
+      p + p {
+        margin-top: 22px;
+      }
+    }
+  }
+}
+
+/* 語句のまとまりで改行し、狭い画面では長い語句も折り返せるようにする。 */
+.page-feature-area {
+  .area-copy-phrase {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: baseline;
+  }
+
+  .area-main {
+    :is(.shared-hero-lead, .area-combination p, .shared-invitation p) {
+      text-wrap: pretty;
+      line-break: strict;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .area-hero-label {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .area-hero-separator {
+      display: none;
+    }
+
+    .area-main {
+      .area-methods {
+        h2 {
+          margin-bottom: 28px;
+        }
+      }
+    }
+
+    .area-method-col {
+      width: 42%;
+    }
+
+    .area-main {
+      .area-table {
+        :is(th, td) {
+          padding: 16px 12px;
+          font-size: 14px;
+          line-height: 1.8;
+        }
+      }
+    }
+
+    .area-method-note {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(10px, 2.8vw, 12px);
+      white-space: nowrap;
+    }
+
+    .area-sentence-break {
+      display: none;
+    }
+
+    .area-methods {
+      &::before,
+      &::after {
+        opacity: 0.08;
+      }
+    }
+  }
+}

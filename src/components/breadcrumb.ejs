@@ -1,0 +1,10 @@
+<%# 共通パンくず。空白抑制タグでリンクと区切りの間隔を保ち、リンクと現在地を描き分ける。 -%>
+<nav <%- attributes(breadcrumb.attributes) %>>
+  <%_ for (const item of breadcrumb.items) { _%>
+  <%_ if (item.tag === 'a') { _%>
+  <a <%- attributes(item.attributes) %>><%= item.label %></a>
+  <%_ } else { _%>
+  <span <%- attributes(item.attributes) %>><%= item.label %></span>
+  <%_ } _%>
+  <%_ } _%>
+</nav>

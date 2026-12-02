@@ -1,0 +1,121 @@
+<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
+    <p class="shared-hero-eyebrow">COLUMN</p>
+    <div class="shared-hero-copy page-hero-copy">
+      <h1 id="page-title"><span class="shared-hero-title-accent">コラム</span></h1>
+      <p class="shared-hero-lead">
+        競合対策やWeb広告の運用、業種別の集客方法など、集客に役立つ情報をお届けします。
+      </p>
+    </div>
+  </div>
+</section>
+<div
+  class="container filters"
+  data-wire-section="絞り込み（カテゴリ・タグ）"
+  style="--filter-columns: 5"
+  aria-label="カテゴリで絞り込み"
+>
+  <button class="filter active" data-filter="すべて" aria-pressed="true">すべて</button
+  ><button class="filter" data-filter="基礎知識" aria-pressed="false">基礎知識</button
+  ><button class="filter" data-filter="競合対策" aria-pressed="false">競合対策</button
+  ><button class="filter" data-filter="Web広告運用" aria-pressed="false">Web広告運用</button
+  ><button class="filter" data-filter="業種別集客" aria-pressed="false">業種別集客</button>
+</div>
+<div class="container category-links">
+  カテゴリページ：<a class="category-link" href="/column/category/basics/">基礎知識</a
+  ><a class="category-link" href="/column/category/competition/">競合対策</a
+  ><a class="category-link" href="/column/category/advertising/">Web広告運用</a
+  ><a class="category-link" href="/column/category/industry/">業種別集客</a>
+</div>
+<section class="section wire-section pale" id="section-2" data-wire-section="一覧">
+  <div class="container">
+    <div class="cards cols-3">
+      <a class="card sub-card" href="/column/sample/" data-category="基礎知識"
+        ><img
+          src="/assets/images/M06.webp"
+          alt="コラムのイメージ"
+          width="1200"
+          height="630"
+          class="card-photo"
+          loading="lazy"
+          decoding="async"
+        /><span class="card-index">基礎知識</span>
+        <h3>競合サイトの訪問者に広告を出す方法と、成果を出すための3つのコツ</h3>
+        <p>基礎知識｜2026.10.14 #指定URLターゲティング #始め方</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      ><a class="card sub-card" href="/how-to-choose/" data-category="基礎知識"
+        ><img
+          src="/assets/images/M05.webp"
+          alt="コラムのイメージ"
+          width="1200"
+          height="630"
+          class="card-photo"
+          loading="lazy"
+          decoding="async"
+        /><span class="card-index">基礎知識</span>
+        <h3>競合ターゲティング広告の選び方</h3>
+        <p>比較するときの5つのポイント：基礎知識｜2026.10.14 #比較 #選び方</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      ><a class="card sub-card" href="/column/remarketing/" data-category="競合対策"
+        ><img
+          src="/assets/images/M06.webp"
+          alt="コラムのイメージ"
+          width="1200"
+          height="630"
+          class="card-photo"
+          loading="lazy"
+          decoding="async"
+        /><span class="card-index">競合対策</span>
+        <h3>【仮】リマーケティングだけでは届かない「まだ自社を知らない見込み客」とは</h3>
+        <p>競合対策｜2026.10.10 #リマーケティング</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      ><a class="card sub-card" href="/column/cpc/" data-category="Web広告運用"
+        ><img
+          src="/assets/images/M05.webp"
+          alt="コラムのイメージ"
+          width="1200"
+          height="630"
+          class="card-photo"
+          loading="lazy"
+          decoding="async"
+        /><span class="card-index">Web広告運用</span>
+        <h3>【仮】リスティング広告のクリック単価が上がり続けるときの打ち手</h3>
+        <p>Web広告運用｜2026.10.07 #リスティング広告 #CPA</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      ><a class="card sub-card" href="/column/dental/" data-category="業種別集客"
+        ><img
+          src="/assets/images/M06.webp"
+          alt="コラムのイメージ"
+          width="1200"
+          height="630"
+          class="card-photo"
+          loading="lazy"
+          decoding="async"
+        /><span class="card-index">業種別集客</span>
+        <h3>【仮】歯科医院の集客で競合医院に選ばれるために見直したい3つのこと</h3>
+        <p>業種別集客｜2026.10.03 #歯科・クリニック</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      ><a class="card sub-card" href="/column/quality/" data-category="Web広告運用"
+        ><img
+          src="/assets/images/M05.webp"
+          alt="コラムのイメージ"
+          width="1200"
+          height="630"
+          class="card-photo"
+          loading="lazy"
+          decoding="async"
+        /><span class="card-index">Web広告運用</span>
+        <h3>【仮】クリック数より「訪問の質」で広告を評価すべき理由</h3>
+        <p>Web広告運用｜2026.09.30 #効果測定</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      >
+    </div>
+  </div>
+</section>
+<div class="container more-wrap" data-wire-section="もっと見る">
+  <button class="more-button top-button top-button-outline">もっと見る ↓</button>
+  <p class="note more-note" hidden>現在掲載中のコンテンツは以上です。</p>
+</div>
+<%- include('/components/service-links') %>
+<%- include('/components/cta') %>

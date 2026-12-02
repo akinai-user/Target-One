@@ -1,0 +1,50 @@
+<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
+    <p class="shared-hero-eyebrow">REPORT</p>
+    <div class="shared-hero-copy page-hero-copy">
+      <h1 id="page-title">
+        <span class="shared-hero-title-accent">【準備中】比較検討層 広告配信レポート</span>
+      </h1>
+      <p class="shared-hero-lead">
+        300アカウント超の運用実績から、比較検討層への配信で何が起きているかをまとめたレポートです。※公開準備中のため、内容は仮です。
+      </p>
+    </div>
+  </div>
+</section>
+<section class="section wire-section" id="section-1" data-wire-section="資料の紹介＋フォーム">
+  <div class="container document-layout">
+    <div class="document-intro">
+      <figure>
+        <img
+          src="/assets/images/M09.webp"
+          alt="資料の表紙 （調査レポート）"
+          width="600"
+          height="800"
+          class=""
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>※掲載画像はイメージです。</figcaption>
+      </figure>
+      <p class="">#調査データ #比較検討層</p>
+      <p class="">
+        比較検討層に配信したときのCVR・CPAの傾向を、業種別・指定URLの種類別に集計しました。集計期間・対象アカウント数・集計方法もあわせて公開します。
+      </p>
+      <h2>こんな方におすすめ</h2>
+      <p class="check">✓ 広告の費用対効果を見直したい方</p>
+      <p class="check">✓ 社内で新しい施策を提案する材料がほしい方</p>
+      <p class="check">✓ 自社の業種での傾向を知りたい方</p>
+      <h2>この資料でわかること</h2>
+      <p class="check">✓ 比較検討層のCVR・CPAの傾向</p>
+      <p class="check">✓ 業種別の成果データ</p>
+      <p class="check">✓ 指定URLの種類による成果の違い</p>
+    </div>
+    <div class="document-form">
+      <h2>必要事項を入力してください</h2>
+      <%- include('/components/form', { kind: 'request' }) %>
+    </div>
+  </div>
+</section>
+<%- include('/components/service-links') %>
+<%- include('/components/cta') %>

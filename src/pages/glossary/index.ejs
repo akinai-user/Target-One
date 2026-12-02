@@ -1,0 +1,72 @@
+<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
+    <p class="shared-hero-eyebrow">GLOSSARY</p>
+    <div class="shared-hero-copy page-hero-copy">
+      <h1 id="page-title"><span class="shared-hero-title-accent">用語集</span></h1>
+      <p class="shared-hero-lead">
+        Web広告や指定URLターゲティングに関する用語を、わかりやすく解説します。
+      </p>
+    </div>
+  </div>
+</section>
+<div
+  class="container filters"
+  data-wire-section="絞り込み（カテゴリ・タグ）"
+  style="--filter-columns: 8"
+  aria-label="カテゴリで絞り込み"
+>
+  <button class="filter active" data-filter="すべて" aria-pressed="true">すべて</button
+  ><button class="filter" data-filter="あ行" aria-pressed="false">あ行</button
+  ><button class="filter" data-filter="か行" aria-pressed="false">か行</button
+  ><button class="filter" data-filter="さ行" aria-pressed="false">さ行</button
+  ><button class="filter" data-filter="は行" aria-pressed="false">は行</button
+  ><button class="filter" data-filter="や行" aria-pressed="false">や行</button
+  ><button class="filter" data-filter="ら行" aria-pressed="false">ら行</button
+  ><button class="filter" data-filter="英数字" aria-pressed="false">英数字</button>
+</div>
+<section class="section wire-section pale" id="section-2" data-wire-section="一覧">
+  <div class="container">
+    <div class="cards term-cards cols-3">
+      <a class="card sub-card" href="/glossary/sample/" data-category="さ行"
+        ><span class="card-index">さ行</span>
+        <h3>指定URLターゲティング</h3>
+        <p>指定したURLのページを閲覧したユーザーに、広告を配信する手法。</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      ><a class="card sub-card" href="/glossary/remarketing/" data-category="ら行"
+        ><span class="card-index">ら行</span>
+        <h3>リマーケティング</h3>
+        <p>
+          自社サイトを一度訪れたユーザーに、再度広告を配信する手法。リターゲティングとも呼ばれる。
+        </p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      ><a class="card sub-card" href="/glossary/gdn/" data-category="英数字"
+        ><span class="card-index">英数字</span>
+        <h3>GDN（Googleディスプレイネットワーク）</h3>
+        <p>Googleが提携するWebサイトやアプリに、バナーなどの広告を表示できる配信網。</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      ><a class="card sub-card" href="/glossary/cvr/" data-category="英数字"
+        ><span class="card-index">英数字</span>
+        <h3>CVR（コンバージョン率）</h3>
+        <p>広告から訪れた人のうち、予約や問い合わせなどの成果に至った人の割合。</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      ><a class="card sub-card" href="/glossary/cpa/" data-category="英数字"
+        ><span class="card-index">英数字</span>
+        <h3>CPA（顧客獲得単価）</h3>
+        <p>成果1件を獲得するためにかかった広告費。</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      ><a class="card sub-card" href="/glossary/comparison-stage/" data-category="は行"
+        ><span class="card-index">は行</span>
+        <h3>比較検討層</h3>
+        <p>購入や契約の候補を複数比べている段階のユーザー。購買意欲が高い。</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      >
+    </div>
+  </div>
+</section>
+<div class="container more-wrap" data-wire-section="もっと見る">
+  <button class="more-button top-button top-button-outline">もっと見る ↓</button>
+  <p class="note more-note" hidden>現在掲載中のコンテンツは以上です。</p>
+</div>
+<%- include('/components/service-links') %>
+<%- include('/components/cta') %>

@@ -1,0 +1,86 @@
+<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
+    <p class="shared-hero-eyebrow">COMPARISON</p>
+    <div class="shared-hero-copy page-hero-copy">
+      <h1 id="page-title"><span class="shared-hero-title-accent">SNS広告との違い</span></h1>
+      <p class="shared-hero-lead">
+        SNS広告は興味関心をもとに広く届け、Target-Oneは比較検討中という「意図」をもとに届けます。
+      </p>
+    </div>
+  </div>
+</section>
+<section class="section wire-section" id="section-1" data-wire-section="問いかけ見出し＋結論">
+  <div class="container">
+    <h2>SNS広告と、何が違うの？</h2>
+    <p class="">SNS広告は「広く」、Target-Oneは「比べている人に絞って」届けます。</p>
+    <p class="">
+      SNS広告は、年齢や興味関心の推定をもとに多くの人に届けられます。認知を広げるのに向いていますが、今まさに比べている人かどうかはわかりません。
+    </p>
+    <p class="">
+      Target-Oneは、実際に閲覧したページをもとに届けるため、件数は絞られる一方で見込み度が高くなります。
+    </p>
+  </div>
+</section>
+<section class="section wire-section pale" id="section-2" data-wire-section="比較表">
+  <div class="container">
+    <h2>比較表</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">項目</th>
+            <th scope="col">SNS広告</th>
+            <th scope="col" class="target-cell">Target-One</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">配信のきっかけ</th>
+            <td>年齢・興味関心などの推定</td>
+            <td class="target-cell">実際に閲覧したページ</td>
+          </tr>
+          <tr>
+            <th scope="row">届く範囲</th>
+            <td>広い</td>
+            <td class="target-cell">指定したURLの閲覧者に絞られる</td>
+          </tr>
+          <tr>
+            <th scope="row">見込み度</th>
+            <td>ばらつきがある</td>
+            <td class="target-cell">比較検討中の人に絞られるため高い</td>
+          </tr>
+          <tr>
+            <th scope="row">見られ方</th>
+            <td>フィードを流し見している場面が多い</td>
+            <td class="target-cell">ニュースや動画など情報を見ている場面</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="">成果は業種・地域・予算によって異なり、特定の成果を保証するものではありません。</p>
+  </div>
+</section>
+<section
+  class="section wire-section"
+  id="section-3"
+  data-wire-section="使い分け（どちらが向いているか）"
+>
+  <div class="container">
+    <h2>どちらが向いているか</h2>
+    <div class="cards cols-2">
+      <article class="card sub-card" data-category="">
+        <span class="card-index">01</span>
+        <h3>SNS広告が向いている</h3>
+        <p>新商品の認知を広げたい、まだ課題に気づいていない層にも知ってもらいたいとき。</p>
+      </article>
+      <article class="card sub-card" data-category="">
+        <span class="card-index">02</span>
+        <h3>Target-Oneが向いている</h3>
+        <p>競合と比べている人を取り込みたい、問い合わせや予約を増やしたいとき。</p>
+      </article>
+    </div>
+  </div>
+</section>
+<%- include('/components/service-links') %>
+<%- include('/components/cta') %>

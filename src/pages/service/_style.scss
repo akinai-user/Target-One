@@ -1,0 +1,218 @@
+/* /service/ 専用。ガイド共通パーツにサービス紹介の固有スタイルを追加する。 */
+.page-service-intro {
+  .service-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .service-main {
+    .service-features {
+      background: #f3fcff;
+    }
+  }
+
+  .service-feature {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    transition:
+      transform 0.4s var(--motion-ease),
+      box-shadow 0.4s ease;
+
+    &:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+  }
+
+  .service-main {
+    .service-feature-heading {
+      grid-template-columns: 88px minmax(0, 1fr);
+      margin-bottom: 16px;
+    }
+  }
+
+  .service-feature {
+    .top-link {
+      align-self: flex-end;
+      margin-top: auto;
+      padding-top: 14px;
+    }
+
+    h3 {
+      text-wrap: balance;
+    }
+  }
+
+  .service-main {
+    .service-preview {
+      background: #fff;
+    }
+  }
+
+  .service-preview {
+    &::before,
+    &::after {
+      content: none;
+    }
+
+    .container {
+      align-items: start;
+    }
+
+    .image-section-copy {
+      padding-top: 8px;
+    }
+
+    figure {
+      max-width: none;
+    }
+  }
+
+  .service-feature {
+    &:focus-visible {
+      outline: 3px solid #329dff;
+      outline-offset: 5px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 28px #{'#2373ca26'};
+      }
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1099px) {
+    .service-feature-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .service-feature {
+      &:nth-child(4) {
+        grid-column: span 2;
+      }
+
+      &:last-child {
+        grid-column: 2 / span 2;
+      }
+    }
+  }
+
+  @media (max-width: 767px) {
+    .service-feature-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .service-feature {
+      &,
+      &:nth-child(4) {
+        grid-column: auto;
+      }
+    }
+
+    .service-main {
+      .service-feature-heading {
+        grid-template-columns: 64px minmax(0, 1fr);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-feature {
+      transition: none;
+    }
+
+    .service-feature:hover {
+      transform: none;
+    }
+  }
+}
+
+/* 特定の画面幅で改行を固定せず、日本語の語句や手順のラベルをまとめる。 */
+
+.page-service-intro {
+  .service-phrase {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: baseline;
+  }
+
+  .service-main {
+    :is(p, h2, h3) {
+      line-break: strict;
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .guide-concern-grid {
+      p {
+        font-size: clamp(15px, 1.25vw, 17px);
+      }
+    }
+
+    .guide-step-grid {
+      li > div {
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      img {
+        width: 64px;
+        height: 64px;
+      }
+
+      h3 {
+        font-size: 18px;
+        letter-spacing: 0;
+      }
+    }
+  }
+
+  .service-step-line {
+    display: block;
+  }
+
+  .service-main {
+    .service-feature-heading {
+      grid-template-columns: 80px minmax(0, 1fr);
+      gap: 12px;
+
+      h3 {
+        padding-left: 14px;
+        font-size: 18px;
+        text-wrap: pretty;
+      }
+    }
+  }
+
+  .service-feature-heading {
+    .service-phrase {
+      display: inline-block;
+    }
+  }
+
+  .service-feature {
+    &[href='/features/delivery/'] h3 .service-phrase {
+      display: block;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .guide-concern-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .service-main .service-feature-heading {
+      grid-template-columns: 64px minmax(0, 1fr);
+    }
+
+    .service-main .guide-concern-grid p {
+      font-size: 16px;
+    }
+  }
+}

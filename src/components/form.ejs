@@ -1,0 +1,594 @@
+<%# 共通フォーム。topは入力・確認・完了の画面切替、requestは資料請求、contactは下層の相談フォームを出力する。 -%>
+<% if (kind === 'top') { %>
+<section class="top-contact top-dark consult" id="contact" aria-labelledby="consult-title">
+  <div class="top-container">
+    <div data-consult-screen="input">
+      <p class="top-eyebrow">CONTACT</p>
+      <h2 class="top-centered" id="consult-title">
+        <span class="consult-phrase">まずは、</span
+        ><span class="consult-phrase"><span class="consult-title-accent">競合の状況</span>を</span
+        ><span class="consult-phrase">見てみませんか</span>
+      </h2>
+      <p class="top-contact-lead">
+        <span class="consult-phrase">商圏・業種に応じた</span
+        ><span class="consult-phrase">具体的なご提案を、</span
+        ><span class="consult-phrase">その場でお伝えします。</span
+        ><span class="consult-phrase">お見積り無料。</span
+        ><span class="consult-phrase">お問い合わせには</span
+        ><span class="consult-phrase">24時間以内に対応します。</span>
+      </p>
+      <form
+        class="consult-panel consult-form"
+        action="/api/contact.php"
+        method="post"
+        data-contact
+        data-inline-contact
+        novalidate
+      >
+        <input type="hidden" name="form_type" value="無料相談" />
+        <input type="hidden" name="form_layout" value="consultation-v2" />
+        <input type="hidden" name="token" />
+        <div class="honey" aria-hidden="true">
+          <label>Website<input name="website_check" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <ol class="consult-steps" aria-label="お申し込みの流れ">
+          <li class="consult-step">
+            <span class="consult-step-number">STEP.01</span>
+            <h3>フォームの入力</h3>
+            <img
+              src="/assets/images/contact/step-input.svg"
+              alt=""
+              width="160"
+              height="112"
+              loading="lazy"
+            />
+          </li>
+          <li class="consult-step">
+            <span class="consult-step-number">STEP.02</span>
+            <h3>日時確定</h3>
+            <p>
+              <span class="consult-phrase">お電話・メールにて</span
+              ><span class="consult-phrase">ご連絡させていただきます。</span>
+            </p>
+            <img
+              src="/assets/images/contact/step-schedule.svg"
+              alt=""
+              width="160"
+              height="112"
+              loading="lazy"
+            />
+          </li>
+          <li class="consult-step">
+            <span class="consult-step-number">STEP.03</span>
+            <h3>当日</h3>
+            <img
+              src="/assets/images/contact/step-consult.svg"
+              alt=""
+              width="160"
+              height="112"
+              loading="lazy"
+            />
+          </li>
+        </ol>
+        <p class="consult-required-note">
+          <b class="consult-badge">必須</b> <span class="consult-phrase">の付いた項目は</span
+          ><span class="consult-phrase">必ずご入力ください。</span>
+        </p>
+        <fieldset class="consult-kind">
+          <legend>お問い合わせ種別 <b class="consult-badge">必須</b> <small>1つ選択</small></legend>
+          <div class="consult-choices">
+            <label
+              ><input
+                type="radio"
+                name="consultation"
+                value="無料オンライン相談希望"
+                required
+              />無料オンライン相談希望</label
+            >
+            <label
+              ><input
+                type="radio"
+                name="consultation"
+                value="無料電話相談希望"
+                required
+              />無料電話相談希望</label
+            >
+          </div>
+          <p class="consult-field-error" id="consultation-error" aria-live="polite"></p>
+        </fieldset>
+        <div class="consult-date-intro">
+          <h3 id="consult-dates-title">
+            <span class="consult-phrase">無料相談の</span
+            ><span class="consult-phrase">ご希望日時</span>
+          </h3>
+          <div>
+            <p>※本日から3営業日以降での対応となります。</p>
+            <p>
+              ※候補日を多くご選択いただくと、スムーズに日程の調整ができます（第1〜第3希望まで選択可能）。
+            </p>
+            <p>
+              ※お急ぎの場合はお電話（<a href="tel:05017802231">050-1780-2231</a
+              >）にてお問い合わせください。
+            </p>
+            <p>
+              <span class="consult-phrase">所要時間：</span
+              ><span class="consult-phrase">オンライン30〜45分、</span
+              ><span class="consult-phrase">電話10〜15分</span>
+            </p>
+          </div>
+        </div>
+        <div class="consult-dates" role="group" aria-labelledby="consult-dates-title">
+          <div class="consult-date-row">
+            <p id="consult-choice1">第1希望 <b class="consult-badge">必須</b></p>
+            <div class="consult-control">
+              <input type="date" name="date1" aria-label="第1希望の日付" required />
+              <p class="consult-field-error" id="date1-error" aria-live="polite"></p>
+            </div>
+            <div class="consult-control">
+              <input type="time" name="time1" aria-label="第1希望の時間" step="60" required />
+              <p class="consult-field-error" id="time1-error" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="consult-date-row">
+            <p id="consult-choice2">第2希望 <b class="consult-badge">必須</b></p>
+            <div class="consult-control">
+              <input type="date" name="date2" aria-label="第2希望の日付" required />
+              <p class="consult-field-error" id="date2-error" aria-live="polite"></p>
+            </div>
+            <div class="consult-control">
+              <input type="time" name="time2" aria-label="第2希望の時間" step="60" required />
+              <p class="consult-field-error" id="time2-error" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="consult-date-row">
+            <p id="consult-choice3">
+              第3希望 <b class="consult-badge consult-badge-optional">任意</b>
+            </p>
+            <div class="consult-control">
+              <input type="date" name="date3" aria-label="第3希望の日付" />
+              <p class="consult-field-error" id="date3-error" aria-live="polite"></p>
+            </div>
+            <div class="consult-control">
+              <input type="time" name="time3" aria-label="第3希望の時間" step="60" />
+              <p class="consult-field-error" id="time3-error" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+        <div class="consult-fields">
+          <div class="consult-control">
+            <label for="consult-company">会社/個人/団体名 <b class="consult-badge">必須</b></label
+            ><input
+              id="consult-company"
+              name="company"
+              type="text"
+              placeholder="例：株式会社〇〇"
+              autocomplete="organization"
+              maxlength="200"
+              required
+            />
+            <p class="consult-field-error" id="company-error" aria-live="polite"></p>
+          </div>
+          <div class="consult-control">
+            <label for="consult-name"
+              >お名前 <b class="consult-badge">必須</b> <small>代表者様名</small></label
+            ><input
+              id="consult-name"
+              name="name"
+              type="text"
+              placeholder="例：山田 太郎"
+              autocomplete="name"
+              maxlength="100"
+              required
+            />
+            <p class="consult-field-error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="consult-control consult-wide">
+            <label for="consult-url"
+              >HP <b class="consult-badge">必須</b>
+              <small>「https://」または「http://」で始まるURL</small></label
+            ><input
+              id="consult-url"
+              name="url"
+              type="url"
+              placeholder="例：https://example.com"
+              autocomplete="url"
+              maxlength="2000"
+              required
+            />
+            <p class="consult-field-error" id="url-error" aria-live="polite"></p>
+          </div>
+          <div class="consult-control">
+            <label for="consult-email">メールアドレス <b class="consult-badge">必須</b></label
+            ><input
+              id="consult-email"
+              name="email"
+              type="email"
+              placeholder="例：info@example.com"
+              autocomplete="email"
+              maxlength="254"
+              required
+              aria-describedby="consult-email-hint"
+            />
+            <p class="consult-hint" id="consult-email-hint">
+              受付メールをこのアドレスにお送りします。
+            </p>
+            <p class="consult-field-error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="consult-control">
+            <label for="consult-phone">電話番号 <b class="consult-badge">必須</b></label
+            ><input
+              id="consult-phone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              placeholder="例：03-1234-5678"
+              autocomplete="tel"
+              maxlength="30"
+              required
+              aria-describedby="consult-phone-hint"
+            />
+            <p class="consult-hint" id="consult-phone-hint">日時確定のご連絡に使用します。</p>
+            <p class="consult-field-error" id="phone-error" aria-live="polite"></p>
+          </div>
+          <div class="consult-control consult-wide">
+            <label for="consult-message"
+              ><span class="consult-phrase">ご質問・</span
+              ><span class="consult-phrase">ご要望・</span
+              ><span class="consult-phrase">お困りごと</span>
+              <small>（任意・自由記述）</small></label
+            ><textarea
+              id="consult-message"
+              name="message"
+              rows="3"
+              maxlength="3000"
+              placeholder="例：競合の〇〇社のサイトを見ている人に広告を出したい など"
+            ></textarea>
+            <p class="consult-field-error" id="message-error" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="consult-consent">
+          <label
+            ><input type="checkbox" name="consent" value="1" required /><span
+              >［<a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>］・［<a
+                href="/tokushoho/"
+                target="_blank"
+                rel="noopener"
+                >特定商取引法に基づく表記</a
+              >］をご確認のうえ、同意します。</span
+            ></label
+          >
+          <p class="consult-field-error" id="consent-error" aria-live="polite"></p>
+        </div>
+        <button class="consult-button consult-button-primary" type="submit">
+          送信内容を確認する
+        </button>
+        <noscript
+          ><p>
+            フォームをご利用いただくにはJavaScriptを有効にしてください。お電話（050-1780-2231）でもお問い合わせいただけます。
+          </p></noscript
+        >
+      </form>
+    </div>
+    <div data-consult-screen="confirm" hidden>
+      <p class="consult-screen-label">CONFIRMATION</p>
+      <div class="consult-panel consult-confirm">
+        <h2 id="consult-confirm-title" tabindex="-1">入力内容の確認</h2>
+        <p class="consult-confirm-lead">
+          <span class="consult-sentence">以下の内容でお申し込みします。</span
+          ><span class="consult-sentence"
+            >よろしければ「<span class="consult-phrase">この内容で送信する</span
+            >」を押してください。</span
+          >
+        </p>
+        <dl class="consult-summary" id="consult-summary"></dl>
+        <p class="consult-send-error" role="alert"></p>
+        <div class="consult-actions">
+          <button class="consult-button consult-button-back" type="button" data-consult-edit>
+            入力内容を修正する</button
+          ><button class="consult-button consult-button-primary" type="button" data-consult-send>
+            この内容で送信する
+          </button>
+        </div>
+      </div>
+    </div>
+    <div data-consult-screen="complete" hidden>
+      <p class="consult-screen-label">THANK YOU</p>
+      <div class="consult-panel consult-complete">
+        <h2 id="consult-complete-title" tabindex="-1">
+          <span class="consult-phrase">お申し込み</span
+          ><span class="consult-phrase">ありがとうございます</span>
+        </h2>
+        <p class="consult-complete-lead">
+          <span class="consult-sentence"
+            ><span class="consult-phrase">無料相談のお申し込みを</span
+            ><span class="consult-phrase">受け付けました。</span></span
+          ><span class="consult-sentence"
+            ><span class="consult-phrase">担当者より、</span
+            ><span class="consult-phrase">お電話またはメールにて</span
+            ><span class="consult-phrase">日時確定のご連絡をいたします。</span></span
+          >
+        </p>
+        <div data-consult-complete-steps></div>
+        <div class="consult-complete-notes">
+          <p>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="3" y="8" width="34" height="24" rx="2" />
+              <path d="m4 10 16 12 16-12" /></svg
+            ><span data-consult-receipt
+              >ご入力いただいたメールアドレスに、受付完了のメールをお送りしました。</span
+            >
+          </p>
+          <p>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path
+                d="m10 3 7 10-5 5c3 5 6 8 11 10l5-5 10 7c-1 6-5 9-10 7C14 33 7 26 3 12 1 7 4 4 10 3Z"
+              /></svg
+            ><span
+              >メールが届かない場合は、迷惑メールフォルダをご確認いただくか、お電話（<a
+                href="tel:05017802231"
+                >050-1780-2231</a
+              >）にてお問い合わせください。</span
+            >
+          </p>
+        </div>
+        <a class="consult-return" href="#top"
+          >トップページへ戻る <span aria-hidden="true">›</span></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<% } else if (kind === 'request') { %>
+<form class="contact-form" action="/api/contact.php" method="post" data-contact>
+  <input type="hidden" name="form_type" value="資料請求" /><input type="hidden" name="token" />
+  <div class="honey" aria-hidden="true">
+    <label>Website<input name="website_check" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <div class="form-grid">
+    <label class="field"
+      ><span>会社／法人／団体名 <b class="required">必須</b></span
+      ><input type="text" name="company" required /></label
+    ><label class="field"
+      ><span>お名前（代表者様名） <b class="required">必須</b></span
+      ><input type="text" name="name" required /></label
+    ><label class="field"
+      ><span>メールアドレス <b class="required">必須</b></span
+      ><input type="email" name="email" required autocomplete="email" /></label
+    ><label class="field"
+      ><span>電話番号 <small>任意</small></span
+      ><input type="tel" name="phone" /></label
+    ><label class="field"
+      ><span>役職 <small>任意</small></span
+      ><input type="text" name="position"
+    /></label>
+    <fieldset class="wide">
+      <legend>業種 <b class="required">必須</b></legend>
+      <div class="choices">
+        <label
+          ><input
+            type="checkbox"
+            name="industry[]"
+            value="歯科・クリニック"
+          />歯科・クリニック</label
+        ><label
+          ><input
+            type="checkbox"
+            name="industry[]"
+            value="ジム・フィットネス"
+          />ジム・フィットネス</label
+        ><label><input type="checkbox" name="industry[]" value="エステ・整体" />エステ・整体</label
+        ><label><input type="checkbox" name="industry[]" value="飲食店" />飲食店</label
+        ><label><input type="checkbox" name="industry[]" value="不動産・住宅" />不動産・住宅</label
+        ><label
+          ><input type="checkbox" name="industry[]" value="教育・スクール" />教育・スクール</label
+        ><label><input type="checkbox" name="industry[]" value="その他" />その他</label>
+      </div>
+    </fieldset>
+    <label class="field"
+      ><span>Target-Oneを知ったきっかけ</span
+      ><select name="source">
+        <option value="">選択してください</option>
+        <option>検索エンジン</option>
+        <option>AI検索</option>
+        <option>ご紹介</option>
+        <option>その他</option>
+      </select></label
+    >
+  </div>
+  <label class="consent"
+    ><input type="checkbox" name="consent" value="1" required /><span
+      ><a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>・<a
+        href="/tokushoho/"
+        target="_blank"
+        rel="noopener"
+        >特記事項</a
+      >に同意する <b class="required">必須</b></span
+    ></label
+  >
+  <p class="form-error" role="alert"></p>
+  <button class="submit top-button top-button-orange" type="submit">送信内容を確認する →</button>
+  <p class="note">この制作プレビューでは送信先設定前のため実際の送信は行いません。</p>
+</form>
+<% } else if (kind === 'contact') { %>
+<form class="contact-form" action="/api/contact.php" method="post" data-contact>
+  <input type="hidden" name="form_type" value="無料相談" /><input type="hidden" name="token" />
+  <div class="honey" aria-hidden="true">
+    <label>Website<input name="website_check" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <div class="form-grid">
+    <fieldset class="wide">
+      <legend>お問い合わせ内容 <b class="required">必須</b></legend>
+      <div class="choices">
+        <label
+          ><input
+            type="radio"
+            name="consultation"
+            value="無料オンライン相談希望"
+            required
+          />無料オンライン相談希望</label
+        ><label
+          ><input
+            type="radio"
+            name="consultation"
+            value="無料電話相談希望"
+            required
+          />無料電話相談希望</label
+        >
+      </div>
+    </fieldset>
+    <label class="field"
+      ><span>会社／法人／団体名 <b class="required">必須</b></span
+      ><input type="text" name="company" required /></label
+    ><label class="field"
+      ><span>お名前（代表者様名） <b class="required">必須</b></span
+      ><input type="text" name="name" required /></label
+    ><label class="field wide"
+      ><span>HP <b class="required">必須</b></span
+      ><input type="url" name="url" required /></label
+    ><label class="field"
+      ><span>メールアドレス <b class="required">必須</b></span
+      ><input type="email" name="email" required autocomplete="email" /></label
+    ><label class="field"
+      ><span>電話番号 <b class="required">必須</b></span
+      ><input type="tel" name="phone" required
+    /></label>
+    <fieldset class="wide">
+      <legend>業種 <b class="required">必須</b></legend>
+      <div class="choices">
+        <label
+          ><input
+            type="checkbox"
+            name="industry[]"
+            value="歯科・クリニック"
+          />歯科・クリニック</label
+        ><label
+          ><input
+            type="checkbox"
+            name="industry[]"
+            value="ジム・フィットネス"
+          />ジム・フィットネス</label
+        ><label><input type="checkbox" name="industry[]" value="エステ・整体" />エステ・整体</label
+        ><label><input type="checkbox" name="industry[]" value="飲食店" />飲食店</label
+        ><label><input type="checkbox" name="industry[]" value="不動産・住宅" />不動産・住宅</label
+        ><label
+          ><input type="checkbox" name="industry[]" value="教育・スクール" />教育・スクール</label
+        ><label><input type="checkbox" name="industry[]" value="その他" />その他</label>
+      </div>
+    </fieldset>
+    <fieldset class="wide">
+      <legend>配信エリアの設定 <b class="required">必須</b></legend>
+      <div class="choices">
+        <label><input type="radio" name="area" value="店舗半径" required />店舗半径</label
+        ><label><input type="radio" name="area" value="エリア限定" required />エリア限定</label
+        ><label><input type="radio" name="area" value="相談したい" required />相談したい</label>
+      </div>
+    </fieldset>
+    <fieldset class="wide">
+      <legend>WEB広告の実施 <b class="required">必須</b></legend>
+      <div class="choices">
+        <label><input type="radio" name="advertising" value="あり" required />あり</label
+        ><label><input type="radio" name="advertising" value="なし" required />なし</label>
+      </div>
+    </fieldset>
+    <label class="field wide"
+      ><span>ご質問・ご要望・お困りごと <small>任意</small></span
+      ><textarea name="message" rows="4"></textarea>
+    </label>
+    <div class="wide form-subtitle">
+      <h3>無料相談のご希望日時</h3>
+      <p>
+        本日から3営業日以降の平日をご選択ください。第1〜第3希望は必須、第4〜第5希望は任意です。<br />オンライン相談：30〜45分／電話相談：10〜15分
+      </p>
+    </div>
+    <label class="field"
+      ><span>第1希望 ご相談日 <b class="required">必須</b></span
+      ><input type="date" name="date1" required /></label
+    ><label class="field"
+      ><span>ご相談時間 <b class="required">必須</b></span
+      ><select name="time1" required>
+        <option value="">選択してください</option>
+        <option>10:00</option>
+        <option>11:00</option>
+        <option>13:00</option>
+        <option>14:00</option>
+        <option>15:00</option>
+        <option>16:00</option>
+        <option>17:00</option>
+      </select></label
+    ><label class="field"
+      ><span>第2希望 ご相談日 <b class="required">必須</b></span
+      ><input type="date" name="date2" required /></label
+    ><label class="field"
+      ><span>ご相談時間 <b class="required">必須</b></span
+      ><select name="time2" required>
+        <option value="">選択してください</option>
+        <option>10:00</option>
+        <option>11:00</option>
+        <option>13:00</option>
+        <option>14:00</option>
+        <option>15:00</option>
+        <option>16:00</option>
+        <option>17:00</option>
+      </select></label
+    ><label class="field"
+      ><span>第3希望 ご相談日 <b class="required">必須</b></span
+      ><input type="date" name="date3" required /></label
+    ><label class="field"
+      ><span>ご相談時間 <b class="required">必須</b></span
+      ><select name="time3" required>
+        <option value="">選択してください</option>
+        <option>10:00</option>
+        <option>11:00</option>
+        <option>13:00</option>
+        <option>14:00</option>
+        <option>15:00</option>
+        <option>16:00</option>
+        <option>17:00</option>
+      </select></label
+    ><label class="field"
+      ><span>第4希望 ご相談日 <small>任意</small></span
+      ><input type="date" name="date4" /></label
+    ><label class="field"
+      ><span>ご相談時間 <small>任意</small></span
+      ><select name="time4">
+        <option value="">選択してください</option>
+        <option>10:00</option>
+        <option>11:00</option>
+        <option>13:00</option>
+        <option>14:00</option>
+        <option>15:00</option>
+        <option>16:00</option>
+        <option>17:00</option>
+      </select></label
+    ><label class="field"
+      ><span>第5希望 ご相談日 <small>任意</small></span
+      ><input type="date" name="date5" /></label
+    ><label class="field"
+      ><span>ご相談時間 <small>任意</small></span
+      ><select name="time5">
+        <option value="">選択してください</option>
+        <option>10:00</option>
+        <option>11:00</option>
+        <option>13:00</option>
+        <option>14:00</option>
+        <option>15:00</option>
+        <option>16:00</option>
+        <option>17:00</option>
+      </select></label
+    >
+  </div>
+  <label class="consent"
+    ><input type="checkbox" name="consent" value="1" required /><span
+      ><a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>・<a
+        href="/tokushoho/"
+        target="_blank"
+        rel="noopener"
+        >特記事項</a
+      >に同意する <b class="required">必須</b></span
+    ></label
+  >
+  <p class="form-error" role="alert"></p>
+  <button class="submit top-button top-button-orange" type="submit">送信内容を確認する →</button>
+  <p class="note">この制作プレビューでは送信先設定前のため実際の送信は行いません。</p>
+</form>
+<% } else { throw new Error('Unknown form variant: ' + kind); } %>

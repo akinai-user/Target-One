@@ -1,0 +1,120 @@
+<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
+    <p class="shared-hero-eyebrow">COMPARISON</p>
+    <div class="shared-hero-copy page-hero-copy">
+      <h1 id="page-title">
+        <span class="shared-hero-title-accent">Target-Oneと他の広告施策との違い</span>
+      </h1>
+      <p class="shared-hero-lead">SEO、リスティング広告、SNS広告と、何が違うのかを整理しました。</p>
+    </div>
+  </div>
+</section>
+<section class="section wire-section" id="section-1" data-wire-section="問いかけ見出し＋結論">
+  <div class="container">
+    <h2>SEOやリスティング広告と、何が違うの？</h2>
+    <p class="">
+      一番の違いは、届くタイミングです。Target-Oneは「競合と比較している瞬間」の人に届きます。
+    </p>
+    <p class="">
+      SEOやリスティング広告は、お客様が検索したときに見つけてもらう施策です。検索されなければ届かず、競合が上位にいると取りこぼします。
+    </p>
+    <p class="">
+      SNS広告は広く届きますが、興味関心の推定がもとになるため、今まさに比べている人かどうかはわかりません。
+    </p>
+    <p class="">
+      Target-Oneは、実際に競合や比較サイトのページを見た人に届けます。ほかの施策を置き換えるのではなく、取りこぼしを補う位置づけです。
+    </p>
+  </div>
+</section>
+<section class="section wire-section pale" id="section-2" data-wire-section="比較表">
+  <div class="container">
+    <h2>比較表</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">項目</th>
+            <th scope="col">SEO</th>
+            <th scope="col">リスティング広告</th>
+            <th scope="col">SNS広告</th>
+            <th scope="col" class="target-cell">Target-One</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">届くタイミング</th>
+            <td>自発的に検索したとき</td>
+            <td>検索した直後</td>
+            <td>フィードを見ているとき</td>
+            <td class="target-cell">競合と比較している瞬間</td>
+          </tr>
+          <tr>
+            <th scope="row">届く相手</th>
+            <td>検索した人</td>
+            <td>キーワードで探した人</td>
+            <td>興味関心が近い人</td>
+            <td class="target-cell">競合や比較サイトを見た人</td>
+          </tr>
+          <tr>
+            <th scope="row">主な課題</th>
+            <td>競合が上位だと取りこぼす</td>
+            <td>クリック単価が上がりやすい</td>
+            <td>意図の強さにばらつき</td>
+            <td class="target-cell">閲覧数が少ないURLは配信量が限られる</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="">
+      比較は一般的な特徴をまとめたものです。成果は業種・地域・予算によって異なり、特定の成果を保証するものではありません。
+    </p>
+  </div>
+</section>
+<section
+  class="section wire-section"
+  id="section-3"
+  data-wire-section="使い分け（どちらが向いているか）"
+>
+  <div class="container">
+    <h2>どちらが向いているか</h2>
+    <div class="cards cols-3">
+      <article class="card sub-card" data-category="">
+        <span class="card-index">01</span>
+        <h3>検索してくれる人を取りたい</h3>
+        <p>SEO・リスティング広告が向いています。</p>
+      </article>
+      <article class="card sub-card" data-category="">
+        <span class="card-index">02</span>
+        <h3>まず広く知ってもらいたい</h3>
+        <p>SNS広告が向いています。</p>
+      </article>
+      <article class="card sub-card" data-category="">
+        <span class="card-index">03</span>
+        <h3>競合と比べている人を取り込みたい</h3>
+        <p>Target-Oneが向いています。今の施策と組み合わせて使えます。</p>
+      </article>
+    </div>
+    <h2>施策ごとの詳しい違い</h2>
+    <div class="cards cols-3">
+      <a class="card sub-card" href="/comparison/listing/" data-category=""
+        ><span class="card-index">01</span>
+        <h3>リスティング広告との違い</h3>
+        <p>詳しく見る →</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      ><a class="card sub-card" href="/comparison/remarketing/" data-category=""
+        ><span class="card-index">02</span>
+        <h3>リマーケティングとの違い</h3>
+        <p>詳しく見る →</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      ><a class="card sub-card" href="/comparison/sns/" data-category=""
+        ><span class="card-index">03</span>
+        <h3>SNS広告との違い</h3>
+        <p>詳しく見る →</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      >
+    </div>
+  </div>
+</section>
+<%- include('/components/service-links') %>
+<%- include('/components/cta') %>

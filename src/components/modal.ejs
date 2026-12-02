@@ -1,0 +1,15 @@
+<%# 下層フォーム共通の確認ダイアログ。入力内容の差し込み・修正・送信操作は共通フォーム処理が担当する。 -%>
+<dialog id="confirm-dialog">
+  <div class="dialog-inner">
+    <button class="dialog-close" aria-label="閉じる">×</button>
+    <p class="eyebrow">CONFIRMATION</p>
+    <h2>入力内容の確認</h2>
+    <p>内容をご確認のうえ、送信してください。</p>
+    <dl id="confirm-values"></dl>
+    <p class="dialog-error" role="alert"></p>
+    <div class="buttons">
+      <button class="button outline edit-form">入力内容を修正</button
+      ><button class="button orange send-form">この内容で送信する →</button>
+    </div>
+  </div>
+</dialog>

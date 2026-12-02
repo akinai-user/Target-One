@@ -1,0 +1,49 @@
+<%# 下層ページで共用するサービス案内カード。リンク・画像・語句のまとまりを同じ構造で表示する。 -%>
+<section class="section shared-service">
+  <div class="container">
+    <p class="eyebrow">SERVICE</p>
+    <h2><%= site.name %>でできること</h2>
+    <div class="shared-service-grid">
+      <a class="shared-service-card" href="/guide/"
+        ><img
+          src="/assets/images/guide/service-url.png"
+          alt=""
+          width="130"
+          height="80"
+          loading="lazy"
+          decoding="async"
+        />
+        <h3>
+          <span class="shared-phrase">指定URL</span
+          ><span class="shared-phrase">ターゲティング広告とは</span>
+        </h3>
+        <p>競合サイトの訪問者に広告を届ける仕組み</p>
+        <span class="top-link">詳しく見る <span aria-hidden="true">→</span></span></a
+      ><a class="shared-service-card" href="/service/"
+        ><img
+          src="/assets/images/guide/service-delivery.png"
+          alt=""
+          width="130"
+          height="80"
+          loading="lazy"
+          decoding="async"
+        />
+        <h3>サービス紹介</h3>
+        <p>URL指定、エリア指定、効果測定など</p>
+        <span class="top-link">詳しく見る <span aria-hidden="true">→</span></span></a
+      ><a class="shared-service-card" href="/plan/"
+        ><img
+          src="/assets/images/guide/service-plan.png"
+          alt=""
+          width="130"
+          height="80"
+          loading="lazy"
+          decoding="async"
+        />
+        <h3>料金プラン</h3>
+        <p>月額18,000円から</p>
+        <span class="top-link">詳しく見る <span aria-hidden="true">→</span></span></a
+      >
+    </div>
+  </div>
+</section>

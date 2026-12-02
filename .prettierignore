@@ -8,3 +8,5 @@ node_modules/
 *.py
 *.txt
 __pycache__/
+dist/
+src/reference/

@@ -1,0 +1,78 @@
+<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
+    <p class="shared-hero-eyebrow">GLOSSARY</p>
+    <div class="shared-hero-copy page-hero-copy">
+      <h1 id="page-title">
+        <span class="shared-hero-title-accent">指定URLターゲティングとは</span>
+      </h1>
+      <p class="shared-hero-lead">
+        指定URLターゲティングとは、指定したURLのページを閲覧したユーザーに広告を配信する手法です。
+      </p>
+    </div>
+  </div>
+</section>
+<section
+  class="section wire-section reading-section"
+  id="section-1"
+  data-wire-section="本文：詳しい説明"
+>
+  <div class="container reading">
+    <h2>詳しい説明</h2>
+    <p class="">
+      競合のサービスページや比較サイトなどのURLを指定すると、そのページを見た人が広告の配信対象になります。対象の人がニュースサイトやYouTubeなどを見ているときに、自社の広告が表示されます。
+    </p>
+    <p class="">
+      自社サイトの訪問者を対象にするリマーケティングと違い、まだ自社を知らない見込み客にも届くのが特長です。
+    </p>
+  </div>
+</section>
+<section
+  class="section wire-section pale"
+  id="section-2"
+  data-wire-section="カード一覧：関連用語・関連ページ"
+>
+  <div class="container">
+    <h2>関連用語・関連ページ</h2>
+    <div class="cards cols-3">
+      <a class="card sub-card" href="/glossary/remarketing/" data-category=""
+        ><span class="card-index">01</span>
+        <h3>リマーケティング</h3>
+        <p>自社サイトの訪問者に再度広告を配信する手法。</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      ><a class="card sub-card" href="/guide/" data-category=""
+        ><div class="card-heading">
+          <img
+            src="/assets/images/top/method-url.webp"
+            alt=""
+            width="112"
+            height="80"
+            class="card-icon"
+            loading="lazy"
+            decoding="async"
+          /><span class="card-index">02</span>
+          <h3>指定URLターゲティング広告とは</h3>
+        </div>
+        <p>仕組み・メリット・注意点を詳しく解説しています。</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      ><a class="card sub-card" href="/features/url/" data-category=""
+        ><div class="card-heading">
+          <img
+            src="/assets/images/top/method-url.webp"
+            alt=""
+            width="112"
+            height="80"
+            class="card-icon"
+            loading="lazy"
+            decoding="async"
+          /><span class="card-index">03</span>
+          <h3>URL指定</h3>
+        </div>
+        <p>Target-Oneで指定できるURLの範囲。</p>
+        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+      >
+    </div>
+  </div>
+</section>
+<%- include('/components/service-links') %>
+<%- include('/components/cta') %>

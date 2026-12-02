@@ -1,0 +1,46 @@
+<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
+    <p class="shared-hero-eyebrow">NEWS</p>
+    <div class="shared-hero-copy page-hero-copy">
+      <h1 id="page-title"><span class="shared-hero-title-accent">お知らせ</span></h1>
+      <p class="shared-hero-lead">機能追加やプレスリリースなど、Target-Oneに関するお知らせです。</p>
+    </div>
+  </div>
+</section>
+<div
+  class="container filters"
+  data-wire-section="絞り込み（カテゴリ・タグ）"
+  style="--filter-columns: 4"
+  aria-label="カテゴリで絞り込み"
+>
+  <button class="filter active" data-filter="すべて" aria-pressed="true">すべて</button
+  ><button class="filter" data-filter="お知らせ" aria-pressed="false">お知らせ</button
+  ><button class="filter" data-filter="機能追加" aria-pressed="false">機能追加</button
+  ><button class="filter" data-filter="プレスリリース" aria-pressed="false">プレスリリース</button>
+</div>
+<section class="section wire-section pale" id="section-2" data-wire-section="一覧">
+  <div class="container">
+    <div class="news-list">
+      <article class="card news-item sub-card" data-category="お知らせ">
+        <time datetime="2026-10-14">2026.10.14</time><span class="news-category">お知らせ</span>
+        <h2>【仮】Target-Oneのサービスサイトを公開しました</h2>
+      </article>
+      <article class="card news-item sub-card" data-category="機能追加">
+        <time datetime="2026-10-01">2026.10.01</time><span class="news-category">機能追加</span>
+        <h2>【仮】ダッシュボードに「主要ページへの到達率」を追加しました</h2>
+      </article>
+      <article class="card news-item sub-card" data-category="プレスリリース">
+        <time datetime="2026-09-15">2026.09.15</time
+        ><span class="news-category">プレスリリース</span>
+        <h2>【仮】指定URLターゲティング広告「Target-One」の提供を開始</h2>
+      </article>
+    </div>
+  </div>
+</section>
+<div class="container more-wrap" data-wire-section="もっと見る">
+  <button class="more-button top-button top-button-outline">もっと見る ↓</button>
+  <p class="note more-note" hidden>現在掲載中のコンテンツは以上です。</p>
+</div>
+<%- include('/components/service-links') %>
+<%- include('/components/cta') %>
