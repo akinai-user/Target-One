@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 // 追加のTypeScript実行ツールを使わずNode.jsで動かすため、生成処理はJavaScriptで共用する。
 import {
@@ -32,6 +32,31 @@ export default defineConfig(({ mode }) => {
       {
         // EJSとSCSSは開発時に変換し、TypeScriptの読み込みはViteに任せる。
         name: 'target-one-ejs',
+        configurePreviewServer(server) {
+          if (mode !== 'staging') return;
+          // 静的ファイルが見つからなかった場合も、配信先と同じ404画面を返す。
+          return () => {
+            server.middlewares.use(async (request, response, next) => {
+              try {
+                const pathname = new URL(request.url ?? '/', 'http://localhost').pathname;
+                const relative = decodeURIComponent(pathname).slice(env.base.length);
+                const directory = path.join(root, 'upload-staging');
+                const target = path.resolve(directory, relative);
+                if (
+                  target.startsWith(directory + path.sep) &&
+                  (await stat(target).catch(() => null))?.isFile()
+                )
+                  return next();
+                const html = await readFile(path.join(root, 'upload-staging/404.html'), 'utf8');
+                response.statusCode = 404;
+                response.setHeader('Content-Type', 'text/html; charset=utf-8');
+                response.end(html);
+              } catch (error) {
+                next(error as Error);
+              }
+            });
+          };
+        },
         configureServer(server) {
           server.middlewares.use(async (request, response, next) => {
             const base = server.config.base;

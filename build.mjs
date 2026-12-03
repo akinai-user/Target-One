@@ -6,7 +6,6 @@ import { readFileSync } from 'node:fs';
 import ejs from 'ejs';
 import * as sass from 'sass';
 import { build as viteBuild, loadEnv } from 'vite';
-import { stagingNavigation, stagingHtml } from './src/tools/staging.mjs';
 
 export const root = fileURLToPath(new URL('./', import.meta.url));
 export const source = path.join(root, 'src');
@@ -123,8 +122,6 @@ export function pageUrl(file) {
  */
 export async function renderPage(url, env, { dev = false, data } = {}) {
   data ??= await readData();
-  if (env.mode === 'staging')
-    data = { ...data, navigation: stagingNavigation(data.navigation, env.publishedPages) };
   const page = data.pages[url];
   if (!page || page.url !== url) throw new Error(`Missing page data: ${url}`);
   const filename = path.join(source, 'pages', url, 'index.ejs');
@@ -152,7 +149,6 @@ export async function renderPage(url, env, { dev = false, data } = {}) {
   // 開発中のアセットのベースパスはViteが付ける。
   // ナビゲーションとフォームだけをここで変換し、ベースパスの二重適用を防ぐ。
   html = dev ? html.replace(/<(?:a|form)\b[^>]*>/g, prefixPaths) : prefixPaths(html);
-  if (env.mode === 'staging') html = stagingHtml(html, url, env);
   return html;
 }
 
@@ -241,8 +237,12 @@ export async function buildSite(env = environment()) {
     path.join(output, '404.html'),
     notFound.replace('href="/"', `href="${escape(env.base)}"`),
   );
+  if (env.mode === 'staging')
+    await writeFile(path.join(output, '.htaccess'), `ErrorDocument 404 ${env.base}404.html\n`);
   const { checkSite } = await import('./src/tools/check.mjs');
-  await checkSite(output, env);
+  await checkSite(output, env, {
+    unpublishedPages: env.mode === 'staging' ? allUrls.filter((url) => !urls.includes(url)) : [],
+  });
   console.log(
     `Built ${urls.length} pages (${styles.size} style sets), base=${env.base}, site=${env.siteUrl}`,
   );

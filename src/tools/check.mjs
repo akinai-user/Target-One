@@ -13,7 +13,7 @@ async function files(directory) {
   return result;
 }
 
-export async function checkSite(directory, env) {
+export async function checkSite(directory, env, { unpublishedPages = [] } = {}) {
   const all = await files(directory);
   const errors = [];
   const pages = all.filter((file) => file.endsWith('/index.html'));
@@ -61,6 +61,13 @@ export async function checkSite(directory, env) {
         continue;
       }
       const relative = decodeURIComponent(url.pathname.slice(env.base.length));
+      // ステージングの既知の未公開ページへのリンクは、404を表示するため維持する。
+      if (
+        env.mode === 'staging' &&
+        match[1] === 'href' &&
+        unpublishedPages.includes('/' + relative.replace(/index\.html$/, ''))
+      )
+        continue;
       // PHPの送信先はサーバー側で用意する。Pagesでは従来どおり送信停止の画面を保つ。
       if (match[1] === 'action' && relative === 'api/contact.php') continue;
       let destination = path.join(directory, relative);
