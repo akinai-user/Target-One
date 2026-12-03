@@ -8,6 +8,23 @@
     <small>広告</small> <b>競合サロン<%= name %></b><i></i><i></i><i></i>
   </div>
   <% } %>
+  <% } else if (kind === 'remarketing') { %>
+  <div class="comparison-phone-heading comparison-news-heading">☰　ニュース <span>⌕</span></div>
+  <div class="comparison-news-tabs">トップ　国内　経済　ライフ　スポーツ</div>
+  <div class="comparison-news-story">
+    <img src="/assets/images/top/real-estate.webp" alt="" width="320" height="200" loading="lazy" />
+    <div class="comparison-search-result"><i></i><i></i><i></i></div>
+  </div>
+  <div class="comparison-phone-ad comparison-news-ad">
+    <img src="/assets/images/top/salon.webp" alt="" width="320" height="200" loading="lazy" />
+    <div>
+      <small>広告</small><b>新宿の○○<br />エステサロン</b>
+    </div>
+  </div>
+  <div class="comparison-news-story">
+    <img src="/assets/images/top/salon.webp" alt="" width="320" height="200" loading="lazy" />
+    <div class="comparison-search-result"><i></i><i></i><i></i></div>
+  </div>
   <% } else if (kind === 'social') { %>
   <div class="comparison-phone-heading">おすすめ <span>▽</span></div>
   <div class="comparison-stories"><i></i><i></i><i></i><i></i><i></i></div>

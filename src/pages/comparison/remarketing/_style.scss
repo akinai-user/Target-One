@@ -1,0 +1,170 @@
+/* 共通の比較ページ部品を、リマーケティング広告との2列比較に調整。 */
+.top-page.page-comparison-remarketing {
+  .remarketing-main {
+    overflow-wrap: normal;
+
+    .comparison-conclusion,
+    .comparison-choice p,
+    .remarketing-table {
+      text-wrap: pretty;
+    }
+    .remarketing-sentence {
+      display: block;
+    }
+
+    .comparison-visual-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 920px;
+      gap: 66px;
+      margin-inline: auto;
+      padding-inline: 0;
+    }
+    p.comparison-conclusion {
+      margin-bottom: 42px;
+      font-size: clamp(21px, 2.35vw, 32px);
+      .remarketing-complement {
+        margin-top: 16px;
+        font-size: 0.9em;
+      }
+    }
+    .comparison-explanation {
+      font-weight: 700;
+    }
+    .comparison-explanation p + p {
+      margin-top: 30px;
+    }
+    .remarketing-keyword {
+      text-decoration: underline;
+      text-decoration-color: #123d76;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 0.15em;
+    }
+    .remarketing-keyword-orange {
+      text-decoration-color: #ff7b00;
+    }
+    .comparison-table-section > .container {
+      max-width: 1000px;
+    }
+    .remarketing-table {
+      min-width: 660px;
+      th,
+      td {
+        padding: 16px;
+      }
+    }
+    .comparison-card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .comparison-choice {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      min-height: 180px;
+      h3 {
+        font-size: clamp(20px, 2vw, 28px);
+        margin-bottom: 18px;
+      }
+      p {
+        font-size: clamp(16px, 1.5vw, 20px);
+        font-weight: 700;
+      }
+    }
+    .comparison-choice-target {
+      padding: 24px 20px;
+      background: linear-gradient(130deg, #fff3dc, #ffedc8);
+    }
+  }
+
+  .comparison-example-remarketing {
+    .comparison-example-label {
+      font-size: 5.4cqw;
+    }
+    .comparison-example-message {
+      font-size: 4.6cqw;
+      width: 59%;
+      padding-block: 6%;
+    }
+  }
+  .comparison-news-tabs {
+    padding-bottom: 5%;
+    color: #2365c7;
+    font-size: 1.35cqw;
+    white-space: nowrap;
+  }
+  .comparison-news-story {
+    display: flex;
+    gap: 5%;
+    margin-block: 7%;
+    > img {
+      width: 28%;
+      object-fit: cover;
+    }
+    .comparison-search-result {
+      flex: 1;
+      padding: 0;
+      border: 0;
+    }
+  }
+  .comparison-phone .comparison-news-ad {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    width: 100%;
+    border-color: #142d50;
+    flex-direction: row-reverse;
+    > div {
+      padding: 3%;
+    }
+    small {
+      color: #142d50;
+      text-align: left;
+    }
+    b {
+      font-size: 2.35cqw;
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .remarketing-main .comparison-visual-grid {
+      gap: 30px;
+    }
+  }
+  @media (max-width: 767px) {
+    .remarketing-main {
+      .comparison-visual-grid {
+        grid-template-columns: 1fr;
+        width: min(100%, 380px);
+        gap: 24px;
+      }
+      p.comparison-conclusion {
+        margin-bottom: 32px;
+        .remarketing-complement {
+          margin-top: 20px;
+        }
+      }
+      .comparison-card-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .comparison-choice {
+        min-height: 168px;
+        padding: 26px 22px;
+        h3 {
+          font-size: 22px;
+        }
+      }
+      .comparison-choice-target {
+        padding: 22px 18px;
+      }
+      .remarketing-sentence {
+        display: inline;
+      }
+      .remarketing-table {
+        font-size: 14px;
+      }
+    }
+  }
+}

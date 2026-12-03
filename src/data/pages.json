@@ -3336,12 +3336,22 @@
         }
       ]
     ],
-    "styles": ["style", "top", "pages", "top-motion", "sub-components", "typography"],
+    "styles": [
+      "style",
+      "top",
+      "pages",
+      "top-motion",
+      "comparison",
+      "comparison-remarketing",
+      "sub-components",
+      "typography"
+    ],
     "bodyAttributes": {
-      "class": "top-page sub-page page-service"
+      "class": "top-page sub-page page-service page-comparison page-comparison-remarketing"
     },
     "mainAttributes": {
-      "id": "main"
+      "id": "main",
+      "class": "comparison-main remarketing-main"
     },
     "htmlAttributes": {
       "lang": "ja"

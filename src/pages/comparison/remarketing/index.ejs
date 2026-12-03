@@ -1,36 +1,111 @@
-<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+<section class="shared-hero top-dark" aria-labelledby="page-title">
   <div class="container">
     <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
     <p class="shared-hero-eyebrow">COMPARISON</p>
-    <div class="shared-hero-copy page-hero-copy">
+    <div class="shared-hero-copy">
       <h1 id="page-title">
-        <span class="shared-hero-title-accent">リマーケティング広告との違い</span>
+        <span class="comparison-phrase shared-hero-title-accent">リマーケティング広告</span
+        ><span class="comparison-phrase">との違い</span>
       </h1>
       <p class="shared-hero-lead">
-        リマーケティングは「自社サイトを訪れた人」を、Target-Oneは「競合サイトを訪れた人」を対象にします。
+        <span class="comparison-phrase">リマーケティングは</span
+        ><span class="comparison-phrase">「自社サイトを訪れた人」を、</span
+        ><span class="comparison-phrase">Target-Oneは</span
+        ><span class="comparison-phrase">「競合サイトを訪れた人」を</span
+        ><span class="comparison-phrase">対象にします。</span>
       </p>
     </div>
   </div>
 </section>
-<section class="section wire-section" id="section-1" data-wire-section="問いかけ見出し＋結論">
+<section
+  class="comparison-section comparison-intro"
+  id="section-1"
+  aria-labelledby="remarketing-intro-title"
+>
   <div class="container">
-    <h2>リマーケティング広告と、何が違うの？</h2>
-    <p class="">
-      対象が違います。リマーケティングは自社サイトを訪れた人、Target-Oneは競合サイトを訪れた人です。
+    <h2 id="remarketing-intro-title">
+      <span class="comparison-phrase">リマーケティング広告</span
+      ><span class="comparison-phrase">と、何が違うの？</span>
+    </h2>
+    <p class="comparison-conclusion">
+      <span class="comparison-conclusion-line"
+        ><span class="comparison-phrase">リマーケティング広告は</span
+        ><span class="comparison-phrase">「自社サイトを</span
+        ><span class="comparison-phrase">訪れた人」に、</span></span
+      >
+      <span class="comparison-conclusion-line"
+        ><span class="comparison-phrase">Target-Oneは</span
+        ><span class="comparison-phrase"><strong>「競合サイトを</strong></span
+        ><span class="comparison-phrase"><strong>訪れた人」</strong>に</span
+        ><span class="comparison-phrase">広告を届けます。</span></span
+      >
+      <span class="comparison-conclusion-line remarketing-complement"
+        ><span class="comparison-phrase">広告を届ける対象が</span
+        ><span class="comparison-phrase">異なる点が、</span
+        ><span class="comparison-phrase">両者の違いです。</span></span
+      >
     </p>
-    <p class="">
-      リマーケティングは、一度自社サイトに来た人を呼び戻すのが得意です。ただ、対象は自社サイトの訪問者に限られます。
-    </p>
-    <p class="">
-      Target-Oneは、まだ自社を知らない見込み客にも届きます。Target-Oneで知ってもらい、リマーケティングで後押しする、という組み合わせが効果的です。
-    </p>
+    <figure class="comparison-visual">
+      <div class="comparison-visual-grid">
+        <% for (const kind of ['remarketing', 'target']) { %>
+        <div class="comparison-example comparison-example-<%= kind %>">
+          <p class="comparison-example-label">
+            <%= kind === 'remarketing' ? 'リマーケティング広告' : 'Target-One' %>
+          </p>
+          <p class="comparison-example-message">
+            <% if (kind === 'remarketing') { %>自社サイトを訪れた人を<br />追跡し、再度広告を届ける<% } else { %>競合と比較している<br />瞬間に届ける<% } %>
+          </p>
+          <%- include('/pages/comparison/_phone', { kind }) %>
+        </div>
+        <% } %>
+      </div>
+      <figcaption>
+        ※画像はイメージです。実際の広告掲載面や表示形式とは異なる場合があります。
+      </figcaption>
+    </figure>
+    <div class="comparison-explanation">
+      <p>
+        <span class="comparison-phrase">リマーケティングは、</span
+        ><span class="comparison-phrase">一度自社サイトに来た人を</span
+        ><span class="comparison-phrase">呼び戻すのが得意です。</span
+        ><span class="remarketing-sentence"
+          ><span class="comparison-phrase">ただ、対象は</span
+          ><span class="comparison-phrase"
+            ><span class="remarketing-keyword">自社サイトの訪問者</span>に</span
+          ><span class="comparison-phrase">限られます。</span></span
+        >
+      </p>
+      <p>
+        <span class="remarketing-sentence"
+          ><span class="comparison-phrase">Target-Oneは、まだ</span
+          ><span class="comparison-phrase"
+            ><span class="remarketing-keyword remarketing-keyword-orange"
+              >自社を知らない見込み客</span
+            >にも</span
+          ><span class="comparison-phrase">届きます。</span></span
+        ><span class="remarketing-sentence"
+          ><span class="comparison-phrase">Target-Oneで知ってもらい、</span
+          ><span class="comparison-phrase">リマーケティングで後押しする、</span
+          ><span class="comparison-phrase">という組み合わせが効果的です。</span></span
+        >
+      </p>
+    </div>
   </div>
 </section>
-<section class="section wire-section pale" id="section-2" data-wire-section="比較表">
+<section
+  class="comparison-section comparison-table-section"
+  id="section-2"
+  aria-labelledby="remarketing-table-title"
+>
   <div class="container">
-    <h2>比較表</h2>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
-      <table>
+    <h2 id="remarketing-table-title">比較表</h2>
+    <div class="comparison-table-wrap" tabindex="0" role="region" aria-label="比較・詳細表">
+      <table class="comparison-table remarketing-table">
+        <colgroup>
+          <col style="width: 23%" />
+          <col style="width: 32%" />
+          <col style="width: 45%" />
+        </colgroup>
         <thead>
           <tr>
             <th scope="col">項目</th>
@@ -42,46 +117,78 @@
           <tr>
             <th scope="row">対象</th>
             <td>自社サイトを訪れた人</td>
-            <td class="target-cell">競合サイトなど、指定したページを訪れた人</td>
+            <td class="target-cell">
+              <span class="comparison-phrase">競合サイトなど、</span
+              ><span class="comparison-phrase">指定したページを</span
+              ><span class="comparison-phrase">訪れた人</span>
+            </td>
           </tr>
           <tr>
-            <th scope="row">自社を知っているか</th>
+            <th scope="row">
+              <span class="comparison-phrase">自社を</span
+              ><span class="comparison-phrase">知っているか</span>
+            </th>
             <td>知っている</td>
             <td class="target-cell">まだ知らない人も含む</td>
           </tr>
           <tr>
             <th scope="row">対象の人数</th>
-            <td>自社サイトの訪問者数が上限</td>
-            <td class="target-cell">指定したURLの閲覧者まで広げられる</td>
+            <td>
+              <span class="comparison-phrase">自社サイトの</span
+              ><span class="comparison-phrase">訪問者数が上限</span>
+            </td>
+            <td class="target-cell">
+              <span class="comparison-phrase">指定したURLの</span
+              ><span class="comparison-phrase">閲覧者まで広げられる</span>
+            </td>
           </tr>
           <tr>
             <th scope="row">主な役割</th>
             <td>離脱した人を呼び戻す</td>
-            <td class="target-cell">新しい見込み客に知ってもらう</td>
+            <td class="target-cell">
+              <span class="comparison-phrase">新しい見込み客に</span
+              ><span class="comparison-phrase">知ってもらう</span>
+            </td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="">成果は業種・地域・予算によって異なり、特定の成果を保証するものではありません。</p>
+    <p class="comparison-table-note">
+      成果は業種・地域・予算によって異なり、特定の成果を保証するものではありません。
+    </p>
   </div>
 </section>
 <section
-  class="section wire-section"
+  class="comparison-section comparison-choices"
   id="section-3"
-  data-wire-section="使い分け（どちらが向いているか）"
+  aria-labelledby="remarketing-choices-title"
 >
   <div class="container">
-    <h2>どちらが向いているか</h2>
-    <div class="cards cols-2">
-      <article class="card sub-card" data-category="">
-        <span class="card-index">01</span>
-        <h3>リマーケティングが向いている</h3>
-        <p>一度サイトに来た人の検討を後押ししたいとき。</p>
+    <h2 id="remarketing-choices-title">
+      <span class="comparison-phrase">どちらが</span
+      ><span class="comparison-phrase">向いているか</span>
+    </h2>
+    <div class="comparison-card-grid">
+      <article class="comparison-choice">
+        <h3>
+          <span class="comparison-phrase">リマーケティングが</span
+          ><span class="comparison-phrase">向いている</span>
+        </h3>
+        <p>
+          <span class="comparison-phrase">一度サイトに来た人の</span
+          ><span class="comparison-phrase">検討を後押ししたいとき。</span>
+        </p>
       </article>
-      <article class="card sub-card" data-category="">
-        <span class="card-index">02</span>
-        <h3>Target-Oneが向いている</h3>
-        <p>まだ自社を知らない、競合を検討中の人に知ってもらいたいとき。</p>
+      <article class="comparison-choice comparison-choice-target">
+        <h3>
+          <span class="comparison-phrase"><strong>Target-One</strong>が</span
+          ><span class="comparison-phrase">向いている</span>
+        </h3>
+        <p>
+          <span class="comparison-phrase">まだ自社を知らない、</span
+          ><span class="comparison-phrase">競合を検討中の人に</span
+          ><span class="comparison-phrase">知ってもらいたいとき。</span>
+        </p>
       </article>
     </div>
   </div>
