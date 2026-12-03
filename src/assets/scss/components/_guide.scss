@@ -543,6 +543,10 @@
   box-shadow: 0 15px 30px #{'#164a861c'};
 }
 
+:is(.page-guide, .page-service-intro) .guide-preview img {
+  box-shadow: none;
+}
+
 :is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
   .guide-preview
   figcaption {
