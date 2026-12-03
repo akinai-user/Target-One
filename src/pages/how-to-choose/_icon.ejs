@@ -1,0 +1,18 @@
+<% const paths = {
+  url: '<rect x="3" y="3" width="42" height="32" rx="3"/><path d="M3 11h42M8 7h1m4 0h1m4 0h1M19 29l-3 3a5 5 0 0 1-7-7l7-7a5 5 0 0 1 7 0m-3 6 3-3a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7 0"/>',
+  area: '<path d="M24 33s12-12 12-20a12 12 0 0 0-24 0c0 8 12 20 12 20Z"/><circle cx="24" cy="13" r="4"/><path d="m12 29-8 14h40l-8-14M17 43l2-8m10 0 2 8"/>',
+  analytics: '<path d="M6 43V31h6v12Zm12 0V23h6v20Zm12 0V16h6v27Zm12 0V6h4v37M7 23l14-9 11 2L44 3"/>',
+  support: '<path d="M7 26v-5a17 17 0 0 1 34 0v5M10 22H7a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h3Zm28 0h3a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-3ZM41 38c0 5-7 6-16 6"/><rect x="20" y="41" width="8" height="5" rx="2"/>',
+  price: '<ellipse cx="31" cy="8" rx="12" ry="5"/><path d="M19 8v17c0 7 24 7 24 0V8M19 16c0 7 24 7 24 0m-24 8c0 7 24 7 24 0"/><ellipse cx="15" cy="29" rx="12" ry="5"/><path d="M3 29v12c0 7 24 7 24 0V29M3 35c0 7 24 7 24 0"/>'
+}; %>
+<svg
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <%- paths[kind] %>
+</svg>

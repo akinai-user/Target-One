@@ -1,135 +1,192 @@
-<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+<% const points = [
+  { title: '指定できるURLの範囲', parts: ['指定できる', 'URLの範囲'], icon: 'url', text: 'ドメイン単位だけでなく、料金ページなど特定のページまで指定できるかを確認します。検討が進んだ人が見るページを指定できるほど、成果につながりやすくなります。' },
+  { title: 'エリア指定の細かさ', parts: ['エリア指定の', '細かさ'], icon: 'area', text: '店舗型のビジネスなら、半径や市区町村単位で絞れるかが重要です。来店できない遠方の人への配信は、そのまま広告費の無駄になります。' },
+  { title: '効果の測り方', icon: 'analytics', text: 'クリック数だけでなく、滞在時間やお問い合わせページへの到達など、訪問の質まで見られるかを確認します。' },
+  { title: 'サポート体制', icon: 'support', text: '設定や改善を相談できるか、運用を任せられるかを確認します。社内に広告の担当者がいない場合は特に重要です。' },
+  { title: '料金と契約条件', icon: 'price', text: '少額から始められるか、最低契約期間はどれくらいかを確認します。' }
+]; %>
+<section class="shared-hero top-dark" aria-labelledby="page-title">
   <div class="container">
     <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
     <p class="shared-hero-eyebrow">COLUMN</p>
-    <div class="shared-hero-copy page-hero-copy">
+    <div class="shared-hero-copy">
       <h1 id="page-title">
-        <span class="shared-hero-title-accent"
-          >競合ターゲティング広告の選び方：比較するときの5つのポイント</span
+        <span class="choose-title-line shared-hero-title-accent"
+          ><span class="choose-phrase">競合ターゲティング広告</span
+          ><span class="choose-phrase">の選び方</span></span
+        >
+        <span class="choose-title-line choose-subtitle"
+          ><span class="choose-phrase">比較するときの</span
+          ><span class="choose-phrase"
+            ><span class="shared-hero-title-accent">5</span>つのポイント</span
+          ></span
         >
       </h1>
       <p class="shared-hero-lead">
-        競合サイトの訪問者に広告を配信するサービスを選ぶときは、5つのポイントを比べるのがおすすめです。
+        <span class="choose-phrase">競合サイトの訪問者に</span
+        ><span class="choose-phrase">広告を配信する</span
+        ><span class="choose-phrase">サービスを選ぶときは、</span
+        ><span class="choose-phrase">5つのポイントを比べるのが</span
+        ><span class="choose-phrase">おすすめです。</span>
       </p>
     </div>
   </div>
 </section>
-<section
-  class="section wire-section reading-section"
-  id="section-1"
-  data-wire-section="アイキャッチ・記事情報"
->
-  <div class="container reading">
-    <figure>
+<section class="choose-intro" id="section-1" aria-label="記事情報と結論">
+  <div class="container choose-reading">
+    <figure class="choose-cover">
       <img
-        src="/assets/images/M05.webp"
-        alt="アイキャッチ画像"
+        src="/assets/images/how-to-choose/article-cover.png"
+        alt="競合ターゲティング広告の選び方。指定できるURLの範囲、エリア指定の細かさ、効果の測り方、サポート体制、料金と契約条件の5つの比較ポイント。"
         width="1200"
         height="630"
-        class=""
-        loading="lazy"
         decoding="async"
       />
       <figcaption>※掲載画像はイメージです。</figcaption>
     </figure>
-    <p class="">［基礎知識］2026.10.14　#比較 #選び方</p>
-    <p class="byline">
-      執筆：Target-One編集部（仮） ／ 監修者：確認中<br />公開日：2026年10月14日 ／
-      更新日：2026年10月14日
+    <p class="choose-meta">
+      <strong>［基礎知識］</strong> <time datetime="2026-10-14">2026.10.14</time>
+      <span>#比較 #選び方</span>
     </p>
-    <p class="">
-      結論から言うと、「指定できる範囲」「エリアの細かさ」「効果の測り方」「サポート」「料金と契約条件」の5つを比べれば、自社に合うサービスを選べます。
-    </p>
-  </div>
-</section>
-<section class="section wire-section pale reading-section" id="section-2" data-wire-section="目次">
-  <div class="container reading">
-    <nav class="toc" aria-label="記事の目次">
-      <h2>目次</h2>
-      <a href="#heading-0">1. 指定できるURLの範囲</a><a href="#heading-1">2. エリア指定の細かさ</a
-      ><a href="#heading-2">3. 効果の測り方</a><a href="#heading-3">4. サポート体制</a
-      ><a href="#heading-4">5. 料金と契約条件</a><a href="#heading-5">Target-Oneの場合</a>
-    </nav>
-  </div>
-</section>
-<section class="section wire-section reading-section" id="section-3" data-wire-section="本文">
-  <div class="container reading">
-    <h2 id="heading-0">1. 指定できるURLの範囲</h2>
-    <p class="">
-      ドメイン単位だけでなく、料金ページなど特定のページまで指定できるかを確認します。検討が進んだ人が見るページを指定できるほど、成果につながりやすくなります。
-    </p>
-    <h2 id="heading-1">2. エリア指定の細かさ</h2>
-    <p class="">
-      店舗型のビジネスなら、半径や市区町村単位で絞れるかが重要です。来店できない遠方の人への配信は、そのまま広告費の無駄になります。
-    </p>
-    <a class="top-link" href="/features/area/">［あわせて読みたい］エリア・属性指定</a>
-    <h2 id="heading-2">3. 効果の測り方</h2>
-    <p class="">
-      クリック数だけでなく、滞在時間やお問い合わせページへの到達など、訪問の質まで見られるかを確認します。
-    </p>
-    <h2 id="heading-3">4. サポート体制</h2>
-    <p class="">
-      設定や改善を相談できるか、運用を任せられるかを確認します。社内に広告の担当者がいない場合は特に重要です。
-    </p>
-    <h2 id="heading-4">5. 料金と契約条件</h2>
-    <p class="">少額から始められるか、最低契約期間はどれくらいかを確認します。</p>
-    <h2 id="heading-5">Target-Oneの場合</h2>
-    <p class="check">
-      ✓ 指定できるURL：ドメイン単位に加え、2階層目以降の特定ページまで指定できます
-    </p>
-    <p class="check">✓ エリア指定：半径1km単位を目安に、市区町村・都道府県単位でも指定できます</p>
-    <p class="check">✓ 効果の測り方：滞在時間・スクロール率・到達で訪問の質を評価します</p>
-    <p class="check">
-      ✓ サポート：セルフ運用支援とフル代行から選べ、お問い合わせには24時間以内に対応します
-    </p>
-    <p class="check">✓ 料金：月額18,000円から（税抜・配信費込み）。初回は3か月分を一括前納</p>
-  </div>
-</section>
-<section
-  class="section wire-section pale reading-section"
-  id="section-4"
-  data-wire-section="まとめ"
->
-  <div class="container reading">
-    <h2>まとめ</h2>
-    <p class="">
-      5つのポイントを比べると、自社に合うサービスが見えてきます。特に、指定できるURLの範囲とエリアの細かさは、成果に直結します。
-    </p>
-  </div>
-</section>
-<section class="section wire-section" id="section-5" data-wire-section="関連記事・資料バナー">
-  <div class="container">
-    <h2>関連記事</h2>
-    <div class="cards cols-3">
-      <a class="card sub-card" href="/guide/" data-category=""
-        ><div class="card-heading">
-          <img
-            src="/assets/images/top/method-url.webp"
-            alt=""
-            width="112"
-            height="80"
-            class="card-icon"
-            loading="lazy"
-            decoding="async"
-          /><span class="card-index">01</span>
-          <h3>指定URLターゲティング広告とは</h3>
-        </div>
-        <p>読む →</p>
-        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
-      ><a class="card sub-card" href="/plan/" data-category=""
-        ><span class="card-index">02</span>
-        <h3>料金プラン</h3>
-        <p>読む →</p>
-        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
-      ><a class="card sub-card" href="/column/sample/" data-category=""
-        ><span class="card-index">03</span>
-        <h3>競合サイトの訪問者に広告を出す方法</h3>
-        <p>読む →</p>
-        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
-      >
+    <div class="choose-byline">
+      <p><span>執筆：Target-One編集部（仮）</span><span>監修者：確認中</span></p>
+      <p>
+        <span>公開日：<time datetime="2026-10-14">2026年10月14日</time></span
+        ><span>更新日：<time datetime="2026-10-14">2026年10月14日</time></span>
+      </p>
     </div>
-    <h2>Target-Oneのサービス資料をお送りします</h2>
-    <a class="top-button top-button-outline" href="/request/">資料請求</a>
+    <p class="choose-conclusion">
+      ◎ 結論から言うと、<strong
+        ><span class="choose-phrase">「指定できる範囲」</span
+        ><span class="choose-phrase">「エリアの細かさ」</span
+        ><span class="choose-phrase">「効果の測り方」</span
+        ><span class="choose-phrase">「サポート」</span
+        ><span class="choose-phrase">「料金と契約条件」</span></strong
+      >の5つを比べれば、自社に合うサービスを選べます。
+    </p>
+  </div>
+</section>
+<div class="choose-article-background">
+  <section class="choose-toc-section" id="section-2">
+    <div class="container choose-reading">
+      <nav class="choose-toc" aria-labelledby="choose-toc-title">
+        <h2 id="choose-toc-title">目次</h2>
+        <ol>
+          <% points.forEach((point, index) => { %>
+          <li>
+            <a href="#heading-<%= index %>"
+              ><span class="choose-toc-number"><%= index + 1 %>.</span
+              ><span class="choose-toc-text"
+                ><% for (const part of point.parts || [point.title]) { %><span class="choose-phrase"
+                  ><%= part %></span
+                ><% } %></span
+              ></a
+            >
+          </li>
+          <% }) %>
+          <li class="choose-toc-target">
+            <a href="#heading-5"
+              ><span class="choose-toc-number" aria-hidden="true">◎</span
+              ><span class="choose-toc-text">Target-Oneの場合</span></a
+            >
+          </li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+  <section class="choose-body" id="section-3" aria-label="5つの比較ポイント">
+    <div class="container choose-reading">
+      <% points.forEach((point, index) => { %>
+      <section class="choose-point" aria-labelledby="heading-<%= index %>">
+        <h2 id="heading-<%= index %>">
+          <span><%= index + 1 %>.</span>
+          <span
+            ><% for (const part of point.parts || [point.title]) { %><span class="choose-phrase"
+              ><%= part %></span
+            ><% } %></span
+          >
+        </h2>
+        <p><%= point.text %></p>
+        <% if (index === 1) { %>
+        <a class="choose-inline-link" href="/features/area/"
+          ><span class="choose-phrase">［あわせて読みたい］</span
+          ><span class="choose-phrase">エリア・属性指定 <span aria-hidden="true">→</span></span></a
+        >
+        <% } %>
+      </section>
+      <% }) %>
+      <section class="choose-target" aria-labelledby="heading-5">
+        <h2 id="heading-5">Target-Oneの場合</h2>
+        <div class="choose-feature-grid">
+          <% const features = [
+            { title: '指定できるURL', icon: 'url', text: '<span class="choose-phrase">ドメイン単位に加え、</span><strong><span class="choose-phrase">2階層目以降の</span><span class="choose-phrase">特定ページ</span></strong><span class="choose-phrase">まで指定できます</span>' },
+            { title: 'エリア指定', icon: 'area', text: '<span class="choose-phrase">半径1km単位を目安に、</span><strong><span class="choose-phrase">市区町村・</span><span class="choose-phrase">都道府県単位</span></strong><span class="choose-phrase">でも指定できます</span>' },
+            { title: '効果の測り方', icon: 'analytics', text: '<span class="choose-phrase">滞在時間・</span><span class="choose-phrase">スクロール率・到達で</span><span class="choose-phrase"><strong>訪問の質</strong>を評価します</span>' },
+            { title: 'サポート', icon: 'support', text: '<span class="choose-phrase">セルフ運用支援と</span><span class="choose-phrase">フル代行から選べ、</span><span class="choose-phrase">お問い合わせには</span><span class="choose-phrase"><strong>24時間以内</strong>に対応します</span>' },
+            { title: '料金', icon: 'price', text: '<span class="choose-phrase">月額<strong>18,000円</strong>から</span><span class="choose-phrase">（税抜・配信費込み）。</span><span class="choose-phrase">初回は3か月分を</span><span class="choose-phrase">一括前納</span>' }
+          ]; features.forEach((feature) => { %>
+          <article class="choose-feature">
+            <h3>
+              <span class="choose-check" aria-hidden="true">✓</span
+              ><span><%= feature.title %></span>
+            </h3>
+            <p><%- feature.text %></p>
+            <%- include('/pages/how-to-choose/_icon', { kind: feature.icon }) %>
+          </article>
+          <% }) %>
+        </div>
+      </section>
+      <section class="choose-summary" id="section-4" aria-labelledby="choose-summary-title">
+        <h2 id="choose-summary-title">まとめ</h2>
+        <p>
+          <span class="choose-summary-sentence"
+            >5つのポイントを比べると、自社に合うサービスが見えてきます。</span
+          ><span class="choose-summary-sentence"
+            >特に、<strong
+              ><span class="choose-phrase">指定できるURLの範囲と</span
+              ><span class="choose-phrase">エリアの細かさ</span></strong
+            >は、成果に直結します。</span
+          >
+        </p>
+      </section>
+    </div>
+  </section>
+</div>
+<section class="choose-related" id="section-5" aria-labelledby="choose-related-title">
+  <div class="container choose-reading">
+    <h2 id="choose-related-title">関連記事</h2>
+    <div class="choose-related-grid">
+      <% const related = [
+        { href: '/column/sample/', image: 'top/method-audience.webp', title: '競合サイトの訪問者に広告を出す方法', parts: ['競合サイトの訪問者に', '広告を出す方法'] },
+        { href: '/comparison/', image: 'guide/service-delivery.png', title: '他の広告との違い' },
+        { href: '/industry/', image: 'guide/benefit-intent.png', title: '業種別の活用方法' }
+      ]; related.forEach((article) => { %>
+      <a class="choose-related-card" href="<%= article.href %>">
+        <img
+          src="/assets/images/<%= article.image %>"
+          alt=""
+          width="112"
+          height="80"
+          loading="lazy"
+          decoding="async"
+        />
+        <h3>
+          <% for (const part of article.parts || [article.title]) { %><span class="choose-phrase"
+            ><%= part %></span
+          ><% } %>
+        </h3>
+        <span class="choose-inline-link">読む <span aria-hidden="true">→</span></span>
+      </a>
+      <% }) %>
+    </div>
+    <div class="choose-request">
+      <h2>
+        <span class="choose-phrase">Target-Oneの</span
+        ><span class="choose-phrase">サービス資料を</span
+        ><span class="choose-phrase">お送りします</span>
+      </h2>
+      <a class="top-button top-button-orange" href="/request/">資料請求</a>
+    </div>
   </div>
 </section>
 <%- include('/components/service-links') %>
