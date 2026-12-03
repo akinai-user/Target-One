@@ -1,0 +1,147 @@
+/* /comparison/sns/ 固有。ヒーロー・サービス案内・CTAはガイド共通部品。 */
+.top-page.page-comparison-sns {
+  .sns-main {
+    overflow-wrap: normal;
+
+    .comparison-conclusion,
+    .comparison-choice p,
+    .sns-table {
+      text-wrap: pretty;
+    }
+    .sns-sentence {
+      display: block;
+      text-wrap: balance;
+    }
+    .comparison-choice p {
+      text-wrap: balance;
+    }
+    .comparison-visual-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 920px;
+      gap: 66px;
+      margin-inline: auto;
+      padding-inline: 0;
+    }
+    p.comparison-conclusion {
+      margin-bottom: 50px;
+      font-size: clamp(21px, 2.35vw, 32px);
+    }
+    .comparison-explanation {
+      font-weight: 500;
+    }
+    .comparison-explanation .sns-target-explanation {
+      margin-top: 28px;
+      font-weight: 700;
+    }
+    .comparison-table-section > .container {
+      max-width: 1000px;
+    }
+    .sns-table {
+      min-width: 700px;
+      th,
+      td {
+        padding: 16px;
+      }
+    }
+    .comparison-card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .comparison-choice {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 190px;
+      padding: 26px 24px;
+      text-align: center;
+      h3 {
+        font-size: clamp(20px, 2vw, 28px);
+        margin-bottom: 16px;
+      }
+      p {
+        font-size: clamp(16px, 1.5vw, 20px);
+        font-weight: 500;
+        line-height: 1.6;
+      }
+    }
+    .comparison-choice-target {
+      padding: 22px 20px;
+      background: linear-gradient(130deg, #fff3dc, #ffedc8);
+    }
+  }
+
+  .comparison-example-social {
+    .comparison-example-label {
+      width: 55%;
+      text-align: center;
+      font-size: 6.5cqw;
+    }
+    .comparison-example-message {
+      width: 59%;
+      font-size: 4.4cqw;
+      padding-block: 6%;
+    }
+  }
+  .comparison-example-target .comparison-example-message {
+    font-size: 4.2cqw;
+    width: 58%;
+    padding-block: 6%;
+  }
+  .comparison-example-social .comparison-phone {
+    > img {
+      height: 40%;
+    }
+    .comparison-stories i {
+      background: linear-gradient(135deg, #f8d8bc, #b1d9fa);
+      &:nth-child(even) {
+        background: linear-gradient(135deg, #f7b8d2, #fff1d8);
+      }
+    }
+    .comparison-social-actions {
+      padding-top: 5%;
+    }
+  }
+
+  @media (max-width: 1099px) {
+    .sns-main .sns-sentence {
+      display: inline;
+    }
+    .sns-main .comparison-explanation p {
+      text-wrap: pretty;
+    }
+  }
+  @media (max-width: 1000px) {
+    .sns-main .comparison-visual-grid {
+      gap: 30px;
+    }
+  }
+  @media (max-width: 767px) {
+    .sns-main {
+      .comparison-visual-grid {
+        grid-template-columns: 1fr;
+        width: min(100%, 380px);
+        gap: 24px;
+      }
+      p.comparison-conclusion {
+        margin-bottom: 32px;
+      }
+      .comparison-card-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .comparison-choice {
+        min-height: 180px;
+        padding: 26px 22px;
+        h3 {
+          font-size: 22px;
+        }
+      }
+      .comparison-choice-target {
+        padding: 22px 18px;
+      }
+      .sns-table {
+        font-size: 14px;
+      }
+    }
+  }
+}

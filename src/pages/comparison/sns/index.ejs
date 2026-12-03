@@ -1,32 +1,99 @@
-<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+<section class="shared-hero top-dark" aria-labelledby="page-title">
   <div class="container">
     <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
     <p class="shared-hero-eyebrow">COMPARISON</p>
-    <div class="shared-hero-copy page-hero-copy">
-      <h1 id="page-title"><span class="shared-hero-title-accent">SNS広告との違い</span></h1>
+    <div class="shared-hero-copy">
+      <h1 id="page-title">
+        <span class="comparison-phrase shared-hero-title-accent">SNS広告</span
+        ><span class="comparison-phrase">との違い</span>
+      </h1>
       <p class="shared-hero-lead">
-        SNS広告は興味関心をもとに広く届け、Target-Oneは比較検討中という「意図」をもとに届けます。
+        <span class="comparison-phrase">SNS広告は</span
+        ><span class="comparison-phrase">興味関心をもとに</span
+        ><span class="comparison-phrase">広く届け、</span
+        ><span class="comparison-phrase">Target-Oneは</span
+        ><span class="comparison-phrase">比較検討中という</span
+        ><span class="comparison-phrase">「意図」をもとに届けます。</span>
       </p>
     </div>
   </div>
 </section>
-<section class="section wire-section" id="section-1" data-wire-section="問いかけ見出し＋結論">
+<section
+  class="comparison-section comparison-intro"
+  id="section-1"
+  aria-labelledby="sns-intro-title"
+>
   <div class="container">
-    <h2>SNS広告と、何が違うの？</h2>
-    <p class="">SNS広告は「広く」、Target-Oneは「比べている人に絞って」届けます。</p>
-    <p class="">
-      SNS広告は、年齢や興味関心の推定をもとに多くの人に届けられます。認知を広げるのに向いていますが、今まさに比べている人かどうかはわかりません。
+    <h2 id="sns-intro-title">
+      <span class="comparison-phrase">SNS広告と、</span
+      ><span class="comparison-phrase">何が違うの？</span>
+    </h2>
+    <p class="comparison-conclusion">
+      <span class="comparison-conclusion-line"
+        ><span class="comparison-phrase">SNS広告は「広く」、</span></span
+      >
+      <span class="comparison-conclusion-line"
+        ><span class="comparison-phrase">Target-Oneは</span
+        ><strong class="comparison-phrase">「比べている人に絞って」</strong
+        ><span class="comparison-phrase">届けます。</span></span
+      >
     </p>
-    <p class="">
-      Target-Oneは、実際に閲覧したページをもとに届けるため、件数は絞られる一方で見込み度が高くなります。
-    </p>
+    <figure class="comparison-visual">
+      <div class="comparison-visual-grid">
+        <% for (const kind of ['social', 'target']) { %>
+        <div class="comparison-example comparison-example-<%= kind %>">
+          <p class="comparison-example-label">
+            <%= kind === 'social' ? 'SNS広告' : 'Target-One' %>
+          </p>
+          <p class="comparison-example-message">
+            <% if (kind === 'social') { %>年齢や興味関心をもとに、<br />幅広く広告を届ける<% } else { %>競合と比較中の<br />検討意欲が高い層に届ける<% } %>
+          </p>
+          <%- include('/pages/comparison/_phone', { kind }) %>
+        </div>
+        <% } %>
+      </div>
+      <figcaption>
+        ※画像はイメージです。実際の広告掲載面や表示形式とは異なる場合があります。
+      </figcaption>
+    </figure>
+    <div class="comparison-explanation">
+      <p>
+        <span class="sns-sentence"
+          ><span class="comparison-phrase">SNS広告は、</span
+          ><span class="comparison-phrase">年齢や興味関心の</span
+          ><span class="comparison-phrase">推定をもとに</span
+          ><span class="comparison-phrase">多くの人に届けられます。</span></span
+        ><span class="sns-sentence"
+          ><span class="comparison-phrase">認知を広げるのに</span
+          ><span class="comparison-phrase">向いていますが、</span
+          ><span class="comparison-phrase">今まさに比べている人か</span
+          ><span class="comparison-phrase">どうかはわかりません。</span></span
+        >
+      </p>
+      <p class="sns-target-explanation">
+        <span class="comparison-phrase">Target-Oneは、</span
+        ><span class="comparison-phrase">実際に閲覧したページを</span
+        ><span class="comparison-phrase">もとに届けるため、</span
+        ><span class="comparison-phrase">件数は絞られる一方で</span
+        ><span class="comparison-phrase">見込み度が高くなります。</span>
+      </p>
+    </div>
   </div>
 </section>
-<section class="section wire-section pale" id="section-2" data-wire-section="比較表">
+<section
+  class="comparison-section comparison-table-section"
+  id="section-2"
+  aria-labelledby="sns-table-title"
+>
   <div class="container">
-    <h2>比較表</h2>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
-      <table>
+    <h2 id="sns-table-title">比較表</h2>
+    <div class="comparison-table-wrap" tabindex="0" role="region" aria-label="比較・詳細表">
+      <table class="comparison-table sns-table">
+        <colgroup>
+          <col style="width: 19%" />
+          <col style="width: 40%" />
+          <col style="width: 41%" />
+        </colgroup>
         <thead>
           <tr>
             <th scope="col">項目</th>
@@ -36,48 +103,91 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row">配信のきっかけ</th>
-            <td>年齢・興味関心などの推定</td>
+            <th scope="row">
+              <span class="comparison-phrase">配信の</span
+              ><span class="comparison-phrase">きっかけ</span>
+            </th>
+            <td>
+              <span class="comparison-phrase">年齢・興味関心</span
+              ><span class="comparison-phrase">などの推定</span>
+            </td>
             <td class="target-cell">実際に閲覧したページ</td>
           </tr>
           <tr>
             <th scope="row">届く範囲</th>
             <td>広い</td>
-            <td class="target-cell">指定したURLの閲覧者に絞られる</td>
+            <td class="target-cell">
+              <span class="comparison-phrase">指定したURLの</span
+              ><span class="comparison-phrase">閲覧者に絞られる</span>
+            </td>
           </tr>
           <tr>
             <th scope="row">見込み度</th>
             <td>ばらつきがある</td>
-            <td class="target-cell">比較検討中の人に絞られるため高い</td>
+            <td class="target-cell">
+              <span class="comparison-phrase">比較検討中の人に</span
+              ><span class="comparison-phrase">絞られるため高い</span>
+            </td>
           </tr>
           <tr>
             <th scope="row">見られ方</th>
-            <td>フィードを流し見している場面が多い</td>
-            <td class="target-cell">ニュースや動画など情報を見ている場面</td>
+            <td>
+              <span class="comparison-phrase">フィードを</span
+              ><span class="comparison-phrase">流し見している場面が多い</span>
+            </td>
+            <td class="target-cell">
+              <span class="comparison-phrase">ニュースや動画など</span
+              ><span class="comparison-phrase">情報を見ている場面</span>
+            </td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p class="">成果は業種・地域・予算によって異なり、特定の成果を保証するものではありません。</p>
+    <p class="comparison-table-note">
+      成果は業種・地域・予算によって異なり、特定の成果を保証するものではありません。
+    </p>
   </div>
 </section>
 <section
-  class="section wire-section"
+  class="comparison-section comparison-choices"
   id="section-3"
-  data-wire-section="使い分け（どちらが向いているか）"
+  aria-labelledby="sns-choices-title"
 >
   <div class="container">
-    <h2>どちらが向いているか</h2>
-    <div class="cards cols-2">
-      <article class="card sub-card" data-category="">
-        <span class="card-index">01</span>
-        <h3>SNS広告が向いている</h3>
-        <p>新商品の認知を広げたい、まだ課題に気づいていない層にも知ってもらいたいとき。</p>
+    <h2 id="sns-choices-title">
+      <span class="comparison-phrase">どちらが</span
+      ><span class="comparison-phrase">向いているか</span>
+    </h2>
+    <div class="comparison-card-grid">
+      <article class="comparison-choice">
+        <h3>
+          <span class="comparison-phrase">SNS広告が</span
+          ><span class="comparison-phrase">向いている</span>
+        </h3>
+        <p>
+          <span class="sns-sentence"
+            ><span class="comparison-phrase">新商品の認知を広げたい、</span></span
+          ><span class="sns-sentence"
+            ><span class="comparison-phrase">まだ課題に</span
+            ><span class="comparison-phrase">気づいていない層にも</span
+            ><span class="comparison-phrase">知ってもらいたいとき。</span></span
+          >
+        </p>
       </article>
-      <article class="card sub-card" data-category="">
-        <span class="card-index">02</span>
-        <h3>Target-Oneが向いている</h3>
-        <p>競合と比べている人を取り込みたい、問い合わせや予約を増やしたいとき。</p>
+      <article class="comparison-choice comparison-choice-target">
+        <h3>
+          <span class="comparison-phrase"><strong>Target-One</strong>が</span
+          ><span class="comparison-phrase">向いている</span>
+        </h3>
+        <p>
+          <span class="sns-sentence"
+            ><span class="comparison-phrase">競合と比べている人を</span
+            ><span class="comparison-phrase">取り込みたい、</span></span
+          ><span class="sns-sentence"
+            ><span class="comparison-phrase">問い合わせや予約を</span
+            ><span class="comparison-phrase">増やしたいとき。</span></span
+          >
+        </p>
       </article>
     </div>
   </div>
