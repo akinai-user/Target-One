@@ -64,6 +64,29 @@
   text-align: center;
 }
 
+// 改行位置を画面幅ごとに固定せず、意味のまとまりの間で折り返す。
+.top-copy-unit {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+  white-space: normal;
+}
+
+.top-page {
+  :is(.top-section, .top-benefits, .top-statement) h2 {
+    text-wrap: balance;
+    line-break: strict;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  :is(.top-hero-lead, .top-statement p, .top-concern-grid p, .top-steps p) {
+    text-wrap: pretty;
+    line-break: strict;
+    word-break: normal;
+  }
+}
+
 .top-page {
   .top-link {
     display: inline-flex;
@@ -326,8 +349,10 @@
 }
 
 .top-hero-last {
-  font-size: 0.56em;
+  display: inline-block;
+  font-size: clamp(22px, 3.25vw, 44px);
   letter-spacing: -0.055em;
+  white-space: nowrap;
 }
 
 .top-hero-lead {
@@ -712,7 +737,7 @@
   margin: 20px 0 26px !important;
 
   li {
-    padding: 23px 24px 25px;
+    padding: 24px 20px;
     border-radius: 20px;
     background: linear-gradient(
       132deg,
@@ -729,9 +754,9 @@
 
     > div {
       display: grid;
-      grid-template-columns: 31% 1fr;
+      grid-template-columns: clamp(40px, 4vw, 52px) minmax(0, 1fr);
       align-items: center;
-      gap: 15px;
+      gap: 12px;
       margin-bottom: 14px;
     }
   }
@@ -744,12 +769,36 @@
 .top-page {
   .top-method-grid {
     h3 {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      min-width: 0;
       font-size: clamp(15px, #{'calc(var(--top-unit) * 1.52)'}, 18px);
       border-left: 1px solid #c9edff;
-      padding-left: 15px;
+      padding-left: 12px;
       line-height: 1.4;
+
+      > .top-copy-unit {
+        display: block;
+        white-space: nowrap;
+      }
+
+      > .top-method-number {
+        margin-bottom: 7px;
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        line-height: 1;
+        color: #a9d6ff;
+      }
     }
   }
+}
+
+.top-method-number {
+  display: block;
+  margin-bottom: 8px;
+  line-height: 1;
 }
 
 .top-method-grid {
@@ -1806,10 +1855,6 @@
 }
 
 @media (max-width: 767px) {
-  .top-sp-phrase {
-    display: inline-block;
-  }
-
   .top-page {
     /* SPは幅375pxのデザインを基準にし、それより狭い画面では幅を柔軟に調整する。 */
     --top-unit: min(1vw, 3.75px);
@@ -1832,7 +1877,7 @@
     h2 {
       &,
       &:not(:first-child) {
-        font-size: 26px;
+        font-size: clamp(23px, 6.6vw, 26px);
         margin-bottom: 28px;
         line-height: 1.55;
         text-wrap: pretty;
@@ -1902,7 +1947,7 @@
   }
 
   .top-hero-last {
-    font-size: 0.66em;
+    font-size: clamp(20px, 6vw, 29px);
     line-height: 1.6;
     letter-spacing: -0.035em;
   }
@@ -2040,7 +2085,7 @@
     }
 
     p {
-      font-size: 23px;
+      font-size: clamp(19px, 5.4vw, 23px);
       line-height: 1.8;
       text-wrap: pretty;
     }
@@ -2049,7 +2094,7 @@
   .top-page {
     .top-statement {
       h2 {
-        font-size: 29px;
+        font-size: clamp(24px, 6.8vw, 29px);
         line-height: 1.65;
         margin: 0;
       }
@@ -2064,7 +2109,7 @@
   .top-page {
     .top-solution {
       h2 {
-        font-size: 26px;
+        font-size: clamp(23px, 6.6vw, 26px);
         margin-bottom: 24px;
       }
     }
@@ -2159,11 +2204,10 @@
   .top-page {
     .top-method-grid {
       h3 {
-        font-size: 18px;
+        font-size: clamp(16px, 4.8vw, 18px);
         line-height: 1.6;
 
-        > span {
-          display: block;
+        > .top-method-number {
           margin-bottom: 6px;
           line-height: 1;
         }
@@ -2343,6 +2387,16 @@
 
   .top-page {
     .top-support {
+      > .top-container > h2 {
+        font-size: clamp(18px, 5.2vw, 26px);
+        white-space: nowrap;
+
+        > .top-copy-unit {
+          display: inline;
+          white-space: inherit;
+        }
+      }
+
       .top-eyebrow {
         margin-bottom: 25px;
       }
