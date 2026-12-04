@@ -1,5 +1,6 @@
 @use 'sass:meta';
 @use 'sass:map';
+@use 'sass:list';
 @use 'foundation/base';
 @use 'foundation/reset';
 @use 'layout/site';
@@ -48,3 +49,10 @@ $modules: (
 
 @include meta.load-css('components/back-to-top');
 @include meta.load-css('components/utilities');
+
+@if list.index($layers, 'guide') or
+  list.index($layers, 'comparison') or
+  list.index($layers, 'how-to-choose')
+{
+  @include meta.load-css('components/subpage-readability');
+}

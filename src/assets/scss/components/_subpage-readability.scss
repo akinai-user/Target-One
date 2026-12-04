@@ -1,0 +1,167 @@
+// ガイド・機能・比較・選び方の12ページで共用する文字組み。
+// 本文は段落として流し、見出しだけ意味のまとまりを保つ。
+.top-page.sub-page {
+  :is(main.guide-main, main.comparison-main, main.choose-main) {
+    line-break: strict;
+    word-break: normal;
+    overflow-wrap: break-word;
+
+    :is(h1, h2, h3) {
+      min-width: 0;
+      line-break: strict;
+      word-break: normal;
+      overflow-wrap: normal;
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+      line-break: strict;
+      word-break: normal;
+      overflow-wrap: break-word;
+
+      :is(
+        .guide-phrase,
+        .service-phrase,
+        .area-copy-phrase,
+        .delivery-phrase,
+        .analytics-phrase,
+        .creative-phrase,
+        .comparison-phrase,
+        .choose-phrase
+      ) {
+        display: inline;
+      }
+    }
+
+    [class*='-grid'] > * {
+      min-width: 0;
+    }
+
+    :is(.guide-benefit, .guide-step-grid li, .creative-step) h3 {
+      text-wrap: wrap;
+    }
+
+    .guide-benefit > div {
+      grid-template-columns: 60px minmax(0, 1fr);
+      gap: 12px;
+
+      > img {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+      }
+    }
+
+    .guide-benefit h3 {
+      padding-left: 12px;
+    }
+
+    .guide-step-grid li > div {
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 12px;
+
+      > img {
+        width: 48px;
+        height: 60px;
+        object-fit: contain;
+      }
+    }
+
+    .guide-step-grid h3 {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      font-size: 18px;
+      letter-spacing: 0;
+
+      > .content-step-number {
+        margin-bottom: 7px;
+        color: #a9d6ff;
+        font-size: 14px;
+        line-height: 1;
+        letter-spacing: 0.08em;
+      }
+    }
+
+    .service-feature-heading h3 {
+      font-size: clamp(17px, 1.4vw, 19px);
+    }
+
+    .creative-step-heading {
+      grid-template-columns: 48px minmax(0, 1fr);
+    }
+
+    .creative-step h3 {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      white-space: normal;
+    }
+
+    .creative-step-number {
+      color: #a9d6ff;
+      font-size: 14px;
+      line-height: 1;
+      letter-spacing: 0.08em;
+    }
+
+    .shared-contact-address a {
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .top-page.sub-page {
+    --guide-heading: clamp(22px, 6.4vw, 28px);
+    --sub-heading: clamp(22px, 6.4vw, 28px);
+
+    :is(main.guide-main, main.comparison-main, main.choose-main) {
+      .top-button {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .guide-benefit > div {
+        grid-template-columns: 48px minmax(0, 1fr);
+
+        > img {
+          width: 48px;
+          height: 56px;
+        }
+      }
+
+      .guide-concern-grid li {
+        grid-template-columns: 52px minmax(0, 1fr);
+
+        > img {
+          width: 52px;
+          height: 60px;
+        }
+      }
+
+      .guide-benefit h3 {
+        font-size: 17px;
+      }
+
+      .guide-step-grid h3 {
+        font-size: clamp(16px, 4.8vw, 18px);
+      }
+
+      .guide-title-topic {
+        display: inline-block;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  .top-page.page-guide .guide-main .shared-hero h1 {
+    font-size: clamp(21px, 6vw, 28px);
+
+    .guide-title-accent {
+      font-size: 1em;
+    }
+  }
+}
