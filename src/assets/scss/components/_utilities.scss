@@ -1,0 +1,12 @@
+// SPは767px以下。表示時のdisplayは各要素の本来の指定を保つ。
+@media (min-width: 768px) {
+  .sp-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .pc-only {
+    display: none !important;
+  }
+}

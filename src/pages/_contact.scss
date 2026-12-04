@@ -265,11 +265,13 @@
 
 .consult-dates {
   display: grid;
+  min-width: 0;
   gap: 12px;
 }
 
 .consult-date-row {
   display: grid;
+  min-width: 0;
   grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
   gap: 24px;
@@ -309,6 +311,26 @@
 
   select {
     padding-right: 30px;
+  }
+
+  // iOSのdate/time入力が内部UIの最小幅でグリッドを押し広げないようにする。
+  :is(input[type='date'], input[type='time']) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    inline-size: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+
+    &::-webkit-date-and-time-value {
+      min-width: 0;
+      text-align: left;
+    }
+
+    &::-webkit-datetime-edit {
+      min-width: 0;
+      padding: 0;
+    }
   }
 
   textarea {
@@ -888,6 +910,22 @@
     label {
       font-size: 12px;
       gap: 8px;
+      justify-content: flex-start;
+
+      > span {
+        min-width: 0;
+        line-height: 1.9;
+        text-wrap: wrap;
+      }
+    }
+
+    .consult-consent-policy {
+      display: block;
+    }
+
+    .consult-consent-policy,
+    .consult-consent-agreement {
+      white-space: nowrap;
     }
   }
 

@@ -6,11 +6,13 @@ import { initForm } from './components/form';
 import { initAnalytics } from './components/analytics';
 import { initTopContact } from './pages/top';
 import { initAnimation } from './components/animation';
+import { initBackToTop } from './components/back-to-top';
 
 // フォームと計測が共通設定を参照するため、設定を最初に初期化する。
 initSettings();
 initHeader();
 initFooter();
+initBackToTop();
 initFilter();
 initForm();
 initAnalytics();
