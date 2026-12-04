@@ -7546,15 +7546,17 @@
       "top",
       "pages",
       "top-motion",
+      "guide",
       "sub-components",
       "typography",
-      "remaining-pages"
+      "industry"
     ],
     "bodyAttributes": {
-      "class": "top-page sub-page page-service"
+      "class": "top-page sub-page page-service page-guide page-industry"
     },
     "mainAttributes": {
-      "id": "main"
+      "id": "main",
+      "class": "guide-main industry-main"
     },
     "htmlAttributes": {
       "lang": "ja"

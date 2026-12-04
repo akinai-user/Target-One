@@ -1,0 +1,79 @@
+// 共通エリアは/guide/を使い、業種選択カードはデザイン画像をそのまま表示する。
+.top-page.page-industry .industry-main {
+  .industry-selector {
+    background:
+      radial-gradient(ellipse at 50% 44%, #fff 30%, #ffffffd9 56%, #bfe6ff80 100%),
+      linear-gradient(90deg, #c3e8ff, #f5fbff 30%, #f5fbff 70%, #c3e8ff);
+
+    h2 {
+      margin-bottom: 36px;
+      color: #080f2c;
+    }
+  }
+
+  .industry-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 22px 18px;
+  }
+
+  .industry-card {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 22px;
+    line-height: 0;
+    transition: transform 0.25s ease;
+
+    &:focus-visible {
+      outline: 3px solid #064bff;
+      outline-offset: 4px;
+    }
+  }
+
+  .industry-card-design {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .industry-card:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .industry-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .industry-selector h2 {
+      margin-bottom: 26px;
+    }
+
+    .industry-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      max-width: 500px;
+      margin-inline: auto;
+    }
+
+    .industry-card {
+      border-radius: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .industry-card {
+      transition: none;
+    }
+
+    .industry-card:hover {
+      transform: none;
+    }
+  }
+}
