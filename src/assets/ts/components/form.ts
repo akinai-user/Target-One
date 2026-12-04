@@ -1,28 +1,17 @@
 // 下層の相談・資料請求フォームと共通の日付制約。確認ダイアログを経由し、受付停止中は送信しない。
 import { sitePath } from './settings';
+import { isBusinessDay, minimumBusinessDate } from './consultation-schedule';
 export function initForm() {
   const config: TargetOneConfig = window.TARGET_ONE_CONFIG || {};
   // 日程は日本時間を基準に、3営業日以降。祝日カレンダーは2026〜2030年を同梱。
   const holidays = new Set(window.TARGET_ONE_HOLIDAYS || []);
-  const dateKey = (date: Date) =>
-    `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}-${String(date.getUTCDate()).padStart(2, '0')}`;
-  const isBusinessDay = (date: Date) =>
-    ![0, 6].includes(date.getUTCDay()) && !holidays.has(dateKey(date));
   const todayJP = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
-  const minimumDate = new Date(`${todayJP}T00:00:00Z`);
-  let days = 0;
-  while (days < 3) {
-    minimumDate.setUTCDate(minimumDate.getUTCDate() + 1);
-    if (isBusinessDay(minimumDate)) days++;
-  }
+  const minimumDate = minimumBusinessDate(todayJP, holidays);
   document.querySelectorAll<HTMLInputElement>('input[type=date]').forEach((input) => {
-    input.min = dateKey(minimumDate);
+    input.min = minimumDate;
     input.addEventListener('input', () => {
       input.setCustomValidity('');
-      if (
-        input.value &&
-        (!isBusinessDay(new Date(`${input.value}T00:00:00Z`)) || input.value < input.min)
-      )
+      if (input.value && (!isBusinessDay(input.value, holidays) || input.value < input.min))
         input.setCustomValidity('3営業日以降の、土日祝を除く平日をご選択ください。');
     });
   });

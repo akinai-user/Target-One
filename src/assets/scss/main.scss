@@ -50,6 +50,10 @@ $modules: (
 @include meta.load-css('components/back-to-top');
 @include meta.load-css('components/utilities');
 
+@if list.index($layers, 'top-contact') {
+  @include meta.load-css('components/consultation-picker');
+}
+
 @if list.index($layers, 'guide') or
   list.index($layers, 'comparison') or
   list.index($layers, 'how-to-choose')

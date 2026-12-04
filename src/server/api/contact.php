@@ -129,6 +129,10 @@ if ($type === '無料相談') {
             $count++;
         }
     }
+    $maximumDate = substr(max($holidays), 0, 4) . '-12-31';
+    $allowedTimes = $compactConsultation
+        ? require __DIR__ . '/consultation-times.php'
+        : ['10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
     $selectedDates = [];
     for ($i = 1; $i <= ($compactConsultation ? 3 : 5); $i++) {
         $day = value('date' . $i);
@@ -143,17 +147,12 @@ if ($type === '無料相談') {
             $date < $minimum ||
             (int) $date->format('N') > 5 ||
             in_array($day, $holidays, true) ||
-            ($compactConsultation
-                ? !preg_match('/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/', $time)
-                : !in_array(
-                    $time,
-                    ['10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00'],
-                    true,
-                ))
+            ($compactConsultation && $day > $maximumDate) ||
+            !in_array($time, $allowedTimes, true)
         ) {
             respond(422, [
                 'message' => $compactConsultation
-                    ? '希望日は3営業日以降の平日と、正しい時刻（00:00〜23:59）をご指定ください。'
+                    ? '希望日は3営業日以降の選択可能な平日と、選択肢にある時間帯をご指定ください。'
                     : '希望日は3営業日以降の平日と、選択肢にある時間をご指定ください。',
             ]);
         }

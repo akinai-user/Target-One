@@ -1,4 +1,14 @@
 /* 下層ページの共通パーツ。/guide/ のデザインを基準にする。 */
+.top-page.sub-page .shared-service .shared-service-note {
+  margin: 22px 0 0;
+  color: #465570;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.85;
+  text-align: left;
+  text-wrap: pretty;
+}
+
 .top-page {
   &.sub-page {
     --sub-heading: clamp(26px, 2.55vw, 34px);

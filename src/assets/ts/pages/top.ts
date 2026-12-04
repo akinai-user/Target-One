@@ -1,3 +1,6 @@
+import { consultationChoices, initConsultationPicker } from '../components/consultation-picker';
+import { validateConsultationChoices } from '../components/consultation-schedule';
+
 // TOPフォーム固有の入力検証と画面切替。プレビュー用の確認・完了表示では実送信しない。
 export function initTopContact() {
   const section = document.querySelector('.consult');
@@ -11,6 +14,7 @@ export function initTopContact() {
   const editButton = section!.querySelector<HTMLButtonElement>('[data-consult-edit]')!;
   const sendError = section!.querySelector('.consult-send-error')!;
   const holidays = new Set(window.TARGET_ONE_HOLIDAYS || []);
+  initConsultationPicker(form);
   const fieldNames: Record<string, string> = {
     consultation: 'お問い合わせ種別',
     company: '会社/個人/団体名',
@@ -77,7 +81,7 @@ export function initTopContact() {
         const message =
           control.name === 'consent'
             ? '内容をご確認のうえ、同意にチェックを入れてください。'
-            : `${fieldNames[control.name] || control.getAttribute('aria-label')}を${control.type === 'radio' || control.tagName === 'SELECT' ? '選択' : '入力'}してください。`;
+            : `${fieldNames[control.name] || control.getAttribute('aria-label')}を${['radio', 'date'].includes(control.type) || control.tagName === 'SELECT' ? '選択' : '入力'}してください。`;
         add(control.name, message);
       } else if (control.validity.typeMismatch) {
         add(
@@ -108,34 +112,22 @@ export function initTopContact() {
         '電話番号を正しく入力してください（ハイフンあり・なし、どちらも入力できます）。',
       );
     }
-    const selectedDates = new Set();
-    for (let index = 1; index <= 3; index++) {
-      const date = form.elements[`date${index}`];
-      const time = form.elements[`time${index}`];
-      if (date.validity.badInput) add(date.name, '正しい日付を入力してください。');
-      if (date.value) {
-        const day = new Date(`${date.value}T00:00:00Z`);
-        if (date.value < date.min || [0, 6].includes(day.getUTCDay()) || holidays.has(date.value)) {
-          add(date.name, '本日から3営業日以降の、土日祝を除く平日をご選択ください。');
-        }
-      }
-      if (index === 3) {
-        if (date.value && !time.value) add(time.name, '第3希望の時間を入力してください。');
-        if (time.value && !date.value) add(date.name, '第3希望の日付を入力してください。');
-      }
-      if (date.value && time.value) {
-        const key = `${date.value} ${time.value}`;
-        if (selectedDates.has(key)) add(time.name, '他の希望と異なる日時をご選択ください。');
-        selectedDates.add(key);
-      }
-    }
+    validateConsultationChoices(
+      consultationChoices(form),
+      form.elements.date1.min,
+      holidays,
+      form.elements.date1.max,
+    ).forEach((message, name) => add(name, message));
     section!.querySelectorAll('.consult-field-error').forEach((node) => {
       node.textContent = '';
     });
     controls.forEach((control) => {
       const invalid = errors.has(control.name);
-      if (invalid) control.setAttribute('aria-invalid', 'true');
-      else control.removeAttribute('aria-invalid');
+      const trigger = form.querySelector<HTMLButtonElement>(`[data-date-field="${control.name}"]`);
+      [control, trigger].forEach((element) => {
+        if (invalid) element?.setAttribute('aria-invalid', 'true');
+        else element?.removeAttribute('aria-invalid');
+      });
     });
     errors.forEach((message, name) => {
       section!.querySelector(`#${name}-error`)!.textContent = message;
@@ -197,8 +189,10 @@ export function initTopContact() {
     const errors = validate();
     if (errors.size) {
       const first = controls.find((control) => errors.has(control.name))!;
-      first.scrollIntoView({ block: 'center', behavior: 'instant' });
-      first.focus({ preventScroll: true });
+      const focusTarget =
+        form.querySelector<HTMLButtonElement>(`[data-date-field="${first.name}"]`) || first;
+      focusTarget.scrollIntoView({ block: 'center', behavior: 'instant' });
+      focusTarget.focus({ preventScroll: true });
       return;
     }
     renderSummary();
@@ -268,8 +262,8 @@ export function initTopContact() {
       email: 'sample@example.com',
       phone: '03-1234-5678',
       message: '競合の〇〇社のサイトを見ている人に広告を出したい。',
-      time1: '12:00',
-      time2: '13:30',
+      time1: '12:00～13:00',
+      time2: '13:00～14:00',
     };
     Object.entries(samples).forEach(([name, value]) => {
       form.elements[name].value = value;

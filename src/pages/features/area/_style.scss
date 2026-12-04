@@ -129,7 +129,19 @@
     }
 
     .area-combination {
+      // 効果測定ページのダッシュボードと同じ淡い背景色。
+      background: #eef3fd;
+      color: #080f2c;
+
+      &::before,
+      &::after {
+        content: none;
+        animation: none;
+      }
+
       h2 {
+        color: #ff9700;
+        text-shadow: none;
         font-size: clamp(30px, 3.5vw, 48px);
         margin-bottom: 24px;
       }

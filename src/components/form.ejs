@@ -102,10 +102,8 @@
             ><span class="consult-phrase">ご希望日時</span>
           </h3>
           <div>
-            <p>※本日から3営業日以降での対応となります。</p>
-            <p>
-              ※候補日を多くご選択いただくと、スムーズに日程の調整ができます（第1〜第3希望まで選択可能）。
-            </p>
+            <p>※本日から3営業日以降の平日（土日祝を除く）をご選択ください。</p>
+            <p>※第1〜第3希望まで選択できます。同じ日付・時間帯の重複は選択できません。</p>
             <p>
               ※お急ぎの場合はお電話（<a href="tel:05017802231">050-1780-2231</a
               >）にてお問い合わせください。
@@ -125,7 +123,12 @@
               <p class="consult-field-error" id="date1-error" aria-live="polite"></p>
             </div>
             <div class="consult-control">
-              <input type="time" name="time1" aria-label="第1希望の時間" step="60" required />
+              <select name="time1" aria-label="第1希望の時間" required>
+                <option value="">時間帯を選択してください</option>
+                <% for (let hour = 10; hour <= 18; hour++) { const slot = `${hour}:00～${hour + 1}:00`; %>
+                <option value="<%= slot %>"><%= slot %></option>
+                <% } %>
+              </select>
               <p class="consult-field-error" id="time1-error" aria-live="polite"></p>
             </div>
           </div>
@@ -136,7 +139,12 @@
               <p class="consult-field-error" id="date2-error" aria-live="polite"></p>
             </div>
             <div class="consult-control">
-              <input type="time" name="time2" aria-label="第2希望の時間" step="60" required />
+              <select name="time2" aria-label="第2希望の時間" required>
+                <option value="">時間帯を選択してください</option>
+                <% for (let hour = 10; hour <= 18; hour++) { const slot = `${hour}:00～${hour + 1}:00`; %>
+                <option value="<%= slot %>"><%= slot %></option>
+                <% } %>
+              </select>
               <p class="consult-field-error" id="time2-error" aria-live="polite"></p>
             </div>
           </div>
@@ -149,7 +157,12 @@
               <p class="consult-field-error" id="date3-error" aria-live="polite"></p>
             </div>
             <div class="consult-control">
-              <input type="time" name="time3" aria-label="第3希望の時間" step="60" />
+              <select name="time3" aria-label="第3希望の時間">
+                <option value="">時間帯を選択してください</option>
+                <% for (let hour = 10; hour <= 18; hour++) { const slot = `${hour}:00～${hour + 1}:00`; %>
+                <option value="<%= slot %>"><%= slot %></option>
+                <% } %>
+              </select>
               <p class="consult-field-error" id="time3-error" aria-live="polite"></p>
             </div>
           </div>
