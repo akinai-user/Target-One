@@ -1,11 +1,16 @@
-<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+<section
+  class="shared-hero top-dark guide-hero guide-blue dental-hero"
+  aria-labelledby="page-title"
+>
   <div class="container">
     <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
     <p class="shared-hero-eyebrow">INDUSTRY</p>
-    <div class="shared-hero-copy page-hero-copy">
+    <div class="shared-hero-copy guide-hero-copy">
       <h1 id="page-title">
-        <span class="shared-hero-title-accent"
-          >歯科・クリニックの集客に：競合医院を見ている地域の患者さんへ</span
+        <span class="shared-hero-title-accent">歯科・クリニックの集客に</span
+        ><span class="dental-title-line"
+          ><span class="dental-phrase">競合医院を見ている</span
+          ><span class="dental-phrase">地域の患者さんへ</span></span
         >
       </h1>
       <p class="shared-hero-lead">
@@ -13,39 +18,63 @@
       </p>
       <div class="buttons">
         <a class="top-button top-button-orange" href="/contact/">無料相談を申し込む</a
-        ><a class="top-button top-button-outline" href="#section-2">詳しく見る ↓</a>
+        ><a class="top-button top-button-white" href="#section-2">詳しく見る ↓</a>
       </div>
     </div>
   </div>
 </section>
-<section
-  class="section wire-section"
-  id="section-1"
-  data-wire-section="悩み（こんなお悩みはありませんか？）"
->
+<section class="section guide-concerns guide-light" id="section-1">
   <div class="container">
     <h2>こんなお悩みはありませんか？</h2>
-    <p class="check">✓ 近くに歯科医院が多く、比べられて選ばれない</p>
-    <p class="check">✓ 予約サイトの掲載費を払っても、競合と並んで差がつかない</p>
-    <p class="check">✓ 矯正・インプラントなど自費診療の相談が増えない</p>
+    <ul class="guide-concern-grid">
+      <% const concerns = [
+        { image: 'clinic', phrases: ['近くに歯科医院が多く、', '比べられて選ばれない'] },
+        { image: 'booking', phrases: ['予約サイトの掲載費を', '払っても、競合と並んで', '差がつかない'] },
+        { image: 'treatment', phrases: ['矯正・インプラントなど', '自費診療の相談が', '増えない'] }
+      ]; for (const concern of concerns) { %>
+      <li>
+        <img
+          src="/assets/images/industry/dental-concern-<%= concern.image %>.png"
+          alt=""
+          width="180"
+          height="132"
+          loading="lazy"
+          decoding="async"
+        />
+        <p>
+          <% for (const phrase of concern.phrases) { %><span class="dental-phrase"
+            ><%= phrase %></span
+          ><% } %>
+        </p>
+      </li>
+      <% } %>
+    </ul>
   </div>
 </section>
 <section
-  class="section wire-section navy solution-section top-dark"
+  class="section guide-statement guide-blue top-dark"
   id="section-2"
   data-wire-section="解決策（一言で言い切る）"
 >
   <div class="container">
-    <h2>通院先を比べている地域の方に、自院を候補に入れてもらう</h2>
+    <h2>
+      <span class="dental-phrase">通院先を比べている地域の方に、</span
+      ><span class="dental-phrase">自院を候補に入れてもらう</span>
+    </h2>
     <p class="">
       競合医院や口コミ・予約サイトを見た人のうち、通院圏内にいる人だけに広告を届けます。
     </p>
   </div>
 </section>
-<section class="section wire-section" id="section-3" data-wire-section="表：活用例">
+<section class="section dental-examples" id="section-3" data-wire-section="表：活用例">
   <div class="container">
     <h2>活用例</h2>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
+    <div
+      class="dental-table-wrap"
+      tabindex="0"
+      role="region"
+      aria-label="歯科・クリニックの広告活用例"
+    >
       <table>
         <thead>
           <tr>
@@ -76,89 +105,79 @@
     <p class="">医療機関の広告は、医療広告ガイドラインに沿った表現で制作します。</p>
   </div>
 </section>
-<section class="section wire-section pale" id="section-4" data-wire-section="事例・活用例">
+<section class="section dental-cases" id="section-4">
   <div class="container">
     <h2>導入事例</h2>
-    <div class="cards cols-3">
-      <article class="card sub-card" data-category="">
-        <span class="card-index">01</span>
+    <article class="dental-case">
+      <img
+        class="dental-case-image"
+        src="/assets/images/industry/dental-case.png"
+        alt=""
+        width="600"
+        height="300"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="dental-case-copy">
+        <p class="dental-case-label"><span>01</span> CASE 01［歯科・クリニック］</p>
         <h3>
-          CASE
-          01［歯科・クリニック］【仮】競合医院のサイトを見ている地域の方に、月20件の新規予約獲得
+          <span class="dental-phrase">【仮】競合医院のサイトを見ている</span
+          ><span class="dental-phrase">地域の方に、</span
+          ><span class="dental-phrase">月20件の新規予約獲得</span>
         </h3>
-        <p>診療内容別の競合分析／口コミ・予約サイト訪問者へアプローチ／予約導線の最適化</p>
-      </article>
-    </div>
-    <a class="top-link" href="/case/">導入事例をすべて見る →</a>
+        <p>
+          <span class="dental-phrase">診療内容別の競合分析</span>／<span class="dental-phrase"
+            >口コミ・予約サイト訪問者へアプローチ</span
+          >／<span class="dental-phrase">予約導線の最適化</span>
+        </p>
+      </div>
+    </article>
+    <a class="top-link" href="/case/">導入事例をすべて見る <span aria-hidden="true">→</span></a>
   </div>
 </section>
-<section
-  class="section wire-section steps-section"
-  id="section-5"
-  data-wire-section="ステップ：進め方"
->
+<section class="section guide-start dental-start" id="section-5">
   <div class="container">
     <h2>進め方</h2>
-    <div class="cards step-cards cols-3">
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
+    <ol class="guide-step-grid">
+      <% const steps = [
+        { number: '01', image: 'consult', title: ['無料相談'], text: '商圏と、よく比べられる競合・比較サイトをお伺いします。' },
+        { number: '02', image: 'plan', title: ['競合分析の', 'ご提案'], text: '競合URL・比較ページの棚卸しとエリア候補の分析をもとに、指定URLとプランをご提案します。' },
+        { number: '03', image: 'start', title: ['配信開始'], text: 'クリエイティブのご用意があれば、最短3営業日で配信を始めます。' }
+      ]; for (const step of steps) { %>
+      <li>
+        <div>
           <img
-            src="/assets/images/top/support-consult.webp"
+            class="dental-step-icon dental-step-icon--<%= step.image %>"
+            src="/assets/images/industry/dental-step-<%= step.image %>.png"
             alt=""
-            width="113"
-            height="108"
-            class="card-icon"
+            width="145"
+            height="120"
             loading="lazy"
             decoding="async"
-          /><span class="card-index">01</span>
-          <h3>無料相談</h3>
+          />
+          <h3>
+            <span class="content-step-number"><%= step.number %></span
+            ><span
+              ><% for (const phrase of step.title) { %><span class="dental-phrase"
+                ><%= phrase %></span
+              ><% } %></span
+            >
+          </h3>
         </div>
-        <p>商圏と、よく比べられる競合・比較サイトをお伺いします。</p>
-      </article>
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
-          <img
-            src="/assets/images/top/support-plan.webp"
-            alt=""
-            width="108"
-            height="108"
-            class="card-icon"
-            loading="lazy"
-            decoding="async"
-          /><span class="card-index">02</span>
-          <h3>競合分析のご提案</h3>
-        </div>
-        <p>
-          競合URL・比較ページの棚卸しとエリア候補の分析をもとに、指定URLとプランをご提案します。
-        </p>
-      </article>
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
-          <img
-            src="/assets/images/top/support-start.webp"
-            alt=""
-            width="114"
-            height="108"
-            class="card-icon"
-            loading="lazy"
-            decoding="async"
-          /><span class="card-index">03</span>
-          <h3>配信開始</h3>
-        </div>
-        <p>クリエイティブのご用意があれば、最短3営業日で配信を始めます。</p>
-      </article>
-    </div>
+        <p><%= step.text %></p>
+      </li>
+      <% } %>
+    </ol>
   </div>
 </section>
-<section
-  class="section wire-section pale faq-section"
-  id="section-6"
-  data-wire-section="よくある質問：よくある質問"
->
+<section class="section guide-faq" id="section-6" data-wire-section="よくある質問：よくある質問">
   <div class="container">
     <h2>よくある質問</h2>
     <details class="faq">
-      <summary><span>Q</span>医療広告ガイドラインに沿った広告にできますか？</summary>
+      <summary>
+        <span aria-hidden="true">Q</span
+        ><span class="guide-faq-question">医療広告ガイドラインに沿った広告にできますか？</span>
+      </summary>
       <div>
         <b>A</b>
         <p>

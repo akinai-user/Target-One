@@ -7212,15 +7212,17 @@
       "top",
       "pages",
       "top-motion",
+      "guide",
       "sub-components",
       "typography",
-      "remaining-pages"
+      "dental"
     ],
     "bodyAttributes": {
-      "class": "top-page sub-page page-service"
+      "class": "top-page sub-page page-service page-guide page-industry-dental"
     },
     "mainAttributes": {
-      "id": "main"
+      "id": "main",
+      "class": "guide-main dental-main"
     },
     "htmlAttributes": {
       "lang": "ja"
