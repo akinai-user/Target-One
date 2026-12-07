@@ -7381,15 +7381,17 @@
       "top",
       "pages",
       "top-motion",
+      "guide",
       "sub-components",
       "typography",
-      "remaining-pages"
+      "gym"
     ],
     "bodyAttributes": {
-      "class": "top-page sub-page page-service"
+      "class": "top-page sub-page page-service page-guide page-industry-gym"
     },
     "mainAttributes": {
-      "id": "main"
+      "id": "main",
+      "class": "guide-main gym-main"
     },
     "htmlAttributes": {
       "lang": "ja"

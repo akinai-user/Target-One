@@ -32,6 +32,7 @@ $modules: (
   'remaining-pages': 'components/remaining-pages',
   'industry': '../../pages/industry/style',
   'dental': '../../pages/industry/dental/style',
+  'gym': '../../pages/industry/gym/style',
 );
 @each $layer in $layers {
   // 共通の基礎・レイアウト・UIは、順序を変えると表示が変わるため一括で並べ替えない。

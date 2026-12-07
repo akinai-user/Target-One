@@ -1,0 +1,387 @@
+// 共通の背景・文字組み・CTAはguideレイヤーを利用する。
+.top-page.page-industry-gym .gym-main {
+  .gym-examples .container {
+    width: min(1060px, #{'calc(100% - 80px)'});
+  }
+
+  .gym-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #cfe0fc;
+    border-radius: 18px;
+    box-shadow: 0 12px 24px #{'#164a860d'};
+    margin-bottom: 28px;
+  }
+
+  .gym-examples table {
+    width: 100%;
+    min-width: 900px;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--guide-body);
+    line-height: 1.7;
+  }
+
+  .gym-examples :is(th, td) {
+    padding: 20px;
+    text-align: left;
+    border: 0;
+    border-right: 1px solid #d6e4f8;
+    border-bottom: 1px solid #d6e4f8;
+    background: transparent;
+  }
+
+  .gym-examples tr > :last-child {
+    border-right: 0;
+  }
+  .gym-examples tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .gym-examples thead {
+    color: #fff;
+    background:
+      linear-gradient(135deg, transparent 90%, #0754cc 90.2%, #00347b 94%, transparent 94.2%),
+      linear-gradient(#124f97, #05244e);
+  }
+
+  .gym-examples tbody th {
+    width: 39%;
+    color: #12375d;
+    background: #edf4fc;
+    font-weight: 700;
+  }
+
+  .gym-examples td:nth-child(2) {
+    width: 19%;
+  }
+
+  .gym-cases {
+    background: linear-gradient(110deg, #f1f6ff, #e9f1ff);
+  }
+
+  .gym-case {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 200px;
+    padding: 26px 34px;
+    margin-bottom: 24px;
+    border: 2px solid #d9eaff;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 12px 24px #{'#1470db20'};
+  }
+
+  .gym-case-image {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: 35%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    mask-image: linear-gradient(90deg, transparent, #000 28%);
+  }
+
+  .gym-case-copy {
+    max-width: 80%;
+  }
+
+  .gym-case-label {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  .gym-case-label > span:first-child {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 48px;
+    padding-right: 8px;
+    color: #fff;
+    font-size: 32px;
+    line-height: 1;
+    background: linear-gradient(120deg, #00c5fa, #0756ec);
+    clip-path: polygon(0 0, 80% 0, 100% 50%, 80% 100%, 0 100%);
+    border-radius: 12px;
+  }
+
+  .gym-case h3 {
+    border-left: 5px solid #0876ff;
+    padding-left: 14px;
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+
+  .gym-case-copy > p:last-child {
+    color: #36415b;
+    padding-left: 24px;
+  }
+
+  .gym-start .guide-step-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 1023px) {
+    .gym-case-copy {
+      max-width: 88%;
+    }
+    .gym-case h3 {
+      font-size: 20px;
+    }
+    .gym-case-label {
+      font-size: 20px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .gym-examples .container {
+      width: #{'calc(100% - 36px)'};
+    }
+    .gym-examples :is(th, td) {
+      padding: 16px;
+    }
+    .gym-start .guide-step-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .gym-case {
+      padding: 22px 18px 165px;
+    }
+    .gym-case-copy {
+      max-width: none;
+    }
+    .gym-case-image {
+      inset: auto 0 0 auto;
+      width: 100%;
+      height: 155px;
+      object-fit: contain;
+      mask-image: linear-gradient(180deg, transparent, #000 22%);
+    }
+    .gym-case-label {
+      gap: 12px;
+      font-size: 16px;
+    }
+    .gym-case-label > span:first-child {
+      width: 56px;
+      height: 40px;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+    .gym-case h3 {
+      font-size: 18px;
+    }
+    .gym-case-copy > p:last-child {
+      padding-left: 0;
+    }
+  }
+}
+
+.top-page.page-industry-gym main.gym-main {
+  .gym-phrase {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: baseline;
+  }
+
+  .gym-title-line {
+    display: block;
+  }
+
+  .guide-concern-grid p,
+  .gym-case-copy > p:last-child {
+    text-wrap: pretty;
+    line-break: strict;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  .gym-case-name {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    text-wrap: pretty;
+  }
+
+  .gym-case-label {
+    flex-wrap: nowrap;
+  }
+
+  .guide-concern-grid p {
+    font-size: clamp(16px, 1.3vw, 18px);
+  }
+
+  .gym-case-label > span:first-child {
+    flex-shrink: 0;
+  }
+
+  .gym-start .guide-step-grid li > div {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .gym-start .guide-step-grid li > div > img {
+    width: 80px;
+    height: auto;
+    aspect-ratio: 145 / 120;
+    object-fit: contain;
+  }
+
+  // 元デザインのアイコン外形で背景をマスクし、カードの背景になじませる。
+  .gym-step-icon--consult {
+    mask: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145 120"%3E%3Crect x="11" y="22" width="113" height="78" rx="8"/%3E%3Crect x="80" y="5" width="54" height="35" rx="14"/%3E%3Cpath d="M90 33 87 48 106 35"/%3E%3Crect x="2" y="97" width="132" height="11" rx="5"/%3E%3C/svg%3E')
+      center / contain no-repeat;
+  }
+
+  .gym-step-icon--plan {
+    mask: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145 120"%3E%3Crect x="5" y="4" width="104" height="88" rx="7"/%3E%3Ccircle cx="94" cy="73" r="25"/%3E%3Cpath d="m110 89 25 25" stroke="black" stroke-width="13" stroke-linecap="round"/%3E%3C/svg%3E')
+      center / contain no-repeat;
+  }
+
+  .gym-step-icon--start {
+    mask: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145 120"%3E%3Crect x="9" y="5" width="125" height="84" rx="8"/%3E%3Cpath d="M58 86H85L89 105H54Z"/%3E%3Crect x="41" y="102" width="60" height="9" rx="3"/%3E%3C/svg%3E')
+      center / contain no-repeat;
+  }
+
+  .gym-start .guide-step-grid h3 {
+    font-size: clamp(18px, 1.6vw, 22px);
+    text-wrap: wrap;
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .gym-start .guide-step-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .guide-concern-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .guide-concern-grid li {
+      min-height: 120px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .guide-concern-grid li {
+      grid-template-columns: 64px minmax(0, 1fr);
+    }
+    .guide-concern-grid li > img {
+      width: 64px;
+      height: auto;
+    }
+    .gym-start .guide-step-grid li > div {
+      grid-template-columns: 72px minmax(0, 1fr);
+    }
+    .gym-start .guide-step-grid li > div > img {
+      width: 72px;
+    }
+    .gym-case-label {
+      flex-wrap: nowrap;
+      gap: 12px;
+    }
+  }
+}
+
+// 体験予約の図は横長のため、3枚目だけアイコンの表示幅を広げる。
+.top-page.page-industry-gym main.gym-main {
+  .guide-concern-grid .gym-concern--conversion {
+    grid-template-columns: 110px minmax(0, 1fr);
+    > img {
+      width: 110px;
+      height: auto;
+    }
+  }
+
+  .gym-case-image {
+    width: 42%;
+  }
+  .gym-case-copy {
+    max-width: 74%;
+  }
+  .gym-case h3 {
+    font-size: clamp(18px, 1.6vw, 22px);
+  }
+
+  @media (max-width: 767px) {
+    .guide-concern-grid .gym-concern--conversion {
+      grid-template-columns: 80px minmax(0, 1fr);
+      > img {
+        width: 80px;
+      }
+    }
+    .gym-case-copy {
+      max-width: none;
+    }
+    .gym-case-image {
+      width: 100%;
+    }
+  }
+}
+
+.top-page.page-industry-gym main.gym-main {
+  .guide-concern-grid li {
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 12px;
+    padding-inline: 18px;
+    > img {
+      width: 70px;
+      height: auto;
+    }
+  }
+
+  .guide-concern-grid p {
+    padding-left: 12px;
+  }
+
+  .gym-start .guide-step-grid li > div {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 12px;
+    > img {
+      width: 64px;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .gym-case {
+      padding-bottom: 210px;
+    }
+    .gym-case-copy {
+      max-width: none;
+    }
+    .gym-case-image {
+      inset: auto 0 0 auto;
+      width: 100%;
+      height: 190px;
+      object-fit: contain;
+      mask-image: linear-gradient(180deg, transparent, #000 22%);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .gym-hero h1 {
+      font-size: clamp(21px, 5.6vw, 28px);
+    }
+    .gym-case h3 {
+      font-size: 18px;
+      text-wrap: wrap;
+    }
+    .gym-case-name {
+      font-size: 15px;
+    }
+    .guide-concern-grid li {
+      grid-template-columns: 56px minmax(0, 1fr);
+    }
+    .guide-concern-grid li > img {
+      width: 56px;
+    }
+    .guide-concern-grid .gym-concern--conversion {
+      grid-template-columns: 68px minmax(0, 1fr);
+      > img {
+        width: 68px;
+      }
+    }
+  }
+}
