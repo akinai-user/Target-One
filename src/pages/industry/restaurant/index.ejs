@@ -1,11 +1,16 @@
-<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+<section
+  class="shared-hero top-dark guide-hero guide-blue restaurant-hero"
+  aria-labelledby="page-title"
+>
   <div class="container">
     <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
     <p class="shared-hero-eyebrow">INDUSTRY</p>
-    <div class="shared-hero-copy page-hero-copy">
+    <div class="shared-hero-copy guide-hero-copy">
       <h1 id="page-title">
-        <span class="shared-hero-title-accent"
-          >飲食店の集客に：お店を探している近くの方を予約・来店へ</span
+        <span class="shared-hero-title-accent">飲食店の集客に</span
+        ><span class="restaurant-title-line"
+          ><span class="restaurant-phrase">お店を探している</span
+          ><span class="restaurant-phrase">近くの方を予約・来店へ</span></span
         >
       </h1>
       <p class="shared-hero-lead">
@@ -13,39 +18,59 @@
       </p>
       <div class="buttons">
         <a class="top-button top-button-orange" href="/contact/">無料相談を申し込む</a
-        ><a class="top-button top-button-outline" href="#section-2">詳しく見る ↓</a>
+        ><a class="top-button top-button-white" href="#section-2">詳しく見る ↓</a>
       </div>
     </div>
   </div>
 </section>
-<section
-  class="section wire-section"
-  id="section-1"
-  data-wire-section="悩み（こんなお悩みはありませんか？）"
->
+<section class="section guide-concerns guide-light" id="section-1">
   <div class="container">
-    <h2>こんなお悩みはありませんか？</h2>
-    <p class="check">✓ グルメサイトの中で、近くの競合店と並んで埋もれてしまう</p>
-    <p class="check">✓ 宴会・歓送迎会のシーズンに、予約を競合に取られてしまう</p>
-    <p class="check">✓ 近くで働く人・住む人に、お店の存在が知られていない</p>
+    <h2>
+      <span class="restaurant-phrase">こんなお悩みは</span
+      ><span class="restaurant-phrase">ありませんか？</span>
+    </h2>
+    <ul class="guide-concern-grid">
+      <% const concerns = [
+        { image: 'listing', width: 180, height: 148, phrases: ['グルメサイトの中で、', '近くの競合店と並んで', '埋もれてしまう'] },
+        { image: 'season', width: 184, height: 148, phrases: ['宴会・歓送迎会の', 'シーズンに、予約を', '競合に取られてしまう'] },
+        { image: 'local', width: 208, height: 154, phrases: ['近くで働く人・住む人に、', 'お店の存在が', '知られていない'] }
+      ]; for (const concern of concerns) { %>
+      <li class="restaurant-concern--<%= concern.image %>">
+        <img
+          src="/assets/images/industry/restaurant-concern-<%= concern.image %>.png"
+          alt=""
+          width="<%= concern.width %>"
+          height="<%= concern.height %>"
+          loading="lazy"
+          decoding="async"
+        />
+        <p>
+          <% for (const phrase of concern.phrases) { %><span class="restaurant-copy-unit"
+            ><%= phrase %></span
+          ><% } %>
+        </p>
+      </li>
+      <% } %>
+    </ul>
   </div>
 </section>
 <section
-  class="section wire-section navy solution-section top-dark"
+  class="section guide-statement guide-blue top-dark"
   id="section-2"
   data-wire-section="解決策（一言で言い切る）"
 >
   <div class="container">
-    <h2>お店を探している人に、近くで「行ってみたい」を届ける</h2>
-    <p class="">
-      グルメサイトや競合店のページを見た人のうち、お店に来られる範囲の人に広告を届けます。
-    </p>
+    <h2>
+      <span class="restaurant-phrase">お店を探している人に、</span
+      ><span class="restaurant-phrase">近くで「行ってみたい」を届ける</span>
+    </h2>
+    <p>グルメサイトや競合店のページを見た人のうち、お店に来られる範囲の人に広告を届けます。</p>
   </div>
 </section>
-<section class="section wire-section" id="section-3" data-wire-section="表：活用例">
+<section class="section restaurant-examples" id="section-3" data-wire-section="表：活用例">
   <div class="container">
     <h2>活用例</h2>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
+    <div class="restaurant-table-wrap" tabindex="0" role="region" aria-label="飲食店の広告活用例">
       <table>
         <thead>
           <tr>
@@ -75,75 +100,73 @@
     </div>
   </div>
 </section>
-<section class="section wire-section pale" id="section-4" data-wire-section="事例・活用例">
+<section class="section restaurant-cases" id="section-4">
   <div class="container">
     <h2>導入事例</h2>
-    <div class="cards cols-3">
-      <article class="card sub-card" data-category="">
-        <span class="card-index">01</span>
-        <h3>CASE 01［飲食店］【仮】グルメサイトで比べている方に、月40件の予約獲得</h3>
-        <p>グルメサイトの店舗一覧ページ／店舗周辺エリア／予約・来店の獲得</p>
-      </article>
-    </div>
-    <a class="top-link" href="/case/">導入事例をすべて見る →</a>
+    <article class="restaurant-case">
+      <img
+        class="restaurant-case-image"
+        src="/assets/images/industry/restaurant-case.png"
+        alt=""
+        width="784"
+        height="304"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="restaurant-case-copy">
+        <p class="restaurant-case-label">
+          <span>01</span
+          ><span class="restaurant-case-name"
+            >CASE 01<span class="restaurant-phrase">［飲食店］</span></span
+          >
+        </p>
+        <h3>
+          <span class="restaurant-phrase">【仮】グルメサイトで</span
+          ><span class="restaurant-phrase">比べている方に、</span
+          ><span class="restaurant-phrase">月40件の予約獲得</span>
+        </h3>
+        <p class="restaurant-case-summary">
+          <span>グルメサイトの店舗一覧ページ／</span><wbr /><span>店舗周辺エリア／</span
+          ><wbr /><span>予約・来店の獲得</span>
+        </p>
+      </div>
+    </article>
+    <a class="top-link" href="/case/">導入事例をすべて見る <span aria-hidden="true">→</span></a>
   </div>
 </section>
-<section
-  class="section wire-section steps-section"
-  id="section-5"
-  data-wire-section="ステップ：進め方"
->
+<section class="section guide-start restaurant-start" id="section-5">
   <div class="container">
     <h2>進め方</h2>
-    <div class="cards step-cards cols-3">
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
+    <ol class="guide-step-grid">
+      <% const steps = [
+        { number: '01', image: 'consult', title: ['無料相談'], text: '商圏と、よく比べられる競合・比較サイトをお伺いします。' },
+        { number: '02', image: 'plan', title: ['競合分析の', 'ご提案'], text: '競合URL・比較ページの棚卸しとエリア候補の分析をもとに、指定URLとプランをご提案します。' },
+        { number: '03', image: 'start', title: ['配信開始'], text: 'クリエイティブのご用意があれば、最短3営業日で配信を始めます。' }
+      ]; for (const step of steps) { %>
+      <li>
+        <div>
           <img
-            src="/assets/images/top/support-consult.webp"
+            class="restaurant-step-icon restaurant-step-icon--<%= step.image %>"
+            src="/assets/images/industry/dental-step-<%= step.image %>.png"
             alt=""
-            width="113"
-            height="108"
-            class="card-icon"
+            width="145"
+            height="120"
             loading="lazy"
             decoding="async"
-          /><span class="card-index">01</span>
-          <h3>無料相談</h3>
+          />
+          <h3>
+            <span class="content-step-number"><%= step.number %></span
+            ><span
+              ><% for (const phrase of step.title) { %><span class="restaurant-phrase"
+                ><%= phrase %></span
+              ><% } %></span
+            >
+          </h3>
         </div>
-        <p>商圏と、よく比べられる競合・比較サイトをお伺いします。</p>
-      </article>
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
-          <img
-            src="/assets/images/top/support-plan.webp"
-            alt=""
-            width="108"
-            height="108"
-            class="card-icon"
-            loading="lazy"
-            decoding="async"
-          /><span class="card-index">02</span>
-          <h3>競合分析のご提案</h3>
-        </div>
-        <p>
-          競合URL・比較ページの棚卸しとエリア候補の分析をもとに、指定URLとプランをご提案します。
-        </p>
-      </article>
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
-          <img
-            src="/assets/images/top/support-start.webp"
-            alt=""
-            width="114"
-            height="108"
-            class="card-icon"
-            loading="lazy"
-            decoding="async"
-          /><span class="card-index">03</span>
-          <h3>配信開始</h3>
-        </div>
-        <p>クリエイティブのご用意があれば、最短3営業日で配信を始めます。</p>
-      </article>
-    </div>
+        <p><%= step.text %></p>
+      </li>
+      <% } %>
+    </ol>
   </div>
 </section>
 <%- include('/components/service-links') %>
