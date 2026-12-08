@@ -1,0 +1,352 @@
+// /case/sample/ 固有の企業紹介・サマリー・インタビュー。
+.top-page.page-case-sample .sample-main {
+  .sample-phrase {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: baseline;
+    line-break: strict;
+    word-break: normal;
+  }
+
+  .shared-hero h1 {
+    text-wrap: wrap;
+  }
+
+  .sample-title {
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .shared-hero .sample-headline {
+    display: block;
+    color: #fff;
+    font-size: 0.8em;
+    line-height: 1.65;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .sample-number {
+    color: #65def4;
+  }
+
+  :is(.sample-profile, .sample-summary, .sample-interview, .sample-related) > .container {
+    width: min(1200px, calc(100% - 80px));
+    max-width: none;
+  }
+
+  .sample-profile {
+    padding: 120px 0 84px;
+    background:
+      linear-gradient(16deg, transparent 35%, #e6eaf15c 35.2%, transparent 66%),
+      linear-gradient(162deg, transparent 28%, #e9edf3a6 28.2%, transparent 65%),
+      linear-gradient(24deg, #e8ecf2, #fff 60%, #f5f6f9);
+  }
+
+  .sample-main-photo {
+    width: min(100%, 840px);
+    margin: 0 auto 40px;
+
+    figcaption {
+      margin: 6px 6px 0;
+      color: #727993;
+      font-size: 12px;
+      line-height: 1.8;
+      text-align: left;
+    }
+  }
+
+  .sample-placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    border-radius: 32px;
+    background: #c4c4c4;
+    color: #000;
+    font-family: Arial, sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+  }
+
+  .sample-company {
+    text-align: center;
+  }
+
+  .sample-industry {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 3px 28px;
+    border-radius: 999px;
+    background: #d5e6ff;
+    color: #101943;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .sample-company h2 {
+    margin: 0 0 30px;
+    color: #101943;
+    font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1.6;
+    text-wrap: wrap;
+  }
+
+  .sample-staff {
+    margin: 0;
+    color: #101943;
+    font-size: 20px;
+    font-weight: 500;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.5em;
+    row-gap: 4px;
+
+    > span {
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    > span + span::before {
+      content: '／';
+      margin-right: 0.5em;
+    }
+  }
+
+  .sample-summary {
+    padding: 110px 0;
+    background: #f0f5ff;
+  }
+
+  .sample-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .sample-summary-card {
+    padding: 22px 28px 56px;
+    min-height: 290px;
+    border: 2px solid #fff;
+    border-radius: 24px;
+    background:
+      radial-gradient(ellipse at 58% 42%, #fff 66%, transparent 66.5%),
+      radial-gradient(ellipse at 58% 38%, #c8e4ff 72%, transparent 72.5%),
+      linear-gradient(145deg, #fff 55%, #7abaff 86%, #0068ff);
+    box-shadow: 0 9px 16px #3869d31c;
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 26px;
+      color: #080f2c;
+      font-size: clamp(19px, 1.7vw, 24px);
+      text-align: left;
+      text-wrap: wrap;
+      line-height: 1.5;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1em;
+      list-style: disc;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+  }
+
+  .sample-index {
+    display: grid;
+    place-items: center;
+    flex: 0 0 76px;
+    min-height: 50px;
+    padding-right: 8px;
+    clip-path: polygon(0 0, 78% 0, 100% 50%, 78% 100%, 0 100%);
+    border-radius: 15px;
+    background: linear-gradient(135deg, #00c2f3, #0065ff 70%);
+    color: #fff;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .sample-interview {
+    padding: 130px 0;
+    background: #fff;
+  }
+
+  .sample-interview > .container {
+    max-width: 1100px;
+  }
+
+  .sample-answer {
+    & + .sample-answer {
+      margin-top: 72px;
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      padding: 0 0 0 22px;
+      border-left: 8px solid #0875ff;
+      background: linear-gradient(90deg, #fff, #eaf1fc 65%, #fff);
+      color: #101943;
+      font-size: clamp(24px, 2.4vw, 32px);
+      text-align: left;
+      text-wrap: pretty;
+      line-height: 1.6;
+
+      &::after {
+        content: none;
+      }
+    }
+
+    p {
+      margin: 0;
+      padding-left: 30px;
+      font-size: 20px;
+      line-height: 1.85;
+    }
+
+    figure {
+      margin: 60px 0 0;
+      max-width: 980px;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 26px;
+    }
+  }
+
+  .sample-related {
+    padding: 130px 0;
+    background:
+      linear-gradient(17deg, transparent 30%, #d5ebfc66 30.2%, transparent 62%),
+      linear-gradient(162deg, transparent 25%, #d6ecfc99 25.2%, transparent 68%),
+      linear-gradient(30deg, #e1f1ff, #fff 55%, #dfedfc);
+
+    > .container > h2 {
+      margin: 0 0 56px;
+      color: #080f2c;
+      text-align: center;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1100px) {
+    .sample-summary-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      max-width: 700px;
+    }
+
+    .sample-summary-card {
+      padding: 20px 18px 40px;
+
+      min-height: 0;
+
+      h2 {
+        flex-wrap: nowrap;
+      }
+    }
+
+    .sample-related .case-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    :is(.sample-profile, .sample-summary, .sample-interview, .sample-related) > .container {
+      width: calc(100% - 36px);
+    }
+
+    .shared-hero .sample-headline {
+      margin-top: 14px;
+      font-size: 20px;
+    }
+
+    .sample-profile {
+      padding: 48px 0;
+    }
+
+    .sample-placeholder {
+      border-radius: 20px;
+    }
+
+    .sample-main-photo {
+      margin-bottom: 28px;
+    }
+
+    .sample-industry {
+      font-size: 16px;
+    }
+
+    .sample-company h2 {
+      font-size: 23px;
+      margin-bottom: 20px;
+    }
+
+    .sample-staff {
+      font-size: 15px;
+      flex-direction: column;
+      align-items: center;
+
+      > span + span::before {
+        content: none;
+      }
+    }
+
+    .sample-summary,
+    .sample-interview,
+    .sample-related {
+      padding: 56px 0;
+    }
+
+    .sample-summary-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      max-width: 500px;
+    }
+
+    .sample-summary-card {
+      min-height: 0;
+      padding: 22px 22px 40px;
+
+      h2 {
+        font-size: 21px;
+        margin-bottom: 22px;
+      }
+    }
+
+    .sample-answer {
+      & + .sample-answer {
+        margin-top: 44px;
+      }
+
+      h2 {
+        padding-left: 14px;
+        border-left-width: 5px;
+        font-size: 22px;
+      }
+
+      p {
+        padding-left: 19px;
+        font-size: 16px;
+      }
+
+      figure {
+        margin-top: 30px;
+      }
+
+      img {
+        border-radius: 16px;
+      }
+    }
+
+    .sample-related > .container > h2 {
+      margin-bottom: 30px;
+    }
+  }
+}

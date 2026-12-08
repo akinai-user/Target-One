@@ -1,11 +1,19 @@
-<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+<section class="shared-hero top-dark" aria-labelledby="page-title">
   <div class="container">
     <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
     <p class="shared-hero-eyebrow">CASE STUDY</p>
-    <div class="shared-hero-copy page-hero-copy">
+    <div class="shared-hero-copy">
       <h1 id="page-title">
-        <span class="shared-hero-title-accent"
-          >【サンプル】〇〇歯科医院様：競合医院を見ている地域の方に届け、月20件の新規予約を獲得</span
+        <span class="shared-hero-title-accent sample-title"
+          ><span class="case-phrase">【サンプル】</span
+          ><span class="case-phrase">〇〇歯科医院様</span></span
+        >
+        <span class="sample-headline"
+          ><span class="sample-phrase">競合医院を見ている</span
+          ><span class="sample-phrase">地域の方に届け、</span
+          ><span class="sample-phrase"
+            >月<span class="sample-number">20</span>件の新規予約を獲得</span
+          ></span
         >
       </h1>
       <p class="shared-hero-lead">
@@ -14,125 +22,148 @@
     </div>
   </div>
 </section>
-<section class="section wire-section" id="section-1" data-wire-section="メイン画像・企業名">
+<section class="sample-profile" aria-labelledby="sample-company">
   <div class="container">
-    <figure class="case-main-photo">
-      <img
-        src="/assets/images/top/dental.webp"
-        alt="導入事例の業種イメージ"
-        width="176"
-        height="192"
-        class=""
-        loading="lazy"
-        decoding="async"
-      />
+    <figure class="sample-main-photo">
+      <div class="sample-placeholder" aria-hidden="true">sample</div>
       <figcaption>※サンプル事例・写真はイメージです。</figcaption>
     </figure>
-    <p class="">【サンプル】医療法人〇〇 〇〇歯科医院様　［歯科・クリニック］</p>
-    <p class="">担当：〇〇（運用）／〇〇（クリエイティブ）</p>
-  </div>
-</section>
-<section
-  class="section wire-section pale case-summary"
-  id="section-2"
-  data-wire-section="サマリー（課題 → 施策 → 成果）"
->
-  <div class="container">
-    <div class="cards cols-3">
-      <article class="card sub-card" data-category="">
-        <span class="card-index">01</span>
-        <h3>抱えていた課題</h3>
-        <p>
-          ・近隣に歯科医院が増え、新規の予約が減っていた
-          ・予約サイトの掲載費に見合う効果が出ていなかった
-        </p>
-      </article>
-      <article class="card sub-card" data-category="">
-        <span class="card-index">02</span>
-        <h3>行ったこと</h3>
-        <p>
-          ・近隣の競合医院3院の診療案内ページと、口コミ・予約サイトの該当ページを指定
-          ・配信エリアを自院から半径3kmに絞り込み ・医療広告ガイドラインに沿ったバナーを制作
-        </p>
-      </article>
-      <article class="card sub-card" data-category="">
-        <span class="card-index">03</span>
-        <h3>得られた成果</h3>
-        <p>・新規予約 月20件 ・1予約あたりの広告費 〇〇円</p>
-      </article>
+    <div class="sample-company">
+      <p class="sample-industry">歯科・クリニック</p>
+      <h2 id="sample-company">
+        <span class="case-phrase">【サンプル】</span><span class="sample-phrase">医療法人</span
+        ><span class="sample-phrase">〇〇〇〇歯科医院様</span>
+      </h2>
+      <p class="sample-staff"><span>担当：〇〇（運用）</span><span>〇〇（クリエイティブ）</span></p>
     </div>
   </div>
 </section>
-<section
-  class="section wire-section reading-section"
-  id="section-3"
-  data-wire-section="インタビュー本文"
->
-  <div class="container reading">
-    <h2>導入前は、どんなことに困っていましたか？</h2>
-    <p class="">（お客様の言葉で、導入前の状況を記載します）</p>
-    <figure>
-      <img
-        src="/assets/images/M08.webp"
-        alt="写真・画面"
-        width="1200"
-        height="675"
-        class=""
-        loading="lazy"
-        decoding="async"
-      />
-      <figcaption>※掲載画像はイメージです。</figcaption>
-    </figure>
-    <h2>Target-Oneを選んだ理由を教えてください。</h2>
-    <p class="">（比較したサービスや、決め手になった点を記載します）</p>
-    <h2>導入してみて、どう変わりましたか？</h2>
-    <p class="">（成果と、運用して感じたことを記載します）</p>
+<section class="sample-summary" aria-label="課題・施策・成果">
+  <div class="container sample-summary-grid">
+    <article class="sample-summary-card">
+      <h2><span class="sample-index">01</span><span>抱えていた課題</span></h2>
+      <ul>
+        <li>
+          予約、顧客管理が煩雑で、受付スタッフが多くの手間と時間をかけていた状態で、ミスも発生しやすくなっていた
+        </li>
+      </ul>
+    </article>
+    <article class="sample-summary-card">
+      <h2><span class="sample-index">02</span><span>行ったこと</span></h2>
+      <ul>
+        <li>
+          予約の受付業務を思い切り効率化すべく、オンライン予約システムを導入し、さらに顧客・問診票などの情報を一元管理できる仕組みへと連携。院内のオペレーションも併せて見直した
+        </li>
+      </ul>
+    </article>
+    <article class="sample-summary-card">
+      <h2><span class="sample-index">03</span><span>得られた成果</span></h2>
+      <ul>
+        <li>受付業務の負担が大幅に減り、患者対応の質も向上</li>
+      </ul>
+    </article>
   </div>
 </section>
-<section class="section wire-section pale" id="section-4" data-wire-section="関連する事例">
+<section class="sample-interview" aria-label="導入インタビュー">
   <div class="container">
-    <h2>関連する事例</h2>
-    <div class="cards cols-3">
-      <a class="card sub-card" href="/case/gym/" data-category=""
-        ><img
-          src="/assets/images/top/gym.webp"
-          alt="導入事例のイメージ"
-          width="177"
-          height="192"
-          class="card-photo"
+    <div class="sample-answer">
+      <h2>
+        <span class="sample-phrase">導入前は、</span><span class="sample-phrase">どんなことに</span
+        ><span class="sample-phrase">困っていましたか？</span>
+      </h2>
+      <p>（お客様の言葉で、導入前の状況を記載します）</p>
+      <figure>
+        <img
+          src="/assets/images/M08.webp"
+          alt="担当者へのインタビュー写真とスマートフォンの広告画面の構図イメージ"
+          width="1200"
+          height="675"
           loading="lazy"
           decoding="async"
-        /><span class="card-index">01</span>
-        <h3>【サンプル】〇〇ジム様</h3>
-        <p>【サンプル】ジム・フィットネス：月30件の体験予約を獲得</p>
-        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
-      ><a class="card sub-card" href="/case/salon/" data-category=""
-        ><img
-          src="/assets/images/top/salon.webp"
-          alt="導入事例のイメージ"
-          width="175"
-          height="192"
-          class="card-photo"
-          loading="lazy"
-          decoding="async"
-        /><span class="card-index">02</span>
-        <h3>【サンプル】〇〇サロン様</h3>
-        <p>【サンプル】エステ・整体：月25件の初回予約を獲得</p>
-        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
-      ><a class="card sub-card" href="/case/restaurant/" data-category=""
-        ><img
-          src="/assets/images/top/restaurant.webp"
-          alt="導入事例のイメージ"
-          width="176"
-          height="191"
-          class="card-photo"
-          loading="lazy"
-          decoding="async"
-        /><span class="card-index">03</span>
-        <h3>【サンプル】〇〇食堂様</h3>
-        <p>【サンプル】飲食店：月40件の予約を獲得</p>
-        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
-      >
+        />
+      </figure>
+    </div>
+    <div class="sample-answer">
+      <h2>
+        <span class="sample-phrase">Target-Oneを</span
+        ><span class="sample-phrase">選んだ理由を</span
+        ><span class="sample-phrase">教えてください。</span>
+      </h2>
+      <p>（比較したサービスや、決め手になった点を記載します）</p>
+    </div>
+    <div class="sample-answer">
+      <h2>
+        <span class="sample-phrase">導入してみて、</span
+        ><span class="sample-phrase">どう変わりましたか？</span>
+      </h2>
+      <p>（成果と、運用して感じたことを記載します）</p>
+    </div>
+  </div>
+</section>
+<section class="sample-related" aria-labelledby="sample-related-title">
+  <div class="container">
+    <h2 id="sample-related-title">関連する事例</h2>
+    <div class="case-grid">
+      <a class="card case-card" href="/case/gym/" data-category="ジム・フィットネス">
+        <div class="case-image" aria-hidden="true">sample</div>
+        <div class="case-card-copy">
+          <span class="case-category">ジム・フィットネス</span>
+          <h3>
+            <span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">〇〇ジム様</span></span
+            ><span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">ジム・フィットネス</span></span
+            >
+          </h3>
+          <p class="case-result">
+            <span class="case-phrase">月30件の</span><span class="case-phrase">体験予約を獲得</span>
+          </p>
+          <p class="case-tags"><span>#ジム・フィットネス</span><span>#エリア指定</span></p>
+          <span class="case-link">詳しく見る <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="card case-card" href="/case/salon/" data-category="エステ・整体">
+        <div class="case-image" aria-hidden="true">sample</div>
+        <div class="case-card-copy">
+          <span class="case-category">エステ・整体</span>
+          <h3>
+            <span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">〇〇サロン様</span></span
+            ><span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">エステ・整体</span></span
+            >
+          </h3>
+          <p class="case-result">
+            <span class="case-phrase">月25件の</span><span class="case-phrase">初回予約を獲得</span>
+          </p>
+          <p class="case-tags"><span>#エステ・整体</span><span>#比較サイト指定</span></p>
+          <span class="case-link">詳しく見る <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="card case-card" href="/case/restaurant/" data-category="飲食店">
+        <div class="case-image" aria-hidden="true">sample</div>
+        <div class="case-card-copy">
+          <span class="case-category">飲食店</span>
+          <h3>
+            <span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">〇〇食堂様</span></span
+            ><span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">飲食店</span></span
+            >
+          </h3>
+          <p class="case-result">
+            <span class="case-phrase">月40件の</span><span class="case-phrase">予約を獲得</span>
+          </p>
+          <p class="case-tags"><span>#飲食店</span><span>#エリア指定</span></p>
+          <span class="case-link">詳しく見る <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
