@@ -8213,15 +8213,17 @@
       "top",
       "pages",
       "top-motion",
+      "guide",
       "sub-components",
       "typography",
-      "remaining-pages"
+      "school"
     ],
     "bodyAttributes": {
-      "class": "top-page sub-page page-service"
+      "class": "top-page sub-page page-service page-guide page-industry-school"
     },
     "mainAttributes": {
-      "id": "main"
+      "id": "main",
+      "class": "guide-main school-main"
     },
     "htmlAttributes": {
       "lang": "ja"

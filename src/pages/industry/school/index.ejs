@@ -1,11 +1,16 @@
-<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+<section
+  class="shared-hero top-dark guide-hero guide-blue school-hero"
+  aria-labelledby="page-title"
+>
   <div class="container">
     <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
     <p class="shared-hero-eyebrow">INDUSTRY</p>
-    <div class="shared-hero-copy page-hero-copy">
+    <div class="shared-hero-copy guide-hero-copy">
       <h1 id="page-title">
-        <span class="shared-hero-title-accent"
-          >教育・スクールの集客に：受講を検討中の方を体験レッスンへ</span
+        <span class="shared-hero-title-accent">教育・スクールの集客に</span
+        ><span class="school-title-line"
+          ><span class="school-phrase">受講を検討中の方を</span
+          ><span class="school-phrase">体験レッスンへ</span></span
         >
       </h1>
       <p class="shared-hero-lead">
@@ -13,37 +18,64 @@
       </p>
       <div class="buttons">
         <a class="top-button top-button-orange" href="/contact/">無料相談を申し込む</a
-        ><a class="top-button top-button-outline" href="#section-2">詳しく見る ↓</a>
+        ><a class="top-button top-button-white" href="#section-2">詳しく見る ↓</a>
       </div>
     </div>
   </div>
 </section>
-<section
-  class="section wire-section"
-  id="section-1"
-  data-wire-section="悩み（こんなお悩みはありませんか？）"
->
+<section class="section guide-concerns guide-light" id="section-1">
   <div class="container">
-    <h2>こんなお悩みはありませんか？</h2>
-    <p class="check">✓ 入会の時期が集中し、そこで比べられて負けてしまう</p>
-    <p class="check">✓ 体験には来てくれるのに、入会につながらない</p>
-    <p class="check">✓ 近くに新しいスクールができて、問い合わせが減った</p>
+    <h2>
+      <span class="school-phrase">こんなお悩みは</span
+      ><span class="school-phrase">ありませんか？</span>
+    </h2>
+    <ul class="guide-concern-grid">
+      <% const concerns = [
+        { image: 'season', width: 190, height: 162, phrases: ['入会の時期が集中し、', 'そこで比べられて', '負けてしまう'] },
+        { image: 'enrollment', width: 196, height: 184, phrases: ['体験には来てくれるのに、', '入会につながらない'] },
+        { image: 'competition', width: 240, height: 168, phrases: ['近くに新しい', 'スクールができて、', '問い合わせが減った'] }
+      ]; for (const concern of concerns) { %>
+      <li class="school-concern--<%= concern.image %>">
+        <img
+          src="/assets/images/industry/school-concern-<%= concern.image %>.png"
+          alt=""
+          width="<%= concern.width %>"
+          height="<%= concern.height %>"
+          loading="lazy"
+          decoding="async"
+        />
+        <p>
+          <% for (const phrase of concern.phrases) { %><span class="school-copy-unit"
+            ><%= phrase %></span
+          ><% } %>
+        </p>
+      </li>
+      <% } %>
+    </ul>
   </div>
 </section>
 <section
-  class="section wire-section navy solution-section top-dark"
+  class="section guide-statement guide-blue top-dark"
   id="section-2"
   data-wire-section="解決策（一言で言い切る）"
 >
   <div class="container">
-    <h2>スクールを比べている人に、体験の前から強みを伝える</h2>
-    <p class="">競合スクールや比較サイトを見た人のうち、通学圏内の人に広告を届けます。</p>
+    <h2>
+      <span class="school-statement-clause">スクールを比べている人に、</span
+      ><span class="school-statement-clause">体験の前から強みを伝える</span>
+    </h2>
+    <p>競合スクールや比較サイトを見た人のうち、通学圏内の人に広告を届けます。</p>
   </div>
 </section>
-<section class="section wire-section" id="section-3" data-wire-section="表：活用例">
+<section class="section school-examples" id="section-3" data-wire-section="表：活用例">
   <div class="container">
     <h2>活用例</h2>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
+    <div
+      class="school-table-wrap"
+      tabindex="0"
+      role="region"
+      aria-label="教育・スクールの広告活用例"
+    >
       <table>
         <thead>
           <tr>
@@ -54,94 +86,106 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row">近隣の競合スクールの料金・コース紹介ページ</th>
-            <td>教室から通える範囲</td>
-            <td>スクールを比べている人に、自校を候補に入れてもらう</td>
+            <th scope="row">
+              <span class="school-table-unit">近隣の競合スクールの</span
+              ><span class="school-table-unit">料金・コース紹介ページ</span>
+            </th>
+            <td><span class="school-table-unit">教室から通える範囲</span></td>
+            <td>
+              スクールを比べている人に、<span class="school-table-unit"
+                >自校を候補に入れてもらう</span
+              >
+            </td>
           </tr>
           <tr>
             <th scope="row">塾・スクールの比較サイト</th>
-            <td>教室のある市区町村</td>
-            <td>体験レッスンの申し込み前に、自校の強みを伝える</td>
+            <td><span class="school-table-unit">教室のある市区町村</span></td>
+            <td>
+              体験レッスンの申し込み前に、<span class="school-table-unit">自校の強みを伝える</span>
+            </td>
           </tr>
           <tr>
             <th scope="row">受験・資格の情報サイト</th>
             <td>通学圏内</td>
-            <td>学び始めを考えている人と早めに接点をつくる</td>
+            <td>
+              学び始めを考えている人と<span class="school-table-unit">早めに接点をつくる</span>
+            </td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
 </section>
-<section class="section wire-section pale" id="section-4" data-wire-section="事例・活用例">
+<section class="section school-cases" id="section-4">
   <div class="container">
     <h2>導入事例</h2>
-    <div class="cards cols-3">
-      <article class="card sub-card" data-category="">
-        <span class="card-index">01</span>
-        <h3>CASE 01［教育・スクール］【仮】受講検討者に、月30件の体験レッスン予約獲得</h3>
-        <p>受講検討者の獲得／体験レッスン予約／競合スクール分析</p>
-      </article>
-    </div>
-    <a class="top-link" href="/case/">導入事例をすべて見る →</a>
+    <article class="school-case">
+      <img
+        class="school-case-image"
+        src="/assets/images/industry/school-case.png"
+        alt=""
+        width="820"
+        height="310"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="school-case-copy">
+        <p class="school-case-label">
+          <span>01</span
+          ><span class="school-case-name"
+            >CASE 01<span class="school-phrase">［教育・スクール］</span></span
+          >
+        </p>
+        <h3>
+          <span class="school-case-audience">【仮】受講検討者に、</span
+          ><span class="school-case-result"
+            >月30件の<span class="school-phrase">体験レッスン</span
+            ><span class="school-phrase">予約獲得</span></span
+          >
+        </h3>
+        <p class="school-case-summary">
+          <span>受講検討者の獲得／</span><wbr /><span>体験レッスン予約／</span><wbr /><span
+            >競合スクール分析</span
+          >
+        </p>
+      </div>
+    </article>
+    <a class="top-link" href="/case/">導入事例をすべて見る <span aria-hidden="true">→</span></a>
   </div>
 </section>
-<section
-  class="section wire-section steps-section"
-  id="section-5"
-  data-wire-section="ステップ：進め方"
->
+<section class="section guide-start school-start" id="section-5">
   <div class="container">
     <h2>進め方</h2>
-    <div class="cards step-cards cols-3">
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
+    <ol class="guide-step-grid">
+      <% const steps = [
+        { number: '01', image: 'consult', title: ['無料相談'], text: '商圏と、よく比べられる競合・比較サイトをお伺いします。' },
+        { number: '02', image: 'plan', title: ['競合分析の', 'ご提案'], text: '競合URL・比較ページの棚卸しとエリア候補の分析をもとに、指定URLとプランをご提案します。' },
+        { number: '03', image: 'start', title: ['配信開始'], text: 'クリエイティブのご用意があれば、最短3営業日で配信を始めます。' }
+      ]; for (const step of steps) { %>
+      <li>
+        <div>
           <img
-            src="/assets/images/top/support-consult.webp"
+            class="school-step-icon school-step-icon--<%= step.image %>"
+            src="/assets/images/industry/dental-step-<%= step.image %>.png"
             alt=""
-            width="113"
-            height="108"
-            class="card-icon"
+            width="145"
+            height="120"
             loading="lazy"
             decoding="async"
-          /><span class="card-index">01</span>
-          <h3>無料相談</h3>
+          />
+          <h3>
+            <span class="content-step-number"><%= step.number %></span
+            ><span
+              ><% for (const phrase of step.title) { %><span class="school-phrase"
+                ><%= phrase %></span
+              ><% } %></span
+            >
+          </h3>
         </div>
-        <p>商圏と、よく比べられる競合・比較サイトをお伺いします。</p>
-      </article>
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
-          <img
-            src="/assets/images/top/support-plan.webp"
-            alt=""
-            width="108"
-            height="108"
-            class="card-icon"
-            loading="lazy"
-            decoding="async"
-          /><span class="card-index">02</span>
-          <h3>競合分析のご提案</h3>
-        </div>
-        <p>
-          競合URL・比較ページの棚卸しとエリア候補の分析をもとに、指定URLとプランをご提案します。
-        </p>
-      </article>
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
-          <img
-            src="/assets/images/top/support-start.webp"
-            alt=""
-            width="114"
-            height="108"
-            class="card-icon"
-            loading="lazy"
-            decoding="async"
-          /><span class="card-index">03</span>
-          <h3>配信開始</h3>
-        </div>
-        <p>クリエイティブのご用意があれば、最短3営業日で配信を始めます。</p>
-      </article>
-    </div>
+        <p><%= step.text %></p>
+      </li>
+      <% } %>
+    </ol>
   </div>
 </section>
 <%- include('/components/service-links') %>
