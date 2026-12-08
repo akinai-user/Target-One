@@ -1,0 +1,301 @@
+// 共通パーツは /guide/ と同じレイヤーを使い、事例一覧だけを定義する。
+.top-page.page-case .case-main {
+  .case-hero-note {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.85em;
+    line-height: 1.8;
+  }
+
+  .case-listing {
+    padding: 70px 0 64px;
+    background: #edf6ff url('../../assets/images/top/light-background.webp') center / 100% 100%
+      no-repeat;
+  }
+
+  .case-listing > .container {
+    width: min(1200px, calc(100% - 80px));
+    max-width: none;
+  }
+
+  .case-filters {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 50px;
+  }
+
+  .case-filter {
+    min-width: 0;
+    min-height: 40px;
+    padding: 7px 4px;
+    border: 1px solid #5d9fed;
+    border-radius: 999px;
+    color: #080f2c;
+    background: #f4f8ff;
+    font: inherit;
+    font-size: clamp(12px, 1.1vw, 16px);
+    font-weight: 700;
+    line-height: 1.5;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+
+    &.active {
+      color: #fff;
+      border-color: #66b7fb;
+      background: radial-gradient(ellipse at center, #55b5e7 25%, #3485d3 100%);
+      box-shadow: inset 0 0 5px #b9e4ff;
+    }
+
+    &:hover {
+      background-color: #dceeff;
+    }
+  }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 18px;
+  }
+
+  .case-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 4px;
+    overflow: hidden;
+    border: 1px solid #e9f2ff;
+    border-radius: 24px;
+    color: #080f2c;
+    background: #fff;
+    box-shadow: 0 5px 5px #2f93d82e;
+    text-decoration: none;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 9px 16px #2f93d838;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .case-image {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.9;
+    flex-shrink: 0;
+    border-radius: 20px 20px 0 0;
+    background: #c4c4c4;
+    color: #000;
+    font-family: Arial, sans-serif;
+    font-size: clamp(25px, 2.5vw, 34px);
+    font-weight: 400;
+  }
+
+  .case-card-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 15px 22px;
+  }
+
+  .case-category {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #d0e7ff;
+    color: #0750ff;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .case-card h2 {
+    margin: 10px 0 16px;
+    padding: 0;
+    border: 0;
+    color: #080f2c;
+    font-size: clamp(18px, 1.5vw, 22px);
+    font-weight: 800;
+    line-height: 1.45;
+    text-align: left;
+    text-wrap: wrap;
+
+    &::after {
+      content: none;
+    }
+
+    > .case-title-line {
+      display: block;
+    }
+  }
+
+  .case-card p {
+    margin: 0;
+    color: #080f2c;
+    font-size: 16px;
+    line-height: 1.65;
+    text-wrap: wrap;
+  }
+
+  .case-phrase {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: baseline;
+    line-break: strict;
+    word-break: normal;
+  }
+
+  .case-filter,
+  .case-category,
+  .case-link {
+    white-space: nowrap;
+  }
+
+  .case-card .case-tags {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.4em;
+
+    > span {
+      display: inline-block;
+      max-width: 100%;
+      word-break: normal;
+    }
+  }
+
+  .case-card .case-result {
+    color: #ff721b;
+    font-weight: 800;
+  }
+
+  .case-link {
+    display: inline-flex;
+    gap: 5px;
+    margin-top: auto;
+    padding-top: 24px;
+    color: #0750ff;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.5;
+  }
+
+  .case-more {
+    margin-top: 76px;
+    text-align: center;
+  }
+
+  .case-more-button {
+    min-width: 246px;
+    min-height: 60px;
+    padding: 10px 35px;
+    border: 2px solid #419bfa;
+    border-radius: 999px;
+    background: #ffffffb3;
+    box-shadow: 0 3px 6px #2f93d829;
+    color: #080f2c;
+    font: inherit;
+    font-size: 22px;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+      transform 0.25s ease,
+      background-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .case-more-button:hover {
+      transform: translateY(-3px);
+      background-color: #e4f2ff;
+      box-shadow: 0 7px 14px #2f93d838;
+    }
+  }
+
+  :is(.case-filter, .case-card, .case-more-button):focus-visible {
+    outline: 3px solid #0750ff;
+    outline-offset: 4px;
+  }
+
+  @media (min-width: 768px) and (max-width: 1100px) {
+    .case-filters {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .case-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .case-listing {
+      padding: 36px 0 48px;
+    }
+
+    .case-listing > .container {
+      width: calc(100% - 36px);
+    }
+
+    .case-filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-inline: -18px;
+      padding: 4px 18px 20px;
+      scroll-padding-inline: 18px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+      scrollbar-color: #83b9ee transparent;
+      overscroll-behavior-x: contain;
+    }
+
+    .case-filter {
+      flex: 0 0 auto;
+      padding-inline: 18px;
+      font-size: 13px;
+      min-height: 42px;
+      scroll-snap-align: start;
+    }
+
+    .case-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+      max-width: 500px;
+      margin-inline: auto;
+    }
+
+    .case-card h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .case-card-copy {
+      padding: 12px 14px 22px;
+    }
+
+    .case-more {
+      margin-top: 36px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case-card,
+    .case-filter,
+    .case-more-button {
+      transition: none;
+    }
+
+    .case-card:hover,
+    .case-more-button:hover {
+      transform: none;
+    }
+  }
+}

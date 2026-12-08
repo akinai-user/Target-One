@@ -1,119 +1,214 @@
-<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+<section class="shared-hero top-dark" aria-labelledby="page-title">
   <div class="container">
     <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
     <p class="shared-hero-eyebrow">CASE STUDY</p>
-    <div class="shared-hero-copy page-hero-copy">
+    <div class="shared-hero-copy">
       <h1 id="page-title"><span class="shared-hero-title-accent">導入事例</span></h1>
       <p class="shared-hero-lead">
-        Target-Oneを導入した企業の事例を、業種別にご紹介します。※現在の掲載はすべてサンプルです。掲載許諾を得た実在の事例に差し替えます。
+        Target-Oneを導入した企業の事例を、業種別にご紹介します。
+        <small class="case-hero-note"
+          >※現在の掲載はすべてサンプルです。掲載許諾を得た実在の事例に差し替えます。</small
+        >
       </p>
     </div>
   </div>
 </section>
-<div
-  class="container filters"
-  data-wire-section="絞り込み（カテゴリ・タグ）"
-  style="--filter-columns: 7"
-  aria-label="カテゴリで絞り込み"
->
-  <button class="filter active" data-filter="すべて" aria-pressed="true">すべて</button
-  ><button class="filter" data-filter="歯科・クリニック" aria-pressed="false">
-    歯科・クリニック</button
-  ><button class="filter" data-filter="ジム・フィットネス" aria-pressed="false">
-    ジム・フィットネス</button
-  ><button class="filter" data-filter="エステ・整体" aria-pressed="false">エステ・整体</button
-  ><button class="filter" data-filter="飲食店" aria-pressed="false">飲食店</button
-  ><button class="filter" data-filter="不動産・住宅" aria-pressed="false">不動産・住宅</button
-  ><button class="filter" data-filter="教育・スクール" aria-pressed="false">教育・スクール</button>
-</div>
-<section class="section wire-section pale" id="section-2" data-wire-section="一覧">
+<section class="case-listing" aria-label="導入事例一覧">
   <div class="container">
-    <div class="cards cols-3">
-      <a class="card sub-card" href="/case/sample/" data-category="歯科・クリニック"
-        ><img
-          src="/assets/images/top/dental.webp"
-          alt="業種別の活用イメージ"
-          width="176"
-          height="192"
-          class="card-photo"
-          loading="lazy"
-          decoding="async"
-        /><span class="card-index">歯科・クリニック</span>
-        <h3>【サンプル】〇〇歯科医院様 【サンプル】歯科・クリニック</h3>
-        <p>月20件の新規予約を獲得：#歯科・クリニック #比較サイト指定</p>
-        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
-      ><a class="card sub-card" href="/case/gym/" data-category="ジム・フィットネス"
-        ><img
-          src="/assets/images/top/gym.webp"
-          alt="業種別の活用イメージ"
-          width="177"
-          height="192"
-          class="card-photo"
-          loading="lazy"
-          decoding="async"
-        /><span class="card-index">ジム・フィットネス</span>
-        <h3>【サンプル】〇〇ジム様 【サンプル】ジム・フィットネス</h3>
-        <p>月30件の体験予約を獲得：#ジム・フィットネス #エリア指定</p>
-        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
-      ><a class="card sub-card" href="/case/salon/" data-category="エステ・整体"
-        ><img
-          src="/assets/images/top/salon.webp"
-          alt="業種別の活用イメージ"
-          width="175"
-          height="192"
-          class="card-photo"
-          loading="lazy"
-          decoding="async"
-        /><span class="card-index">エステ・整体</span>
-        <h3>【サンプル】〇〇サロン様 【サンプル】エステ・整体</h3>
-        <p>月25件の初回予約を獲得：#エステ・整体 #比較サイト指定</p>
-        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
-      ><a class="card sub-card" href="/case/restaurant/" data-category="飲食店"
-        ><img
-          src="/assets/images/top/restaurant.webp"
-          alt="業種別の活用イメージ"
-          width="176"
-          height="191"
-          class="card-photo"
-          loading="lazy"
-          decoding="async"
-        /><span class="card-index">飲食店</span>
-        <h3>【サンプル】〇〇食堂様 【サンプル】飲食店</h3>
-        <p>月40件の予約を獲得：#飲食店 #エリア指定</p>
-        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
-      ><a class="card sub-card" href="/case/real-estate/" data-category="不動産・住宅"
-        ><img
-          src="/assets/images/top/real-estate.webp"
-          alt="業種別の活用イメージ"
-          width="177"
-          height="191"
-          class="card-photo"
-          loading="lazy"
-          decoding="async"
-        /><span class="card-index">不動産・住宅</span>
-        <h3>【サンプル】〇〇不動産様 【サンプル】不動産・住宅</h3>
-        <p>月15件の内見予約を獲得：#不動産・住宅 #エリア指定</p>
-        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
-      ><a class="card sub-card" href="/case/school/" data-category="教育・スクール"
-        ><img
-          src="/assets/images/top/school.webp"
-          alt="業種別の活用イメージ"
-          width="175"
-          height="191"
-          class="card-photo"
-          loading="lazy"
-          decoding="async"
-        /><span class="card-index">教育・スクール</span>
-        <h3>【サンプル】〇〇スクール様 【サンプル】教育・スクール</h3>
-        <p>月30件の体験予約を獲得：#教育・スクール #比較サイト指定</p>
-        <span class="card-arrow top-link">詳しく見る <b>↗</b></span></a
+    <div class="case-filters" role="group" aria-label="業種で絞り込み">
+      <button
+        type="button"
+        class="case-filter active"
+        data-filter="すべて"
+        aria-pressed="true"
+        aria-controls="case-grid"
       >
+        すべて
+      </button>
+      <button
+        type="button"
+        class="case-filter"
+        data-filter="歯科・クリニック"
+        aria-pressed="false"
+        aria-controls="case-grid"
+      >
+        歯科・クリニック
+      </button>
+      <button
+        type="button"
+        class="case-filter"
+        data-filter="ジム・フィットネス"
+        aria-pressed="false"
+        aria-controls="case-grid"
+      >
+        ジム・フィットネス
+      </button>
+      <button
+        type="button"
+        class="case-filter"
+        data-filter="エステ・整体"
+        aria-pressed="false"
+        aria-controls="case-grid"
+      >
+        エステ・整体
+      </button>
+      <button
+        type="button"
+        class="case-filter"
+        data-filter="飲食店"
+        aria-pressed="false"
+        aria-controls="case-grid"
+      >
+        飲食店
+      </button>
+      <button
+        type="button"
+        class="case-filter"
+        data-filter="不動産・住宅"
+        aria-pressed="false"
+        aria-controls="case-grid"
+      >
+        不動産・住宅
+      </button>
+      <button
+        type="button"
+        class="case-filter"
+        data-filter="教育・スクール"
+        aria-pressed="false"
+        aria-controls="case-grid"
+      >
+        教育・スクール
+      </button>
+    </div>
+    <div class="case-grid" id="case-grid">
+      <a class="card case-card" href="/case/sample/" data-category="歯科・クリニック">
+        <div class="case-image" aria-hidden="true">sample</div>
+        <div class="case-card-copy">
+          <span class="case-category">歯科・クリニック</span>
+          <h2>
+            <span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">〇〇歯科医院様</span></span
+            ><span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">歯科・クリニック</span></span
+            >
+          </h2>
+          <p class="case-result">
+            <span class="case-phrase">月20件の</span><span class="case-phrase">新規予約を獲得</span>
+          </p>
+          <p class="case-tags"><span>#歯科・クリニック</span><span>#比較サイト指定</span></p>
+          <span class="case-link">詳しく見る <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="card case-card" href="/case/gym/" data-category="ジム・フィットネス">
+        <div class="case-image" aria-hidden="true">sample</div>
+        <div class="case-card-copy">
+          <span class="case-category">ジム・フィットネス</span>
+          <h2>
+            <span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">〇〇ジム様</span></span
+            ><span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">ジム・フィットネス</span></span
+            >
+          </h2>
+          <p class="case-result">
+            <span class="case-phrase">月30件の</span><span class="case-phrase">体験予約を獲得</span>
+          </p>
+          <p class="case-tags"><span>#ジム・フィットネス</span><span>#エリア指定</span></p>
+          <span class="case-link">詳しく見る <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="card case-card" href="/case/salon/" data-category="エステ・整体">
+        <div class="case-image" aria-hidden="true">sample</div>
+        <div class="case-card-copy">
+          <span class="case-category">エステ・整体</span>
+          <h2>
+            <span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">〇〇サロン様</span></span
+            ><span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">エステ・整体</span></span
+            >
+          </h2>
+          <p class="case-result">
+            <span class="case-phrase">月25件の</span><span class="case-phrase">初回予約を獲得</span>
+          </p>
+          <p class="case-tags"><span>#エステ・整体</span><span>#比較サイト指定</span></p>
+          <span class="case-link">詳しく見る <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="card case-card" href="/case/restaurant/" data-category="飲食店">
+        <div class="case-image" aria-hidden="true">sample</div>
+        <div class="case-card-copy">
+          <span class="case-category">飲食店</span>
+          <h2>
+            <span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">〇〇食堂様</span></span
+            ><span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">飲食店</span></span
+            >
+          </h2>
+          <p class="case-result">
+            <span class="case-phrase">月40件の</span><span class="case-phrase">予約を獲得</span>
+          </p>
+          <p class="case-tags"><span>#飲食店</span><span>#エリア指定</span></p>
+          <span class="case-link">詳しく見る <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="card case-card" href="/case/real-estate/" data-category="不動産・住宅">
+        <div class="case-image" aria-hidden="true">sample</div>
+        <div class="case-card-copy">
+          <span class="case-category">不動産・住宅</span>
+          <h2>
+            <span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">〇〇不動産様</span></span
+            ><span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">不動産・住宅</span></span
+            >
+          </h2>
+          <p class="case-result">
+            <span class="case-phrase">月15件の</span><span class="case-phrase">内見予約を獲得</span>
+          </p>
+          <p class="case-tags"><span>#不動産・住宅</span><span>#エリア指定</span></p>
+          <span class="case-link">詳しく見る <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="card case-card" href="/case/school/" data-category="教育・スクール">
+        <div class="case-image" aria-hidden="true">sample</div>
+        <div class="case-card-copy">
+          <span class="case-category">教育・スクール</span>
+          <h2>
+            <span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">〇〇スクール様</span></span
+            ><span class="case-title-line"
+              ><span class="case-phrase">【サンプル】</span
+              ><span class="case-phrase">教育・スクール</span></span
+            >
+          </h2>
+          <p class="case-result">
+            <span class="case-phrase">月30件の</span><span class="case-phrase">体験予約を獲得</span>
+          </p>
+          <p class="case-tags"><span>#教育・スクール</span><span>#比較サイト指定</span></p>
+          <span class="case-link">詳しく見る <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </div>
+    <div class="case-more">
+      <button type="button" class="more-button case-more-button">
+        もっと見る <span aria-hidden="true">↓</span>
+      </button>
+      <p class="note more-note" role="status" hidden>現在掲載中のコンテンツは以上です。</p>
     </div>
   </div>
 </section>
-<div class="container more-wrap" data-wire-section="もっと見る">
-  <button class="more-button top-button top-button-outline">もっと見る ↓</button>
-  <p class="note more-note" hidden>現在掲載中のコンテンツは以上です。</p>
-</div>
 <%- include('/components/service-links') %>
 <%- include('/components/cta') %>

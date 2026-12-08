@@ -275,15 +275,17 @@
       "top",
       "pages",
       "top-motion",
+      "guide",
       "sub-components",
       "typography",
-      "remaining-pages"
+      "case"
     ],
     "bodyAttributes": {
-      "class": "top-page sub-page page-listing"
+      "class": "top-page sub-page page-guide page-case"
     },
     "mainAttributes": {
-      "id": "main"
+      "id": "main",
+      "class": "guide-main case-main"
     },
     "htmlAttributes": {
       "lang": "ja"
