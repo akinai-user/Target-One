@@ -8040,15 +8040,17 @@
       "top",
       "pages",
       "top-motion",
+      "guide",
       "sub-components",
       "typography",
-      "remaining-pages"
+      "salon"
     ],
     "bodyAttributes": {
-      "class": "top-page sub-page page-service"
+      "class": "top-page sub-page page-service page-guide page-industry-salon"
     },
     "mainAttributes": {
-      "id": "main"
+      "id": "main",
+      "class": "guide-main salon-main"
     },
     "htmlAttributes": {
       "lang": "ja"

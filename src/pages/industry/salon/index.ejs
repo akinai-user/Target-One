@@ -1,11 +1,13 @@
-<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+<section class="shared-hero top-dark guide-hero guide-blue salon-hero" aria-labelledby="page-title">
   <div class="container">
     <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
     <p class="shared-hero-eyebrow">INDUSTRY</p>
-    <div class="shared-hero-copy page-hero-copy">
+    <div class="shared-hero-copy guide-hero-copy">
       <h1 id="page-title">
-        <span class="shared-hero-title-accent"
-          >エステ・整体の集客に：サロンを比べている方を初回予約へ</span
+        <span class="shared-hero-title-accent">エステ・整体の集客に</span
+        ><span class="salon-title-line"
+          ><span class="salon-phrase">サロンを比べている方を</span
+          ><span class="salon-phrase">初回予約へ</span></span
         >
       </h1>
       <p class="shared-hero-lead">
@@ -13,37 +15,55 @@
       </p>
       <div class="buttons">
         <a class="top-button top-button-orange" href="/contact/">無料相談を申し込む</a
-        ><a class="top-button top-button-outline" href="#section-2">詳しく見る ↓</a>
+        ><a class="top-button top-button-white" href="#section-2">詳しく見る ↓</a>
       </div>
     </div>
   </div>
 </section>
-<section
-  class="section wire-section"
-  id="section-1"
-  data-wire-section="悩み（こんなお悩みはありませんか？）"
->
+<section class="section guide-concerns guide-light" id="section-1">
   <div class="container">
-    <h2>こんなお悩みはありませんか？</h2>
-    <p class="check">✓ 予約サイトの中で、クーポンの安さだけで比べられてしまう</p>
-    <p class="check">✓ 初回だけで終わり、リピートや回数券につながらない</p>
-    <p class="check">✓ 近くに新しいサロンや整体院ができて、予約が減った</p>
+    <h2>
+      <span class="salon-phrase">こんなお悩みは</span
+      ><span class="salon-phrase">ありませんか？</span>
+    </h2>
+    <ul class="guide-concern-grid">
+      <% const concerns = [
+        { image: 'coupon', width: 172, height: 144, text: '予約サイトの中で、クーポンの安さだけで比べられてしまう' },
+        { image: 'repeat', width: 180, height: 156, text: '初回だけで終わり、リピートや回数券につながらない' },
+        { image: 'competition', width: 210, height: 140, text: '近くに新しいサロンや整体院ができて、予約が減った' }
+      ]; for (const concern of concerns) { %>
+      <li class="salon-concern--<%= concern.image %>">
+        <img
+          src="/assets/images/industry/salon-concern-<%= concern.image %>.png"
+          alt=""
+          width="<%= concern.width %>"
+          height="<%= concern.height %>"
+          loading="lazy"
+          decoding="async"
+        />
+        <p><%= concern.text %></p>
+      </li>
+      <% } %>
+    </ul>
   </div>
 </section>
 <section
-  class="section wire-section navy solution-section top-dark"
+  class="section guide-statement guide-blue top-dark"
   id="section-2"
   data-wire-section="解決策（一言で言い切る）"
 >
   <div class="container">
-    <h2>予約先を比べている人に、価格以外の強みを伝える</h2>
+    <h2>
+      <span class="salon-phrase">予約先を比べている人に、</span
+      ><span class="salon-phrase">価格以外の強みを伝える</span>
+    </h2>
     <p class="">競合サロンや予約サイトを見た人のうち、店舗に通える範囲の人に広告を届けます。</p>
   </div>
 </section>
-<section class="section wire-section" id="section-3" data-wire-section="表：活用例">
+<section class="section salon-examples" id="section-3" data-wire-section="表：活用例">
   <div class="container">
     <h2>活用例</h2>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
+    <div class="salon-table-wrap" tabindex="0" role="region" aria-label="エステ・整体の広告活用例">
       <table>
         <thead>
           <tr>
@@ -73,75 +93,70 @@
     </div>
   </div>
 </section>
-<section class="section wire-section pale" id="section-4" data-wire-section="事例・活用例">
+<section class="section salon-cases" id="section-4">
   <div class="container">
     <h2>導入事例</h2>
-    <div class="cards cols-3">
-      <article class="card sub-card" data-category="">
-        <span class="card-index">01</span>
-        <h3>CASE 01［エステ・整体］【仮】予約サイトで比べている方に、月25件の初回予約獲得</h3>
+    <article class="salon-case">
+      <img
+        class="salon-case-image"
+        src="/assets/images/industry/salon-case.png"
+        alt=""
+        width="748"
+        height="300"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="salon-case-copy">
+        <p class="salon-case-label">
+          <span>01</span
+          ><span class="salon-case-name"
+            >CASE 01<span class="salon-phrase">［エステ・整体］</span></span
+          >
+        </p>
+        <h3>
+          <span class="salon-phrase">【仮】予約サイトで</span
+          ><span class="salon-phrase">比べている方に、</span
+          ><span class="salon-phrase">月25件の</span><span class="salon-phrase">初回予約獲得</span>
+        </h3>
         <p>競合サロンのメニューページ／予約サイト訪問者／初回予約の獲得</p>
-      </article>
-    </div>
-    <a class="top-link" href="/case/">導入事例をすべて見る →</a>
+      </div>
+    </article>
+    <a class="top-link" href="/case/">導入事例をすべて見る <span aria-hidden="true">→</span></a>
   </div>
 </section>
-<section
-  class="section wire-section steps-section"
-  id="section-5"
-  data-wire-section="ステップ：進め方"
->
+<section class="section guide-start salon-start" id="section-5">
   <div class="container">
     <h2>進め方</h2>
-    <div class="cards step-cards cols-3">
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
+    <ol class="guide-step-grid">
+      <% const steps = [
+        { number: '01', image: 'consult', title: ['無料相談'], text: '商圏と、よく比べられる競合・比較サイトをお伺いします。' },
+        { number: '02', image: 'plan', title: ['競合分析のご提案'], text: '競合URL・比較ページの棚卸しとエリア候補の分析をもとに、指定URLとプランをご提案します。' },
+        { number: '03', image: 'start', title: ['配信開始'], text: 'クリエイティブのご用意があれば、最短3営業日で配信を始めます。' }
+      ]; for (const step of steps) { %>
+      <li>
+        <div>
           <img
-            src="/assets/images/top/support-consult.webp"
+            class="salon-step-icon salon-step-icon--<%= step.image %>"
+            src="/assets/images/industry/dental-step-<%= step.image %>.png"
             alt=""
-            width="113"
-            height="108"
-            class="card-icon"
+            width="145"
+            height="120"
             loading="lazy"
             decoding="async"
-          /><span class="card-index">01</span>
-          <h3>無料相談</h3>
+          />
+          <h3>
+            <span class="content-step-number"><%= step.number %></span
+            ><span
+              ><% for (const phrase of step.title) { %><span class="salon-phrase"
+                ><%= phrase %></span
+              ><% } %></span
+            >
+          </h3>
         </div>
-        <p>商圏と、よく比べられる競合・比較サイトをお伺いします。</p>
-      </article>
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
-          <img
-            src="/assets/images/top/support-plan.webp"
-            alt=""
-            width="108"
-            height="108"
-            class="card-icon"
-            loading="lazy"
-            decoding="async"
-          /><span class="card-index">02</span>
-          <h3>競合分析のご提案</h3>
-        </div>
-        <p>
-          競合URL・比較ページの棚卸しとエリア候補の分析をもとに、指定URLとプランをご提案します。
-        </p>
-      </article>
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
-          <img
-            src="/assets/images/top/support-start.webp"
-            alt=""
-            width="114"
-            height="108"
-            class="card-icon"
-            loading="lazy"
-            decoding="async"
-          /><span class="card-index">03</span>
-          <h3>配信開始</h3>
-        </div>
-        <p>クリエイティブのご用意があれば、最短3営業日で配信を始めます。</p>
-      </article>
-    </div>
+        <p><%= step.text %></p>
+      </li>
+      <% } %>
+    </ol>
   </div>
 </section>
 <%- include('/components/service-links') %>
