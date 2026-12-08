@@ -35,6 +35,7 @@ $modules: (
   'gym': '../../pages/industry/gym/style',
   'salon': '../../pages/industry/salon/style',
   'restaurant': '../../pages/industry/restaurant/style',
+  'real-estate': '../../pages/industry/real-estate/style',
 );
 @each $layer in $layers {
   // 共通の基礎・レイアウト・UIは、順序を変えると表示が変わるため一括で並べ替えない。
