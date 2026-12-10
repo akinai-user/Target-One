@@ -1,9 +1,18 @@
 <%# 下層ページ共通の相談案内。ボタンの導線と連絡先は共通データで管理する。 -%>
 <section class="section shared-contact top-dark">
   <div class="container">
+    <% const estimate = typeof ctaVariant !== 'undefined' && ctaVariant === 'estimate'; %>
+    <% if (estimate) { %>
+    <h2>御社の場合の費用を、<span class="cta-accent">無料</span>でお見積りします</h2>
+    <% } else { %>
     <h2><span class="cta-accent">無料相談</span>に申し込む</h2>
+    <% } %>
     <p>
+      <% if (estimate) { %>
+      商圏や指定したいURLの数をお伺いして、最適なプランをご提案します。<br />お問い合わせには24時間以内に対応します。
+      <% } else { %>
       商圏・業種に応じた具体的なご提案をお伝えします。<br />お問い合わせには24時間以内に対応します。
+      <% } %>
     </p>
     <div class="buttons">
       <a class="top-button top-button-orange" href="<%= navigation.links.contact.href %>"

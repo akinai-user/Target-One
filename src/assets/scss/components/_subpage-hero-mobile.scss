@@ -1,0 +1,28 @@
+// h1のIDはpage-title・guide-titleなどページごとに異なるため、共通ヒーローで揃える。
+@media (max-width: 767px) {
+  .top-page.sub-page #main .shared-hero {
+    h1 {
+      font-size: clamp(30px, 8vw, 36px);
+      line-height: 1.5;
+      line-break: strict;
+      word-break: normal;
+      overflow-wrap: normal;
+    }
+
+    .shared-hero-lead {
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    // 大きい文字でも「ターゲティング広告」と「とは？」の間で折り返せるようにする。
+    .guide-title-topic {
+      display: inline;
+      white-space: normal;
+    }
+
+    :is(.guide-title-topic > .guide-title-accent, .guide-title-question) {
+      display: inline-block;
+      max-width: 100%;
+    }
+  }
+}

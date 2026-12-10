@@ -8577,15 +8577,17 @@
       "top",
       "pages",
       "top-motion",
+      "guide",
       "sub-components",
       "typography",
-      "remaining-pages"
+      "plan"
     ],
     "bodyAttributes": {
-      "class": "top-page sub-page page-service"
+      "class": "top-page sub-page page-service page-guide page-plan"
     },
     "mainAttributes": {
-      "id": "main"
+      "id": "main",
+      "class": "guide-main plan-main"
     },
     "htmlAttributes": {
       "lang": "ja"

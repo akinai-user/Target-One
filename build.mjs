@@ -19,7 +19,7 @@ export function serializeJsonLd(value) {
 
 // データは生成時・描画時に読み直し、開発中のJSON変更も反映する。
 export async function readData() {
-  const names = ['site', 'pages', 'navigation'];
+  const names = ['site', 'pages', 'navigation', 'plans'];
   const values = await Promise.all(
     names.map(async (name) =>
       JSON.parse(await readFile(path.join(source, 'data', `${name}.json`), 'utf8')),

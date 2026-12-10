@@ -1,0 +1,20 @@
+<details class="plan-detail">
+  <summary>
+    <span><%= title %></span>
+  </summary>
+  <div class="plan-detail-body">
+    <table>
+      <caption class="plan-visually-hidden">
+        <%= title %>の内容
+      </caption>
+      <tbody>
+        <% rows.forEach(([label, value]) => { %>
+        <tr>
+          <th scope="row"><%- include('/pages/plan/_text', { text: label }) %></th>
+          <td><%- include('/pages/plan/_text', { text: value }) %></td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</details>

@@ -1,0 +1,131 @@
+{
+  "rows": [
+    {
+      "key": "audience",
+      "label": "向いている方"
+    },
+    {
+      "key": "initial",
+      "label": "初期費用"
+    },
+    {
+      "key": "monthly",
+      "label": "月額"
+    },
+    {
+      "key": "delivery",
+      "label": "選べる配信形式"
+    },
+    {
+      "key": "urls",
+      "label": "指定URL"
+    },
+    {
+      "key": "impressions",
+      "label": "表示回数の目安"
+    },
+    {
+      "key": "clicks",
+      "label": "クリック数の目安（＝サイト来訪数）"
+    },
+    {
+      "key": "creative",
+      "label": "クリエイティブ制作"
+    },
+    {
+      "key": "support",
+      "label": "サポート"
+    },
+    {
+      "key": "report",
+      "label": "レポート"
+    }
+  ],
+  "plans": [
+    {
+      "id": "light",
+      "label": "ライト（入門向け）",
+      "selectorLabel": "ライト（入門向け）",
+      "values": {
+        "audience": "まずは小さく試したい",
+        "initial": "¥50,000",
+        "monthly": "¥18,000",
+        "delivery": "表示回数MAX",
+        "urls": "最大10個",
+        "impressions": "約6万回",
+        "clicks": "ー",
+        "creative": "お客様支給",
+        "support": "月1ラリー",
+        "report": "管理画面のレポート"
+      }
+    },
+    {
+      "id": "standard",
+      "label": "スタンダード（人気）",
+      "selectorLabel": "スタンダード（人気）",
+      "values": {
+        "audience": "本格的に取り組みたい",
+        "initial": "¥50,000",
+        "monthly": "¥54,000",
+        "delivery": "クリック数MAX",
+        "urls": "最大50個",
+        "impressions": "約18万回",
+        "clicks": "約400回",
+        "creative": "お客様支給",
+        "support": "月2ラリー",
+        "report": "管理画面のレポート"
+      }
+    },
+    {
+      "id": "support",
+      "label": "伴走強化（支援重視）",
+      "selectorLabel": "伴走強化（支援重視）",
+      "values": {
+        "audience": "プロの知見を活かしたい",
+        "initial": "¥50,000",
+        "monthly": "¥90,000",
+        "delivery": "エンゲージメントMAX",
+        "urls": "最大100個",
+        "impressions": "約35万回",
+        "clicks": "約700回",
+        "creative": "月 静止画2本 または 動画1本",
+        "support": "月2ラリー＋月次ミーティング",
+        "report": "月次ミーティング＋月次報告"
+      }
+    },
+    {
+      "id": "managed",
+      "label": "おまかせ代行",
+      "selectorLabel": "おまかせ代行",
+      "values": {
+        "audience": "制作と運用を任せたい",
+        "initial": "¥50,000",
+        "monthly": "¥180,000\n手数料・広告費は別\n※広告予算100万円未満の場合",
+        "delivery": "要相談",
+        "urls": "要相談",
+        "impressions": "要相談",
+        "clicks": "要相談",
+        "creative": "当社が制作代行（月 静止画3本・動画2本）",
+        "support": "専任担当・質問箱無制限",
+        "report": "定例ミーティング＋改善提案"
+      }
+    },
+    {
+      "id": "full",
+      "label": "丸投げフル代行（完全委託）",
+      "selectorLabel": "丸投げフル代行",
+      "values": {
+        "audience": "すべてお任せしたい",
+        "initial": "¥50,000",
+        "monthly": "¥250,000〜",
+        "delivery": "コンバージョンMAX",
+        "urls": "要相談",
+        "impressions": "ー",
+        "clicks": "ー",
+        "creative": "月 静止画3本・動画2本",
+        "support": "月次ミーティング＋改善提案",
+        "report": "定例ミーティング＋改善提案"
+      }
+    }
+  ]
+}

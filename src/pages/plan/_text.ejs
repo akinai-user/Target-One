@@ -1,0 +1,12 @@
+<%# 語句の途中で切らず、区切り記号と用語の境目で折り返す。 -%>
+<% const phrases = text
+  .replaceAll('簡易レポートダッシュボードシステム', '簡易レポート\u200bダッシュボード\u200bシステム')
+  .replaceAll('クリエイティブ制作', 'クリエイティブ\u200b制作')
+  .replaceAll('（月間制作上限：', '（月間制作上限：\u200b')
+  .split(/(\n)|\u200b|(?<=[、・＋])|(?=（)/u)
+  .filter(Boolean);
+-%>
+<% phrases.forEach((phrase) => { -%>
+<% if (phrase === '\n') { -%><br /><% } else { -%><span class="plan-phrase"><%= phrase %></span
+><% } -%>
+<% }); -%>
