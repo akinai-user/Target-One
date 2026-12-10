@@ -80,7 +80,7 @@
         教育・スクール
       </button>
     </div>
-    <div class="case-grid" id="case-grid">
+    <div class="case-grid" id="case-grid" role="region" aria-label="導入事例カード" tabindex="0">
       <a class="card case-card" href="/case/sample/" data-category="歯科・クリニック">
         <div class="case-image" aria-hidden="true">sample</div>
         <div class="case-card-copy">
@@ -202,6 +202,7 @@
         </div>
       </a>
     </div>
+    <%- include('/components/case-slider-controls') %>
     <div class="case-more">
       <button type="button" class="more-button case-more-button">
         もっと見る <span aria-hidden="true">↓</span>
@@ -210,5 +211,4 @@
     </div>
   </div>
 </section>
-<%- include('/components/service-links') %>
 <%- include('/components/cta') %>

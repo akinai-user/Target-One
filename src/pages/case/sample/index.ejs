@@ -103,7 +103,13 @@
 <section class="sample-related" aria-labelledby="sample-related-title">
   <div class="container">
     <h2 id="sample-related-title">関連する事例</h2>
-    <div class="case-grid">
+    <div
+      class="case-grid"
+      id="case-grid"
+      role="region"
+      aria-label="関連する事例カード"
+      tabindex="0"
+    >
       <a class="card case-card" href="/case/gym/" data-category="ジム・フィットネス">
         <div class="case-image" aria-hidden="true">sample</div>
         <div class="case-card-copy">
@@ -165,6 +171,7 @@
         </div>
       </a>
     </div>
+    <%- include('/components/case-slider-controls') %>
   </div>
 </section>
 <%- include('/components/service-links') %>

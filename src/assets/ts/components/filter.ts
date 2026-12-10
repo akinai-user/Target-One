@@ -23,7 +23,12 @@ export function initFilter() {
         button.setAttribute('aria-pressed', String(selected));
       });
       empty.hidden = count !== 0;
-      if (grid) grid.setAttribute('aria-live', 'polite');
+      if (grid) {
+        grid.setAttribute('aria-live', 'polite');
+        // SPの横スライダーは、絞り込み後の最初のカードから表示する。
+        grid.scrollLeft = 0;
+        grid.dispatchEvent(new Event('casefilterchange'));
+      }
     }
     filters.forEach((button) =>
       button.addEventListener('click', () => {

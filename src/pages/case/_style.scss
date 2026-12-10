@@ -193,6 +193,10 @@
     text-align: center;
   }
 
+  .case-slider-controls {
+    display: none;
+  }
+
   .case-more-button {
     min-width: 246px;
     min-height: 60px;
@@ -220,7 +224,14 @@
     }
   }
 
-  :is(.case-filter, .case-card, .case-more-button):focus-visible {
+  :is(
+    .case-filter,
+    .case-card,
+    .case-more-button,
+    .case-grid,
+    .case-slider-arrow,
+    .case-slider-page
+  ):focus-visible {
     outline: 3px solid #0750ff;
     outline-offset: 4px;
   }
@@ -245,25 +256,152 @@
     }
 
     .case-filters {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: flex;
+      flex-wrap: nowrap;
       gap: 8px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+      scrollbar-color: #b4cfe9 transparent;
+      margin: -4px -4px 26px;
+      padding: 4px 4px 10px;
+
+      &::-webkit-scrollbar {
+        height: 3px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: #b4cfe9;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: transparent;
+      }
     }
 
     .case-filter {
+      flex: 0 0 auto;
+      padding-inline: 16px;
       font-size: 13px;
       min-height: 42px;
+      scroll-snap-align: start;
     }
 
     .case-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 22px;
-      max-width: 500px;
-      margin-inline: auto;
+      // 全カードはHTMLに維持し、ネイティブスクロールでスワイプ・キーボード操作に対応。
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(88%, 400px);
+      gap: 16px;
+      max-width: none;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #419bfa #dceeff;
+      margin-inline: -4px;
+      padding: 4px 4px 16px;
+    }
+
+    .case-card {
+      scroll-snap-align: start;
+    }
+
+    .case-grid {
+      // ビューポート幅まで広げ、両端に余白を確保して先頭・末尾も中央に止める。
+      position: relative;
+      width: calc(100% + 36px);
+      grid-auto-columns: min(82vw, 400px);
+      margin-inline: -18px;
+      padding-inline: max(9vw, calc((100vw - 400px) / 2));
+      scroll-padding-inline: 0;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .case-card {
+      scroll-snap-align: center;
+    }
+
+    .case-slider-controls:not([hidden]) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .case-slider-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid #b4cfe9;
+      border-radius: 999px;
+      background: #ffffffcc;
+      color: #0750ff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+
+      &:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+
+      &:not(:disabled):hover {
+        background: #dceeff;
+      }
+    }
+
+    .case-slider-pages {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .case-slider-page {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+
+      &::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #b4cfe9;
+      }
+
+      &[aria-current='true']::before {
+        background: #0750ff;
+        box-shadow: 0 0 0 3px #0750ff14;
+      }
     }
 
     .case-card :is(h2, h3) {
-      font-size: 20px;
+      font-size: 18px;
       margin-bottom: 16px;
+    }
+
+    .case-card .case-tags {
+      font-size: 14px;
     }
 
     .case-card-copy {
@@ -271,7 +409,7 @@
     }
 
     .case-more {
-      margin-top: 36px;
+      display: none;
     }
   }
 
