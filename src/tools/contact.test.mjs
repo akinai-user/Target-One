@@ -7,6 +7,35 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { environment, renderPage } from '../../build.mjs';
 import vm from 'node:vm';
+import ts from 'typescript';
+
+test('deployed JS keeps the form setting even when HTML metadata is stale or missing', async () => {
+  const source = await readFile(
+    new URL('../assets/ts/components/settings.ts', import.meta.url),
+    'utf8',
+  );
+  const script = ts.transpileModule(source.replaceAll('import.meta.env.BASE_URL', '"/"'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true },
+  }).outputText;
+  for (const enabled of [true, false]) {
+    for (const meta of [null, { content: 'false' }, { content: 'true' }]) {
+      const context = {
+        exports: {},
+        window: {},
+        document: { querySelector: () => meta },
+        __TARGET_ONE_FORM_ENABLED__: enabled,
+        require: (name) =>
+          name.endsWith('site.json')
+            ? { runtime: { formEnabled: false, endpoint: '/api/contact.php' } }
+            : [],
+      };
+      vm.runInNewContext(script, context);
+      context.exports.initSettings();
+      assert.equal(context.window.TARGET_ONE_CONFIG.formEnabled, enabled);
+      assert.equal(context.window.TARGET_ONE_CONFIG.endpoint, '/api/contact.php');
+    }
+  }
+});
 
 test('PHP delivery safely routes tests, generates receipts and retries only pending channels', async (t) => {
   if (spawnSync('php', ['-v']).error) return t.skip('PHP is not installed');

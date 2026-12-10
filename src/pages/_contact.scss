@@ -674,6 +674,100 @@
   }
 }
 
+@media (min-width: 768px) {
+  .top-page .consult {
+    #consult-title {
+      font-size: clamp(32px, 3.2vw, 44px);
+    }
+
+    .consult-panel {
+      max-width: 1000px;
+      margin-inline: auto;
+      font-size: 16px;
+    }
+
+    .consult-step h3 {
+      font-size: 22px;
+    }
+
+    .consult-step-number {
+      font-size: 16px;
+    }
+
+    .consult-kind legend,
+    .consult-control > label,
+    .consult-date-row > p {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .consult-choices label,
+    .consult-control :is(input, select, textarea),
+    .consult-date-trigger {
+      font-size: 16px;
+    }
+
+    .consult-date-intro h3 {
+      font-size: 18px;
+    }
+
+    .consult-button {
+      min-height: 60px;
+      font-size: 20px;
+    }
+
+    .consult-screen-label {
+      margin: 16px 0 32px;
+      font-size: 18px;
+    }
+
+    :is(.consult-confirm, .consult-complete) {
+      padding: 40px 36px 48px;
+
+      h2 {
+        margin-bottom: 24px;
+        font-size: 32px;
+      }
+    }
+
+    :is(.consult-confirm-lead, .consult-complete-lead) {
+      margin-bottom: 28px;
+      font-size: 16px;
+    }
+
+    .consult-summary :is(dt, dd) {
+      padding: 16px 20px;
+      font-size: 16px;
+    }
+
+    .consult-summary dt {
+      font-weight: 700;
+    }
+
+    .consult-actions {
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .consult-step-state {
+      font-size: 18px;
+    }
+
+    .consult-complete-notes {
+      gap: 20px;
+      margin-block: 36px 40px;
+
+      p {
+        font-size: 16px;
+      }
+    }
+
+    .consult-return {
+      font-size: 18px;
+    }
+  }
+}
+
 @media (max-width: 1099px) and (min-width: 768px) {
   .consult-date-intro {
     grid-template-columns: 1fr;

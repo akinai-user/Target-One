@@ -10,9 +10,8 @@ export function sitePath(value: string) {
 export function initSettings() {
   window.TARGET_ONE_CONFIG = {
     ...site.runtime,
-    formEnabled:
-      document.querySelector<HTMLMetaElement>('meta[name="target-one-form-enabled"]')?.content ===
-      'true',
+    // HTML側に古いmetaが残っていても、配備したJSの公開環境と一致させる。
+    formEnabled: __TARGET_ONE_FORM_ENABLED__,
     endpoint: sitePath(site.runtime.endpoint),
   };
   window.TARGET_ONE_HOLIDAYS = holidays;

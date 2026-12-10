@@ -1,4 +1,5 @@
 // 共通設定・フォーム要素・数値カウンターの型。複数の機能から参照する定義をここにまとめる。
+declare const __TARGET_ONE_FORM_ENABLED__: boolean;
 interface TargetOneConfig {
   formEnabled?: boolean;
   endpoint?: string;

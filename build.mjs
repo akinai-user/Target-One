@@ -230,6 +230,7 @@ export async function buildSite(env = environment()) {
     root: source,
     publicDir: false,
     base: env.base,
+    define: { __TARGET_ONE_FORM_ENABLED__: JSON.stringify(env.formEnabled) },
     build: {
       outDir: path.join(output, 'assets/js'),
       emptyOutDir: false,
@@ -243,6 +244,29 @@ export async function buildSite(env = environment()) {
       },
     },
   });
+  // ファイル名を維持しつつ、更新時はCSS/JSの古いブラウザキャッシュを使わせない。
+  const assetVersions = new Map();
+  for (const relative of [
+    'assets/js/main.js',
+    ...[...styles.keys()].map((name) => `assets/css/${name}`),
+  ]) {
+    const contents = await readFile(path.join(output, relative));
+    assetVersions.set(relative, createHash('sha256').update(contents).digest('hex').slice(0, 12));
+  }
+  for (const url of urls) {
+    const file = path.join(output, url, 'index.html');
+    let html = await readFile(file, 'utf8');
+    for (const relative of [
+      'assets/js/main.js',
+      `assets/css/${styleName(data.pages[url].styles)}`,
+    ]) {
+      html = html.replaceAll(
+        `${env.base}${relative}"`,
+        `${env.base}${relative}?v=${assetVersions.get(relative)}"`,
+      );
+    }
+    await writeFile(file, html);
+  }
   const xml = escape;
   await writeFile(
     path.join(output, 'sitemap.xml'),

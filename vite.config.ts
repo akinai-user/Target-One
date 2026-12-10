@@ -20,6 +20,7 @@ export default defineConfig(({ mode }) => {
     root: source,
     publicDir: false,
     base: env.base,
+    define: { __TARGET_ONE_FORM_ENABLED__: JSON.stringify(env.formEnabled) },
     appType: 'mpa',
     build: { outDir: output },
     server: {
