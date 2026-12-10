@@ -110,6 +110,173 @@
         box-shadow: inset 0 0 4px #ffe4a5;
       }
     }
+
+    &.is-enhanced [data-plan-native],
+    [hidden] {
+      display: none;
+    }
+
+    &.is-open {
+      z-index: 10;
+
+      &::after {
+        transform: translateY(-25%) rotate(225deg);
+      }
+    }
+
+    &.is-enhanced::after {
+      right: 22px;
+      width: 8px;
+      height: 8px;
+      border-width: 2px;
+      color: #66809f;
+    }
+  }
+
+  .plan-select-trigger {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 58px;
+    padding: 14px 46px 14px 22px;
+    border: 1px solid #c4d6e9;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 3px 10px #123e6a08;
+    color: #10294d;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-expanded='true'] {
+      border-color: #3d8cda;
+      box-shadow: 0 0 0 3px #3d8cda0d;
+    }
+  }
+
+  .plan-selector:has(select[data-featured='true']) .plan-select-trigger {
+    border-color: #ffc28c;
+    background: #fff6ec;
+    color: #a94608;
+  }
+
+  .plan-select-menu {
+    position: absolute;
+    inset: calc(100% + 10px) auto auto 0;
+    z-index: 10;
+    width: max(100%, 280px);
+    max-width: calc(100vw - 36px);
+    max-height: min(440px, 60vh);
+    padding: 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #d7e3f0;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 16px 44px #102e5c26;
+    color: #10294d;
+    scrollbar-width: thin;
+
+    .plan-menu-caption {
+      margin: 0;
+      padding: 7px 12px 10px;
+      color: #6c7d92;
+      font-size: 11px;
+      font-weight: 500;
+    }
+  }
+
+  .plan-selector-right .plan-select-menu {
+    right: 0;
+    left: auto;
+  }
+
+  .plan-select-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: #fff;
+    color: #10294d;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      background: #f3f8fd;
+    }
+
+    &[aria-pressed='true'] {
+      border-color: #cce1f7;
+      background: #edf6ff;
+    }
+  }
+
+  .plan-option-check {
+    display: grid;
+    place-items: center;
+    flex: 0 0 19px;
+    width: 19px;
+    height: 19px;
+    border: 1px solid #d4e0ec;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .plan-select-option[aria-pressed='true'] .plan-option-check {
+    border-color: #1877cd;
+    background: #1877cd;
+
+    &::after {
+      content: '';
+      width: 8px;
+      height: 4px;
+      margin-top: -2px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg);
+    }
+  }
+
+  .plan-menu-copy {
+    display: grid;
+    gap: 3px;
+  }
+
+  .plan-menu-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .plan-popular-badge {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #fff0dd;
+    color: #b9560a;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .plan-menu-price {
+    font-size: 13px;
+    font-weight: 500;
+    color: #536c88;
+
+    small {
+      margin-left: 3px;
+      font-size: 10px;
+    }
   }
 
   .plan-comparison {
@@ -509,7 +676,7 @@
     color: #102a61;
   }
 
-  :is(select, summary):focus-visible {
+  :is(select, summary, .plan-select-trigger, .plan-select-option):focus-visible {
     outline: 3px solid #0865ff;
     outline-offset: 4px;
   }
@@ -561,6 +728,23 @@
         padding: 6px 28px 6px 8px;
         font-size: clamp(10px, 3.1vw, 14px);
       }
+
+      &.is-enhanced::after {
+        right: 13px;
+        width: 6px;
+        height: 6px;
+      }
+    }
+
+    .plan-select-trigger {
+      min-height: 52px;
+      padding: 10px 28px 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .plan-select-menu {
+      border-radius: 14px;
     }
 
     .plan-comparison {

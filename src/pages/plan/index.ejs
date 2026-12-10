@@ -31,20 +31,67 @@
     <p class="plan-compare-lead">プランを選択すると、2つのプラン内容を比較できます。</p>
     <div class="plan-selectors">
       <% ['left', 'right'].forEach((side, index) => { %>
-      <label class="plan-selector plan-selector-<%= side %>">
-        <span class="plan-visually-hidden"><%= index === 0 ? '左' : '右' %>側で比較するプラン</span>
-        <select
-          data-plan-select="<%= side %>"
-          data-featured="<%= plans.plans[index].id === 'standard' %>"
-          aria-controls="plan-comparison"
+      <div class="plan-selector plan-selector-<%= side %>">
+        <label data-plan-native>
+          <span class="plan-visually-hidden"
+            ><%= index === 0 ? '左' : '右' %>側で比較するプラン</span
+          >
+          <select
+            data-plan-select="<%= side %>"
+            data-featured="<%= plans.plans[index].id === 'standard' %>"
+            aria-controls="plan-comparison"
+          >
+            <% plans.plans.forEach((plan, planIndex) => { %>
+            <option value="<%= plan.id %>" <%= planIndex === index ? 'selected' : '' %>>
+              <%= plan.selectorLabel %>
+            </option>
+            <% }); %>
+          </select>
+        </label>
+        <button
+          class="plan-select-trigger"
+          type="button"
+          data-plan-trigger
+          aria-expanded="false"
+          aria-controls="plan-menu-<%= side %>"
+          hidden
         >
+          <span data-plan-selected-name><%= plans.plans[index].selectorLabel %></span>
+        </button>
+        <div
+          class="plan-select-menu"
+          id="plan-menu-<%= side %>"
+          data-plan-menu
+          role="group"
+          aria-label="<%= index === 0 ? '左' : '右' %>側で比較するプラン"
+          hidden
+        >
+          <p class="plan-menu-caption">比較するプランを選択</p>
           <% plans.plans.forEach((plan, planIndex) => { %>
-          <option value="<%= plan.id %>" <%= planIndex === index ? 'selected' : '' %>>
-            <%= plan.selectorLabel %>
-          </option>
+          <button
+            class="plan-select-option"
+            type="button"
+            data-plan-option="<%= plan.id %>"
+            aria-pressed="<%= planIndex === index %>"
+          >
+            <span class="plan-option-check" aria-hidden="true"></span>
+            <span class="plan-menu-copy">
+              <span class="plan-menu-name"
+                ><%= plan.label.replace(/（.*?）/g, '') %><% if (plan.id === 'standard') { %><span
+                  class="plan-popular-badge"
+                  >人気</span
+                ><% } %></span
+              >
+              <span class="plan-menu-price"
+                ><%= plan.values.monthly.split('\n')[0] %><small
+                  >／月<%= plan.id === 'managed' ? '・広告費別' : '' %></small
+                ></span
+              >
+            </span>
+          </button>
           <% }); %>
-        </select>
-      </label>
+        </div>
+      </div>
       <% }); %>
     </div>
     <p class="plan-visually-hidden" data-plan-status role="status"></p>
