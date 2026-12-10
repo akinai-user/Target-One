@@ -5,6 +5,7 @@
   if (meta.property?.startsWith('og:')) values.content = page.ogp[meta.property.slice(3)];
 %><meta <%- attributes(values) %> /><% } %>
 <title><%= page.title %></title>
+<meta name="target-one-form-enabled" content="<%= env.formEnabled === true %>" />
 <% if (page.canonical) { %><link rel="canonical" href="<%= page.canonical %>" /><% } %>
 <% for (const link of page.links) { %><link <%- attributes(link) %> /><% } %>
 <% for (const schema of page.schemas) { %>

@@ -421,7 +421,9 @@
   >
   <p class="form-error" role="alert"></p>
   <button class="submit top-button top-button-orange" type="submit">送信内容を確認する →</button>
-  <p class="note">この制作プレビューでは送信先設定前のため実際の送信は行いません。</p>
+  <% if (!env.formEnabled) { %>
+  <p class="note">この制作プレビューでは実際の送信は行いません。</p>
+  <% } %>
 </form>
 <% } else if (kind === 'contact') { %>
 <form class="contact-form" action="/api/contact.php" method="post" data-contact>
@@ -603,6 +605,8 @@
   >
   <p class="form-error" role="alert"></p>
   <button class="submit top-button top-button-orange" type="submit">送信内容を確認する →</button>
-  <p class="note">この制作プレビューでは送信先設定前のため実際の送信は行いません。</p>
+  <% if (!env.formEnabled) { %>
+  <p class="note">この制作プレビューでは実際の送信は行いません。</p>
+  <% } %>
 </form>
 <% } else { throw new Error('Unknown form variant: ' + kind); } %>

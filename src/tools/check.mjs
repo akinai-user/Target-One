@@ -24,8 +24,19 @@ export async function checkSite(directory, env, { unpublishedPages = [] } = {}) 
     ids.set(file, new Set([...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1])));
   }
   for (const file of all) {
+    const relativeFile = path.relative(directory, file).split(path.sep).join('/');
+    const serverFile =
+      env.formEnabled &&
+      [
+        'api/contact.php',
+        'api/config.php',
+        'api/delivery.php',
+        'api/retry.php',
+        'api/consultation-times.php',
+        'api/holidays.json',
+      ].includes(relativeFile);
     if (
-      /\.(?:ejs|scss|ts|json|php|py|zip|map)$/.test(file) ||
+      (!serverFile && /\.(?:ejs|scss|ts|json|php|py|zip|map)$/.test(file)) ||
       /(?:^|\/)(?:\.env|node_modules|src)(?:\.|\/|$)/.test(path.relative(directory, file))
     )
       errors.push(`Source file published: ${file}`);
@@ -101,7 +112,7 @@ export async function checkSite(directory, env, { unpublishedPages = [] } = {}) 
   }
   if (errors.length) throw new Error(errors.join('\n'));
   console.log(
-    `Verified ${pages.length} pages, ${references} local references, CSS assets and JSON-LD; no development/server files in dist.`,
+    `Verified ${pages.length} pages, ${references} local references, CSS assets and JSON-LD; no unexpected source files.`,
   );
   return { pages: pages.length, references };
 }

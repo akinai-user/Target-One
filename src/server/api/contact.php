@@ -1,5 +1,7 @@
 <?php
 declare(strict_types=1);
+// PHP/メール配送の警告をJSONレスポンスへ混ぜず、サーバーログで確認する。
+ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -17,7 +19,11 @@ function respond(int $code, array $data): void
     exit();
 }
 $config = require __DIR__ . '/config.php';
+require __DIR__ . '/delivery.php';
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['token'])) {
+    if (isset($_SESSION['accepted_submission'])) {
+        unset($_SESSION['token'], $_SESSION['accepted_submission'], $_SESSION['accepted_payload']);
+    }
     $_SESSION['token'] = $_SESSION['token'] ?? bin2hex(random_bytes(32));
     respond(200, ['token' => $_SESSION['token']]);
 }
@@ -27,14 +33,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 if (!$config['enabled']) {
     respond(503, ['message' => 'お問い合わせの受付準備中です。お電話でお問い合わせください。']);
 }
-if (
-    !filter_var($config['recipient'], FILTER_VALIDATE_EMAIL) ||
-    !filter_var($config['from'], FILTER_VALIDATE_EMAIL)
-) {
-    respond(503, ['message' => '送信先が設定されていません。']);
-}
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origin === '' || parse_url($origin, PHP_URL_HOST) !== $config['allowed_host']) {
+$allowedHost =
+    $config['allowed_host'] ?: parse_url('https://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST);
+if ($origin === '' || parse_url($origin, PHP_URL_HOST) !== $allowedHost) {
     respond(403, ['message' => '送信元を確認できません。']);
 }
 if (
@@ -48,6 +50,12 @@ if (!empty($_POST['website_check'])) {
     respond(422, ['message' => '送信を受け付けられません。']);
 }
 if (time() - ($_SESSION['last_submission'] ?? 0) < 60) {
+    if (
+        isset($_SESSION['accepted_submission']) &&
+        ($_SESSION['accepted_payload'] ?? '') === hash('sha256', serialize($_POST))
+    ) {
+        respond(200, $_SESSION['accepted_submission']);
+    }
     respond(429, ['message' => 'しばらく時間をおいてから再送信してください。']);
 }
 if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 40000) {
@@ -83,7 +91,10 @@ $industries = [
 $selected = $_POST['industry'] ?? [];
 if (
     !$compactConsultation &&
-    (!is_array($selected) || !$selected || array_diff($selected, $industries))
+    (!is_array($selected) ||
+        !$selected ||
+        count(array_filter($selected, 'is_string')) !== count($selected) ||
+        array_diff($selected, $industries))
 ) {
     respond(422, ['message' => '業種を選択してください。']);
 }
@@ -162,6 +173,10 @@ if ($type === '無料相談') {
         $selectedDates[] = $day . ' ' . $time;
     }
 }
+$configurationError = formConfigurationError($config, $type);
+if ($configurationError !== null) {
+    respond(503, ['message' => $configurationError]);
+}
 $labels = [
     'form_type' => 'お問い合わせ種別',
     'company' => '会社名',
@@ -190,46 +205,43 @@ if ($compactConsultation) {
     $labels['company'] = '会社/個人/団体名';
     $labels['message'] = 'ご質問・ご要望・お困りごと';
 }
+$fields = [];
 foreach ($labels as $key => $label) {
     $text = $key === 'industry' ? implode('、', $selected) : value($key);
     if (strlen($text) > 12000) {
         respond(422, ['message' => '入力内容が長すぎます。']);
     }
+    $fields[$key] = $text;
     $body .= $label . '：' . $text . "\n\n";
 }
-$headers = [
-    'From' => $config['from'],
-    'Reply-To' => value('email'),
-    'Content-Type' => 'text/plain; charset=UTF-8',
-];
 if (preg_match('/[\r\n]/', value('email'))) {
     respond(422, ['message' => 'メールアドレスをご確認ください。']);
 }
-$subject = '=?UTF-8?B?' . base64_encode('【Target-One】' . $type) . '?=';
-if (!mail($config['recipient'], $subject, $body, $headers)) {
-    respond(502, ['message' => 'メールを送信できませんでした。お電話にてお問い合わせください。']);
-}
-$receiptSent = false;
-if ($compactConsultation) {
-    $receiptSubject =
-        '=?UTF-8?B?' . base64_encode('【Target-One】無料相談のお申し込みを受け付けました') . '?=';
-    $receiptBody =
-        value('company') .
-        "\n" .
-        value('name') .
-        " 様\n\n" .
-        "このたびは、Target-Oneの無料相談にお申し込みいただき、ありがとうございます。\n" .
-        "担当者より、お電話またはメールにて日時確定のご連絡をいたします。\n\n" .
-        "―― お申し込み内容 ――\n" .
-        $body .
-        "\nお問い合わせ：050-1780-2231\n" .
-        'Target-One（株式会社AKINAI プロジェクト「ヨコドリ」）';
-    $receiptSent = mail(value('email'), $receiptSubject, $receiptBody, [
-        'From' => $config['from'],
-        'Reply-To' => $config['recipient'],
-        'Content-Type' => 'text/plain; charset=UTF-8',
-    ]);
+$id = hash('sha256', $_SESSION['token']);
+$record = [
+    'id' => $id,
+    'received_at' => (new DateTimeImmutable('now', new DateTimeZone('Asia/Tokyo')))->format(
+        DATE_ATOM,
+    ),
+    'test_mode' => $config['test_mode'],
+    'test_recipient' => $config['test_recipient'],
+    'fields' => $fields,
+    'page' => $compactConsultation ? 'TOP' : ($type === '資料請求' ? '資料請求' : 'お問い合わせ'),
+    'summary' => $body,
+    'delivery' => ['notification' => false, 'receipt' => false, 'sheet' => false],
+];
+try {
+    $record = formProcess($config, $id, $record);
+} catch (Throwable $error) {
+    error_log('Target-One submission storage failed: ' . $id);
+    respond(503, ['message' => '受付内容を保存できませんでした。時間をおいて再度お試しください。']);
 }
 $_SESSION['last_submission'] = time();
-unset($_SESSION['token']);
-respond(200, ['success' => true, 'receipt_sent' => $receiptSent]);
+// 同じトークンで直後に再送された場合も、保存済みの配信状態を再利用する。
+$_SESSION['accepted_submission'] = [
+    'success' => true,
+    'receipt_sent' => $record['delivery']['receipt'],
+    'submission_id' => $id,
+];
+$_SESSION['accepted_payload'] = hash('sha256', serialize($_POST));
+respond(200, $_SESSION['accepted_submission']);

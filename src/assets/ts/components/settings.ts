@@ -8,6 +8,12 @@ export function sitePath(value: string) {
     : value;
 }
 export function initSettings() {
-  window.TARGET_ONE_CONFIG = { ...site.runtime, endpoint: sitePath(site.runtime.endpoint) };
+  window.TARGET_ONE_CONFIG = {
+    ...site.runtime,
+    formEnabled:
+      document.querySelector<HTMLMetaElement>('meta[name="target-one-form-enabled"]')?.content ===
+      'true',
+    endpoint: sitePath(site.runtime.endpoint),
+  };
   window.TARGET_ONE_HOLIDAYS = holidays;
 }

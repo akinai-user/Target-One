@@ -59,7 +59,14 @@ export function environment(mode = 'pages', overrides = {}) {
     url.password
   )
     throw new Error('SITE_URL must be an HTTP(S) site root.');
-  const env = { mode, base, siteUrl: siteUrl.replace(/\/+$/, '') + '/' };
+  const formSetting = variables.SITE_FORM_ENABLED;
+  if (formSetting !== undefined && !['true', 'false'].includes(formSetting))
+    throw new Error('SITE_FORM_ENABLED must be true or false.');
+  const formEnabled =
+    formSetting === undefined ? ['production', 'staging'].includes(mode) : formSetting === 'true';
+  if (mode === 'pages' && formEnabled)
+    throw new Error('PHP contact forms must stay disabled on GitHub Pages.');
+  const env = { mode, base, siteUrl: siteUrl.replace(/\/+$/, '') + '/', formEnabled };
   if (mode === 'staging')
     env.publishedPages = JSON.parse(readFileSync(path.join(source, 'data/staging.json'), 'utf8'));
   return env;
@@ -164,7 +171,17 @@ export async function buildSite(env = environment()) {
     Object.keys(data.pages).some((url) => !allUrls.includes(url))
   )
     throw new Error('pages.json and src/pages/ must contain the same URLs.');
-  const urls = env.mode === 'staging' ? env.publishedPages : allUrls;
+  const urls =
+    env.mode === 'staging'
+      ? [
+          ...new Set([
+            ...env.publishedPages,
+            ...(env.formEnabled
+              ? ['/contact/', '/contact/thanks/', '/request/', '/request/thanks/']
+              : []),
+          ]),
+        ]
+      : allUrls;
   if (
     !Array.isArray(urls) ||
     !urls.includes('/') ||
@@ -172,12 +189,22 @@ export async function buildSite(env = environment()) {
     urls.some((url) => !allUrls.includes(url))
   )
     throw new Error('Staging pages must be unique existing page URLs and include /.');
-  if (env.mode === 'staging' && data.site.runtime.formEnabled)
-    throw new Error('Contact forms must stay disabled in the staging preview.');
   // 編集元のsrcは残し、生成先のdistだけを作り直して古い生成物を除く。
   await rm(output, { recursive: true, force: true });
   await mkdir(path.join(output, 'assets/css'), { recursive: true });
   await cp(path.join(source, 'static'), output, { recursive: true });
+  if (env.formEnabled) {
+    await mkdir(path.join(output, 'api'), { recursive: true });
+    for (const name of [
+      'contact.php',
+      'config.php',
+      'delivery.php',
+      'retry.php',
+      'consultation-times.php',
+      'holidays.json',
+    ])
+      await cp(path.join(source, 'server/api', name), path.join(output, 'api', name));
+  }
   // 公開対象を限定する。開発用JSON・PHP・参考資料・保全アーカイブはコピーしない。
   for (const name of ['images', 'fonts']) {
     try {

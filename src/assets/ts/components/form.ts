@@ -2,6 +2,11 @@
 import { sitePath } from './settings';
 import { isBusinessDay, minimumBusinessDate } from './consultation-schedule';
 export function initForm() {
+  const requestReceipt = document.querySelector<HTMLElement>('[data-request-receipt]');
+  if (requestReceipt && new URLSearchParams(location.search).get('receipt') === 'pending') {
+    requestReceipt.textContent =
+      '資料請求を受け付けました。資料のご案内メールは、送信の準備が整い次第お送りします。メールが届かない場合はお電話にてお問い合わせください。';
+  }
   const config: TargetOneConfig = window.TARGET_ONE_CONFIG || {};
   // 日程は日本時間を基準に、3営業日以降。祝日カレンダーは2026〜2030年を同梱。
   const holidays = new Set(window.TARGET_ONE_HOLIDAYS || []);
@@ -112,7 +117,7 @@ export function initForm() {
         });
         location.assign(
           activeForm!.elements.form_type.value === '資料請求'
-            ? sitePath('/request/thanks/')
+            ? sitePath('/request/thanks/') + (result.receipt_sent ? '' : '?receipt=pending')
             : sitePath('/contact/thanks/'),
         );
       } catch (reason) {

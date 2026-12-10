@@ -157,7 +157,7 @@ npm run preview:staging
 
 `upload-staging/` にステージング専用の公開ファイルを生成します。確認URLは http://127.0.0.1:4173/ です。FileZillaでは **`upload-staging/` の中身すべて**をステージングの公開ルートへアップロードしてください。フォルダー自体をアップロードする必要はありません。編集後は再び `npm run build:staging` を実行してからアップロードします。
 
-公開対象は `src/data/staging.json` の13ページ（`/`、`/guide/`、`/service/`、`/features/url/`、`/features/area/`、`/features/delivery/`、`/features/analytics/`、`/features/creative/`、`/comparison/`、`/comparison/listing/`、`/comparison/remarketing/`、`/comparison/sns/`、`/how-to-choose/`）です。公開範囲を増やす場合はこの一覧にURLを追加します。必要なCSS・JSと共通画像を含め、未公開HTMLは生成しません。ヘッダー・フッター・本文のリンクはローカルと同じ状態を維持し、未公開ページへのリンクもクリックできます。フォームの実送信は停止のままです。
+公開対象は `src/data/staging.json` の20ページ（`/`、`/guide/`、`/service/`、`/features/url/`、`/features/area/`、`/features/delivery/`、`/features/analytics/`、`/features/creative/`、`/comparison/`、`/comparison/listing/`、`/comparison/remarketing/`、`/comparison/sns/`、`/how-to-choose/`、`/industry/`、`/industry/dental/`、`/industry/gym/`、`/industry/salon/`、`/industry/restaurant/`、`/industry/real-estate/`、`/industry/school/`）です。公開範囲を増やす場合はこの一覧にURLを追加します。必要なCSS・JSと共通画像を含め、未公開HTMLは生成しません。ヘッダー・フッター・本文のリンクはローカルと同じ状態を維持し、未公開ページへのリンクもクリックできます。フォームはテスト宛先への送信設定を含みます。PHP対応サーバーへ配置して確認してください。静的プレビューに限定する場合は `SITE_FORM_ENABLED=false` を指定します。詳細は [フォームの設定](src/server/README.md) を参照してください。
 
 **サーバーにすでに置いた未公開ページのHTMLは、アップロードだけでは消えません。** 残っている場合は対象外のHTMLを別途削除してください。通常の静的配信では存在しないページは404になります。サーバーに全URLをトップページへ転送する設定がある場合は、その設定の調整が必要です。Apache用の `.htaccess`（`ErrorDocument 404 /404.html`。サブディレクトリ指定時はそのパス）を生成します。隠しファイルを含めてアップロードしてください。Apache以外ではサーバー側で `404.html` をエラーページに指定してください。`preview:staging` でも存在しないURLにHTTP 404で同じ画面を表示します。
 
@@ -186,7 +186,7 @@ npm run preview -- --base /campaign/
 
 同じ設定は環境変数 `SITE_BASE_PATH` と `SITE_URL` でも渡せます。`.env.example` に設定例があります。開発中も同じベースパスで確認する場合は `SITE_BASE_PATH=/campaign/ npm run dev` を使用します。HTMLの内部リンク・画像・CSS・JS・favicon・PHPのaction、CSS内の相対画像パス、JS内のAPI/サンクスページURLを同じ基準で解決します。
 
-GitHub PagesではPHPが動かないため、フォームは送信停止を維持し、Pagesビルドでは送信有効設定を拒否します。既存PHPは `src/server/api/` に保存してあります。将来PHPサーバーで実送信を開始する場合は、このディレクトリを別途サーバーの `api/` に配置して送信先などを設定し、PHPの `enabled` と `site.json` の `runtime.formEnabled` を設定したうえで本番用ビルドを行います。既存のトークン・ハニーポット・メール仕様は維持しています。実送信・メール到達は今回の検証対象外です。
+GitHub PagesではPHPが動かないため、Pages用ビルドは送信を無効にし、PHPを含めません。ステージング・本番ビルドには新規フォームのAPIを含め、初期状態では管理者通知・自動返信を `outsourcing_member01@axisinnovation.jp` に集約します。資料URL、スプレッドシート連携、設置方法・本番切り替えは [フォームの設定](src/server/README.md) を参照してください。メール到達と実シートへの記録は設置先での確認が必要です。
 
 TOPの相談フォームは、第1・第2希望が必須、第3希望が任意です。日付は日本時間で本日から3営業日以降の平日だけをカレンダーで選択でき、時間は10:00〜19:00の1時間枠（9枠）から選択します。同じ日付・時間帯の重複は選択時と送信先PHPで防ぎます。祝日データは `src/data/holidays.json` と `src/server/api/holidays.json` の2026〜2030年分を使い、TOPではその範囲内の日付に限定しています。祝日を更新する際は両方を揃えてください。PHPの時間帯リストは `src/server/api/consultation-times.php` で管理します。
 
