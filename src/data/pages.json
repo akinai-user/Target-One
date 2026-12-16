@@ -9348,15 +9348,17 @@
       "top",
       "pages",
       "top-motion",
+      "guide",
       "sub-components",
       "typography",
-      "remaining-pages"
+      "support"
     ],
     "bodyAttributes": {
-      "class": "top-page sub-page page-service"
+      "class": "top-page sub-page page-service page-guide page-support"
     },
     "mainAttributes": {
-      "id": "main"
+      "id": "main",
+      "class": "guide-main support-main"
     },
     "htmlAttributes": {
       "lang": "ja"

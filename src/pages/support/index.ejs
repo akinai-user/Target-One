@@ -1,195 +1,210 @@
-<section class="shared-hero top-dark page-hero" aria-labelledby="page-title">
+<section class="shared-hero top-dark guide-hero guide-blue" aria-labelledby="page-title">
   <div class="container">
     <%- include('/components/breadcrumb', { breadcrumb: page.breadcrumb }) %>
     <p class="shared-hero-eyebrow">SUPPORT</p>
-    <div class="shared-hero-copy page-hero-copy">
+    <div class="shared-hero-copy guide-hero-copy">
       <h1 id="page-title"><span class="shared-hero-title-accent">サポート体制</span></h1>
       <p class="shared-hero-lead">
-        御社で対応できる作業と、必要な支援に合わせて運用体制を選べます。セルフ・伴走支援は「まずは小さく、でも孤独にしない」、フル代行は「すべてお任せ、成果だけを追う」体制です。
+        御社で対応できる作業と、必要な支援に合わせて運用体制を選べます。<br />セルフ・伴走支援は「まずは小さく、でも孤独にしない」、フル代行は「すべてお任せ、成果だけを追う」体制です。
       </p>
     </div>
   </div>
 </section>
-<section class="section wire-section" id="section-1" data-wire-section="表：担当体制">
-  <div class="container">
-    <h2>担当体制</h2>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">項目</th>
-            <th scope="col">セルフ・伴走支援</th>
-            <th scope="col">代行（おまかせ代行・丸投げフル代行）</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">こんな方に</th>
-            <td>自社で運用したいが、専門知識が不足している方</td>
-            <td>運用リソースを外部に委託したい方</td>
-          </tr>
-          <tr>
-            <th scope="row">設定・入稿</th>
-            <td>セルフ申請（伴走強化は当社が入稿）</td>
-            <td>ターゲティング設計、入稿、運用、レポーティングまで一括</td>
-          </tr>
-          <tr>
-            <th scope="row">質問対応／定例</th>
-            <td>メール（上位プランはチャット）</td>
-            <td>定例で結果を確認し、改善を提案</td>
-          </tr>
-          <tr>
-            <th scope="row">レポート</th>
-            <td>ダッシュボードにて随時更新（伴走強化は月次報告）</td>
-            <td>専任担当が運用を支援</td>
-          </tr>
-          <tr>
-            <th scope="row">制作</th>
-            <td>お客様支給（伴走強化は月の制作本数を含む）</td>
-            <td>当社がクリエイティブを制作</td>
-          </tr>
-          <tr>
-            <th scope="row">問い合わせ窓口</th>
-            <td>サポート窓口</td>
-            <td>専任担当（おまかせ代行は質問箱無制限）</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+<section class="support-comparison" id="section-1">
+  <h2 id="support-title">担当体制</h2>
+  <table aria-labelledby="support-title">
+    <thead>
+      <tr>
+        <th scope="col"><span>セルフ・伴走支援</span></th>
+        <th scope="col">
+          <span>代行<small>（おまかせ代行・丸投げフル代行）</small></span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th colspan="2" scope="rowgroup">こんな方に</th>
+      </tr>
+      <tr>
+        <td>
+          自社で運用したいが、<wbr />専門知識が<br class="support-wide-break" />不足している方
+        </td>
+        <td>運用リソースを外部に<wbr />委託したい方</td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th colspan="2" scope="rowgroup">設定・入稿</th>
+      </tr>
+      <tr>
+        <td>セルフ申請<wbr />（伴走強化は当社が入稿）</td>
+        <td>ターゲティング設計、入稿、<wbr />運用、<wbr />レポーティングまで一括</td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th colspan="2" scope="rowgroup">質問対応／定例</th>
+      </tr>
+      <tr>
+        <td>メール<br class="support-narrow-break" />（上位プランはチャット）</td>
+        <td>定例で結果を確認し、<br class="support-narrow-break" />改善を提案</td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th colspan="2" scope="rowgroup">レポート</th>
+      </tr>
+      <tr>
+        <td>ダッシュボードにて随時更新<br />（伴走強化は月次報告）</td>
+        <td>専任担当が運用を支援</td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th colspan="2" scope="rowgroup">制作</th>
+      </tr>
+      <tr>
+        <td>お客様支給<wbr /><span>（伴走強化は月の制作本数を含む）</span></td>
+        <td>当社がクリエイティブを制作</td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th colspan="2" scope="rowgroup">問い合わせ窓口</th>
+      </tr>
+      <tr>
+        <td>サポート窓口</td>
+        <td>専任担当<wbr /><span>（おまかせ代行は質問箱無制限）</span></td>
+      </tr>
+    </tbody>
+  </table>
 </section>
-<section
-  class="section wire-section pale"
-  id="section-2"
-  data-wire-section="表：連絡手段と対応時間"
->
-  <div class="container">
-    <h2>連絡手段と対応時間</h2>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">連絡手段</th>
-            <th scope="col">対応</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">メール</th>
-            <td>24時間以内に回答</td>
-          </tr>
-          <tr>
-            <th scope="row">電話</th>
-            <td>土日祝除く平日10:00〜18:00</td>
-          </tr>
-          <tr>
-            <th scope="row">ミーティング</th>
-            <td>伴走強化プランは月1回、おまかせ代行・丸投げフル代行は定例で実施</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+<section class="support-contact" id="section-2">
+  <h2>連絡手段と対応時間</h2>
+  <ul>
+    <li>
+      <h3>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2" y="6" width="28" height="20" rx="2" />
+          <path d="m3 8 13 10L29 8" />
+        </svg>
+        <span>メール</span>
+      </h3>
+      <p>24時間以内に回答</p>
+    </li>
+    <li>
+      <h3>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 5q3-3 5 0l3 5q1 2-1 3l-2 2q3 6 9 9l2-3q1-2 4-1l4 3q3 2 0 5C19 37-5 13 4 5Z" />
+          <path d="M17 2a14 14 0 0 1 13 13M17 6a10 10 0 0 1 9 9M17 10a6 6 0 0 1 5 5" />
+        </svg>
+        <span>電話</span>
+      </h3>
+      <p>土日祝除く平日<br />10:00〜18:00</p>
+    </li>
+    <li>
+      <h3>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M1 25h30M3 25V5h26v20" />
+          <circle cx="16" cy="12" r="3" fill="currentColor" stroke="none" />
+          <path d="M10 21q0-5 6-5t6 5Z" fill="currentColor" stroke="none" />
+        </svg>
+        <span>ミーティング</span>
+      </h3>
+      <p>伴走強化プランは月1回、<br />おまかせ代行・丸投げフル代行は<br />定例で実施</p>
+    </li>
+  </ul>
 </section>
-<section class="section wire-section" id="section-3" data-wire-section="表：レポートの頻度">
-  <div class="container">
-    <h2>レポートの頻度</h2>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="比較・詳細表">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">種類</th>
-            <th scope="col">頻度</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">ダッシュボード</th>
-            <td>随時更新（全プラン）</td>
-          </tr>
-          <tr>
-            <th scope="row">月次報告</th>
-            <td>伴走強化プラン</td>
-          </tr>
-          <tr>
-            <th scope="row">定例ミーティング＋改善提案</th>
-            <td>おまかせ代行・丸投げフル代行</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+<section class="support-reports" id="section-3">
+  <h2>レポートの頻度</h2>
+  <ul>
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M2 28V18h6v10Zm11 0V11h6v17Zm11 0V4h6v24Z" />
+      </svg>
+      <h3>ダッシュボード</h3>
+      <p>随時更新（全プラン）</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2" y="5" width="28" height="24" rx="3" />
+        <path d="M9 2v6m14-6v6M2 12h28M8 18h1m7 0h1m6 0h1M8 24h1m7 0h1m6 0h1" />
+      </svg>
+      <h3>月次報告</h3>
+      <p>伴走強化プラン</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4 23V5h24v18M1 23h30q0 4-4 4H5q-4 0-4-4Z" />
+        <path d="M11 19v-4m5 4v-7m5 7V9" stroke-width="3" stroke-linecap="butt" />
+      </svg>
+      <h3>定例ミーティング<wbr />＋改善提案</h3>
+      <p>おまかせ代行・丸投げフル代行</p>
+    </li>
+  </ul>
 </section>
-<section
-  class="section wire-section pale steps-section"
-  id="section-4"
-  data-wire-section="ステップ：改善の進め方（PDCA）"
->
-  <div class="container">
-    <h2>改善の進め方（PDCA）</h2>
-    <div class="cards step-cards cols-4">
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
-          <img
-            src="/assets/images/top/support-consult.webp"
-            alt=""
-            width="113"
-            height="108"
-            class="card-icon"
-            loading="lazy"
-            decoding="async"
-          /><span class="card-index">01</span>
-          <h3>KPI設計・目標設定</h3>
-        </div>
-        <p>有効訪問・主要ページへの到達、予約・問い合わせへの遷移を設計します。</p>
-      </article>
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
-          <img
-            src="/assets/images/top/support-plan.webp"
-            alt=""
-            width="108"
-            height="108"
-            class="card-icon"
-            loading="lazy"
-            decoding="async"
-          /><span class="card-index">02</span>
-          <h3>配信開始・運用</h3>
-        </div>
-        <p>GDN・YouTubeへの配信、初期設定、入稿を行います。</p>
-      </article>
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
-          <img
-            src="/assets/images/top/support-start.webp"
-            alt=""
-            width="114"
-            height="108"
-            class="card-icon"
-            loading="lazy"
-            decoding="async"
-          /><span class="card-index">03</span>
-          <h3>質の評価・分析</h3>
-        </div>
-        <p>滞在時間・スクロール率、有効訪問・到達を計測します。</p>
-      </article>
-      <article class="card sub-card" data-category="">
-        <div class="card-heading">
-          <img
-            src="/assets/images/top/method-analytics.webp"
-            alt=""
-            width="108"
-            height="84"
-            class="card-icon"
-            loading="lazy"
-            decoding="async"
-          /><span class="card-index">04</span>
-          <h3>改善・最適化</h3>
-        </div>
-        <p>訴求やクリエイティブ、URL・入札を見直します。</p>
-      </article>
-    </div>
-  </div>
+<section class="support-pdca" id="section-4">
+  <h2>改善の進め方（PDCA）</h2>
+  <ol>
+    <li>
+      <h3>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M25 49h14v8h7v3H18v-3h7Z" fill="#359aff" />
+          <rect x="4" y="9" width="56" height="41" rx="3" stroke="#2094ff" stroke-width="3" />
+          <circle cx="32" cy="29" r="12" fill="none" stroke="#54aaff" stroke-width="5" />
+          <circle cx="32" cy="29" r="5" fill="#54aaff" />
+          <path d="M32 29 43 15v-5L53 0v7h7L50 17h-6Z" fill="#ff9400" />
+        </svg>
+        <span>01</span>KPI設計・目標設定
+      </h3>
+      <p>有効訪問・主要ページへの到達、予約・問い合わせへの遷移を設計します。</p>
+    </li>
+    <li>
+      <h3>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="6" y="10" width="52" height="36" rx="3" stroke="#389aff" stroke-width="3" />
+          <path d="m26 20 15 9-15 9Z" fill="#ff8700" />
+          <path d="M0 47h64q0 5-5 5H5q-5 0-5-5" fill="#48a4ff" />
+        </svg>
+        <span>02</span>配信開始・運用
+      </h3>
+      <p>GDN・YouTubeへの配信、初期設定、入稿を行います。</p>
+    </li>
+    <li>
+      <h3>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M5 50V29h11v21Zm16 0V18h11v32Zm16 0V7h11v43Z" fill="#bbe3ff" />
+          <path d="M2 51h48" stroke="#2395ff" stroke-width="4" />
+          <path d="m49 43 13 13" stroke="#ff9300" stroke-width="5" />
+          <circle cx="43" cy="37" r="11" stroke="#ff9300" stroke-width="4" />
+        </svg>
+        <span>03</span>質の評価・分析
+      </h3>
+      <p>滞在時間・スクロール率、有効訪問・到達を計測します。</p>
+    </li>
+    <li>
+      <h3>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="3" y="9" width="49" height="42" rx="3" stroke="#349aff" stroke-width="3" />
+          <path d="M3 14h49" stroke="#80c6ff" stroke-width="9" />
+          <path d="M8 14h12" stroke="white" stroke-width="2" stroke-dasharray="2 3" />
+          <path d="M9 26h24M9 34h20M9 42h14" stroke="#349aff" stroke-width="4" />
+          <circle
+            cx="48"
+            cy="45"
+            r="11"
+            fill="#ff8c00"
+            stroke="#ff8c00"
+            stroke-width="6"
+            stroke-dasharray="4.32 4.32"
+          />
+          <circle cx="48" cy="45" r="6" />
+        </svg>
+        <span>04</span>改善・最適化
+      </h3>
+      <p>訴求やクリエイティブ、URL・入札を見直します。</p>
+    </li>
+  </ol>
 </section>
 <%- include('/components/service-links') %>
 <%- include('/components/cta') %>
