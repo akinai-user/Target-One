@@ -5393,15 +5393,17 @@
       "top",
       "pages",
       "top-motion",
+      "guide",
       "sub-components",
       "typography",
-      "remaining-pages"
+      "flow"
     ],
     "bodyAttributes": {
-      "class": "top-page sub-page page-service"
+      "class": "top-page sub-page page-service page-guide page-flow"
     },
     "mainAttributes": {
-      "id": "main"
+      "id": "main",
+      "class": "guide-main flow-main"
     },
     "htmlAttributes": {
       "lang": "ja"
