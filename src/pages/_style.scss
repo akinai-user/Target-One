@@ -18,13 +18,13 @@
   h2,
   h3 {
     letter-spacing: 0;
-    line-height: 1.45;
+    line-height: var(--leading-heading);
   }
 
   h2 {
     &,
     &:not(:first-child) {
-      font-size: clamp(26px, #{'calc(var(--top-unit) * 2.85)'}, 32px);
+      font-size: var(--type-section);
       margin: 0 0 34px;
     }
   }
@@ -613,7 +613,7 @@
 .top-page {
   .top-solution {
     h2 {
-      font-size: clamp(28px, #{'calc(var(--top-unit) * 2.9)'}, 32px);
+      font-size: var(--type-section);
       margin-bottom: 35px;
     }
   }
@@ -623,7 +623,7 @@
   border: 2px solid #dceaff;
   background: linear-gradient(125deg, #fff, #f7fbff);
   border-radius: 20px;
-  font-size: clamp(15px, #{'calc(var(--top-unit) * 1.45)'}, 16px);
+  font-size: var(--type-body);
   font-weight: 700;
   line-height: 1.7;
   padding: 19px 24px;
@@ -663,7 +663,7 @@
 .top-page {
   .top-solution-list {
     h3 {
-      font-size: clamp(17px, #{'calc(var(--top-unit) * 1.7)'}, 20px);
+      font-size: var(--type-card);
       font-weight: 800;
       line-height: 1.3;
     }
@@ -719,7 +719,7 @@
   p {
     border-left: 2px solid #438fff;
     padding-left: 21px;
-    font-size: clamp(15px, #{'calc(var(--top-unit) * 1.44)'}, 16px);
+    font-size: var(--type-body);
     font-weight: 800;
     line-height: 1.5;
   }
@@ -774,7 +774,7 @@
       align-items: flex-start;
       gap: 3px;
       min-width: 0;
-      font-size: clamp(15px, #{'calc(var(--top-unit) * 1.52)'}, 18px);
+      font-size: var(--type-card);
       border-left: 1px solid #c9edff;
       padding-left: 12px;
       line-height: 1.4;
@@ -804,7 +804,7 @@
 .top-method-grid {
   li {
     > p {
-      font-size: clamp(14px, #{'calc(var(--top-unit) * 1.36)'}, 16px);
+      font-size: var(--type-body);
       line-height: 1.55;
     }
   }
@@ -899,7 +899,7 @@
 .top-page {
   .top-comparison {
     h2 {
-      font-size: clamp(25px, #{'calc(var(--top-unit) * 2.7)'}, 32px);
+      font-size: var(--type-section);
     }
   }
 }
@@ -1118,7 +1118,7 @@
 .top-page {
   .top-industry-card {
     h3 {
-      font-size: clamp(15px, #{'calc(var(--top-unit) * 1.44)'}, 16px);
+      font-size: var(--type-card);
       margin-bottom: 9px;
       line-height: 1.4;
     }
@@ -1218,7 +1218,7 @@
       clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
       border-top-left-radius: 23px;
       padding: 4px 42px 5px 28px;
-      font-size: clamp(17px, #{'calc(var(--top-unit) * 1.8)'}, 20px);
+      font-size: var(--type-card);
       letter-spacing: 0.02em;
     }
   }
@@ -1226,6 +1226,10 @@
 
 .top-steps {
   h3 {
+    b {
+      display: inline-block;
+      font-weight: inherit;
+    }
     span {
       margin-right: 0.5em;
     }
@@ -1249,7 +1253,7 @@
     border-left: 1px solid #4c7cac;
     padding-left: 22px;
     font-weight: 700;
-    font-size: clamp(14px, #{'calc(var(--top-unit) * 1.5)'}, 16px);
+    font-size: var(--type-body);
     line-height: 1.5;
   }
 
@@ -1334,7 +1338,7 @@
         gap: 16px;
         align-items: center;
         min-height: 77px;
-        font-size: clamp(16px, #{'calc(var(--top-unit) * 1.55)'}, 18px);
+        font-size: var(--type-body);
         line-height: 1.5;
       }
 
@@ -1361,7 +1365,7 @@
       }
 
       > div {
-        font-size: clamp(14px, #{'calc(var(--top-unit) * 1.3)'}, 16px);
+        font-size: var(--type-body);
         color: #24395a;
         padding: 20px 30px 28px;
         background: #fff;
@@ -1399,7 +1403,7 @@
 
 .top-contact-lead {
   text-align: center;
-  font-size: clamp(14px, #{'calc(var(--top-unit) * 1.45)'}, 16px);
+  font-size: var(--type-body);
   font-weight: 600;
   margin-bottom: 33px;
 }
@@ -1754,12 +1758,6 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .top-industry-card {
-    h3 {
-      font-size: 18px !important;
-    }
-  }
-
   .top-industry-card p,
   .top-card-link {
     font-size: 13px;
@@ -1776,7 +1774,7 @@
     }
 
     .top-gradient-number {
-      font-size: 75px;
+      font-size: clamp(60px, 7.8vw, 75px);
     }
 
     .top-metric {
@@ -1789,7 +1787,7 @@
 
     .top-partner {
       strong {
-        font-size: 26px;
+        font-size: clamp(21px, 2.7vw, 26px);
       }
     }
   }
@@ -1813,7 +1811,8 @@
   .top-page {
     .top-steps {
       h3 {
-        padding-inline: 15px 27px;
+        padding-inline: 12px 22px;
+        text-wrap: balance;
         font-size: 18px;
       }
     }
@@ -1877,7 +1876,7 @@
     h2 {
       &,
       &:not(:first-child) {
-        font-size: clamp(23px, 6.6vw, 26px);
+        font-size: var(--type-section);
         margin-bottom: 28px;
         line-height: 1.55;
         text-wrap: pretty;
@@ -2109,14 +2108,14 @@
   .top-page {
     .top-solution {
       h2 {
-        font-size: clamp(23px, 6.6vw, 26px);
+        font-size: var(--type-section);
         margin-bottom: 24px;
       }
     }
   }
 
   .top-definition {
-    font-size: 15px;
+    font-size: var(--type-body);
     line-height: 1.8;
     padding: 18px;
     border-radius: 14px;
@@ -2137,7 +2136,7 @@
   .top-page {
     .top-solution-list {
       h3 {
-        font-size: 15px;
+        font-size: var(--type-card);
         line-height: 1.5;
       }
     }
@@ -2218,7 +2217,7 @@
   .top-method-grid {
     li {
       > p {
-        font-size: 15px;
+        font-size: var(--type-body);
       }
     }
   }
@@ -2344,7 +2343,8 @@
 
   .top-future {
     strong {
-      font-size: 38px;
+      font-size: min(38px, 11vw);
+      white-space: nowrap;
     }
   }
 
@@ -2366,7 +2366,6 @@
   .top-page {
     .top-industry-card {
       h3 {
-        font-size: 17px !important;
         margin-bottom: 10px;
       }
     }
@@ -2374,7 +2373,7 @@
 
   .top-industry-card {
     p {
-      font-size: 13px;
+      font-size: var(--type-compact);
       line-height: 1.7;
       font-weight: 500;
     }
@@ -2388,12 +2387,12 @@
   .top-page {
     .top-support {
       > .top-container > h2 {
-        font-size: clamp(18px, 5.2vw, 26px);
-        white-space: nowrap;
+        font-size: var(--type-section);
+        text-wrap: balance;
 
         > .top-copy-unit {
-          display: inline;
-          white-space: inherit;
+          display: inline-block;
+          white-space: normal;
         }
       }
 
@@ -2464,7 +2463,7 @@
     }
 
     p {
-      font-size: 15px;
+      font-size: var(--type-body);
       padding-left: 18px;
     }
 
@@ -2517,7 +2516,7 @@
 
         summary {
           padding: 17px 35px 17px 13px;
-          font-size: 14px;
+          font-size: var(--type-body);
           line-height: 1.8;
           gap: 9px;
           min-height: 75px;
@@ -2536,7 +2535,7 @@
 
         > div {
           padding: 17px;
-          font-size: 14px;
+          font-size: var(--type-body);
           gap: 10px;
         }
       }

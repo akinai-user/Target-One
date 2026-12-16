@@ -19,7 +19,7 @@
 
   h2 {
     margin: 0;
-    font-size: clamp(28px, 3vw, 43px);
+    font-size: var(--type-section);
   }
 
   p,
@@ -81,14 +81,14 @@
     }
 
     h3 {
-      font-size: clamp(18px, 1.4vw, 20px);
+      font-size: var(--type-card);
     }
 
     p {
       text-align: left;
-      font-size: 13px;
+      font-size: var(--type-compact);
       font-weight: 600;
-      line-height: 1.4;
+      line-height: 1.6;
     }
   }
 
@@ -196,11 +196,11 @@
     }
 
     h3 {
-      font-size: clamp(20px, 1.85vw, 27px);
+      font-size: var(--type-card);
     }
 
     p {
-      font-size: clamp(16px, 1.45vw, 21px);
+      font-size: var(--type-body);
       line-height: 1.45;
       color: #303440;
     }
@@ -304,22 +304,15 @@
       transparent 26.1%
     );
     .flow-steps {
-      width: min(90%, 352px);
-      h2 {
-        font-size: 24px;
-      }
+      width: min(92%, 380px);
       h3 {
-        font-size: clamp(15px, 4vw, 17px);
+        font-size: clamp(16px, 4.6vw, var(--type-card));
         line-height: 1.25;
-      }
-      p {
-        font-size: 10px;
-        line-height: 1.32;
       }
     }
     .flow-roles,
     .flow-time {
-      font-size: 11px;
+      font-size: var(--type-note);
     }
     .flow-preparation {
       width: min(90%, 346px);
@@ -329,9 +322,6 @@
       box-shadow: none;
       background: #d9ebfd;
 
-      h2 {
-        font-size: clamp(23px, 6.8vw, 29px);
-      }
       ul {
         padding: 4px 11px;
         border-radius: 14px;
@@ -354,12 +344,6 @@
           height: 10px;
           border-width: 0 0 4px 4px;
         }
-      }
-      h3 {
-        font-size: clamp(15px, 4.4vw, 19px);
-      }
-      p {
-        font-size: 14px;
       }
     }
   }

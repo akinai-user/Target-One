@@ -55,7 +55,7 @@
       padding: 26px 24px;
       text-align: center;
       h3 {
-        font-size: clamp(20px, 2vw, 28px);
+        font-size: var(--type-subheading);
         margin-bottom: 16px;
       }
       p {
@@ -133,7 +133,7 @@
         min-height: 180px;
         padding: 26px 22px;
         h3 {
-          font-size: 22px;
+          font-size: var(--type-subheading);
         }
       }
       .comparison-choice-target {

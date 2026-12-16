@@ -85,7 +85,7 @@
   .sample-company h2 {
     margin: 0 0 30px;
     color: #101943;
-    font-size: clamp(24px, 2.4vw, 32px);
+    font-size: var(--type-section);
     line-height: 1.6;
     text-wrap: wrap;
   }
@@ -190,7 +190,7 @@
       border-left: 8px solid #0875ff;
       background: linear-gradient(90deg, #fff, #eaf1fc 65%, #fff);
       color: #101943;
-      font-size: clamp(24px, 2.4vw, 32px);
+      font-size: var(--type-subheading);
       text-align: left;
       text-wrap: pretty;
       line-height: 1.6;
@@ -203,7 +203,7 @@
     p {
       margin: 0;
       padding-left: 30px;
-      font-size: 20px;
+      font-size: var(--type-body);
       line-height: 1.85;
     }
 
@@ -284,7 +284,7 @@
     }
 
     .sample-company h2 {
-      font-size: 23px;
+      font-size: var(--type-section);
       margin-bottom: 20px;
     }
 
@@ -328,12 +328,12 @@
       h2 {
         padding-left: 14px;
         border-left-width: 5px;
-        font-size: 22px;
+        font-size: var(--type-subheading);
       }
 
       p {
         padding-left: 19px;
-        font-size: 16px;
+        font-size: var(--type-body);
       }
 
       figure {

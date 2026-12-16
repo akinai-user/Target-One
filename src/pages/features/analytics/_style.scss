@@ -23,7 +23,7 @@
       table-layout: fixed;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: var(--guide-body);
+      font-size: var(--type-body);
       line-height: 1.8;
     }
   }
@@ -60,7 +60,7 @@
       thead th {
         color: #fff;
         background: transparent;
-        font-size: var(--guide-card-title);
+        font-size: var(--type-card);
         font-weight: 800;
         border-right-color: #7699c8;
       }
@@ -68,7 +68,7 @@
       tbody th {
         color: #072653;
         background: #edf4fc;
-        font-size: var(--guide-card-title);
+        font-size: var(--type-card);
         font-weight: 800;
       }
     }
@@ -124,7 +124,7 @@
     .analytics-dashboard {
       h2 {
         text-align: left;
-        font-size: clamp(24px, 2.25vw, 32px);
+        font-size: var(--type-section);
         margin-bottom: 24px;
       }
     }

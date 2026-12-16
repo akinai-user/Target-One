@@ -2,7 +2,7 @@
 .top-page.page-comparison {
   .comparison-main {
     color: #080f2c;
-    font-size: var(--sub-body);
+    font-size: var(--type-body);
     line-height: 1.85;
     line-break: strict;
     word-break: normal;
@@ -34,7 +34,7 @@
       h2,
       h2:not(:first-child) {
         margin: 0 0 36px;
-        font-size: var(--sub-heading);
+        font-size: var(--type-section);
         font-weight: 800;
         line-height: 1.45;
         text-align: center;
@@ -178,7 +178,7 @@
         position: relative;
         z-index: 1;
         margin: 0 0 10px;
-        font-size: var(--sub-card-title);
+        font-size: var(--type-card);
         line-height: 1.55;
         font-weight: 800;
       }

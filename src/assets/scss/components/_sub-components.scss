@@ -2,18 +2,15 @@
 .top-page.sub-page .shared-service .shared-service-note {
   margin: 22px 0 0;
   color: #465570;
-  font-size: 13px;
+  font-size: var(--type-note);
   font-weight: 400;
-  line-height: 1.85;
+  line-height: var(--leading-body);
   text-align: left;
   text-wrap: pretty;
 }
 
 .top-page {
   &.sub-page {
-    --sub-heading: clamp(26px, 2.55vw, 34px);
-    --sub-card-title: clamp(18px, 1.5vw, 20px);
-    --sub-body: clamp(15px, 1.2vw, 17px);
     --sub-space: clamp(56px, 6vw, 88px);
   }
 
@@ -102,7 +99,7 @@
   &.sub-page .shared-hero h1 {
     margin: 0;
     max-width: none;
-    font-size: clamp(26px, 3vw, 42px);
+    font-size: var(--type-title);
     font-weight: 800;
     line-height: 1.4;
     letter-spacing: 0.01em;
@@ -124,9 +121,9 @@
   &.sub-page main .shared-hero-lead {
     margin: 21px auto 0;
     max-width: 1000px;
-    font-size: var(--sub-body);
+    font-size: var(--type-body);
     font-weight: 500;
-    line-height: 1.85;
+    line-height: var(--leading-body);
     color: #fff;
     text-align: center;
     text-wrap: pretty;
@@ -195,9 +192,9 @@
 
   &.sub-page :is(.shared-service, .shared-contact) h2,
   &.sub-page :is(.shared-service, .shared-contact) h2:not(:first-child) {
-    font-size: var(--sub-heading);
+    font-size: var(--type-section);
     font-weight: 800;
-    line-height: 1.45;
+    line-height: var(--leading-heading);
     text-align: center;
     margin: 0 0 32px;
     padding: 0;
@@ -246,7 +243,7 @@
 
   &.sub-page .shared-service-card h3 {
     color: #080f2c;
-    font-size: var(--sub-card-title);
+    font-size: var(--type-card);
     font-weight: 800;
     line-height: 1.6;
     margin: 0 0 9px;
@@ -255,8 +252,8 @@
 
   &.sub-page .shared-service-card p {
     color: #080f2c;
-    font-size: var(--sub-body);
-    line-height: 1.85;
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
     margin: 0 0 24px;
     min-height: 3.7em;
   }
@@ -283,7 +280,7 @@
   }
 
   &.sub-page .shared-contact p {
-    font-size: var(--sub-body);
+    font-size: var(--type-body);
     line-height: 1.65;
     margin: 0;
   }
@@ -344,17 +341,17 @@
 
   &.sub-page main .sub-card:not(.news-item) {
     border-radius: 24px;
-    font-size: var(--sub-body);
+    font-size: var(--type-body);
   }
 
   &.sub-page main .sub-card:not(.news-item) h3 {
-    font-size: var(--sub-card-title);
+    font-size: var(--type-card);
     line-height: 1.6;
   }
 
   &.sub-page main .sub-card:not(.news-item) p {
-    font-size: var(--sub-body);
-    line-height: 1.85;
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -389,7 +386,7 @@
     }
 
     &.sub-page .shared-hero h1 {
-      font-size: clamp(22px, 6.4vw, 28px);
+      font-size: var(--type-title);
       line-height: 1.65;
     }
 
@@ -467,15 +464,15 @@
 
   &.sub-page .shared-invitation h2,
   &.sub-page .shared-invitation h2:not(:first-child) {
-    font-size: var(--sub-heading);
-    line-height: 1.45;
+    font-size: var(--type-section);
+    line-height: var(--leading-heading);
     text-align: center;
     margin: 0 0 34px;
   }
 
   &.sub-page .shared-invitation p {
-    font-size: var(--sub-body);
-    line-height: 1.85;
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
     font-weight: 500;
   }
 

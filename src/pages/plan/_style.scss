@@ -595,7 +595,7 @@
     h3 {
       padding-left: 10px;
       border-left: 2px solid #0098e7;
-      font-size: clamp(16px, 1.6vw, 22px);
+      font-size: var(--type-card);
       line-height: 1.4;
     }
 
@@ -640,7 +640,7 @@
     border-left: 1px solid #afc8e9;
 
     h3 {
-      font-size: 30px;
+      font-size: var(--type-subheading);
       line-height: 1.4;
     }
 
@@ -814,10 +814,6 @@
       line-height: 1.9;
     }
 
-    .plan-managed h2 {
-      font-size: 23px;
-    }
-
     .plan-managed-content {
       margin-inline: 6px;
     }
@@ -835,7 +831,7 @@
       }
 
       .plan-fee-note {
-        font-size: 10px;
+        font-size: var(--type-note);
         line-height: 1.7;
       }
 
@@ -903,14 +899,6 @@
       max-width: 420px;
     }
 
-    .plan-included-card h3 {
-      font-size: 22px;
-    }
-
-    .plan-options h2 {
-      font-size: clamp(20px, 5.3vw, 28px);
-    }
-
     .plan-option-list {
       gap: 16px;
     }
@@ -935,8 +923,9 @@
       }
 
       p {
-        padding-inline: 7px;
-        font-size: 10px;
+        padding-inline: 4px;
+        white-space: normal;
+        font-size: var(--type-note);
         line-height: 1.8;
       }
     }
@@ -959,14 +948,14 @@
 
   @media (max-width: 359px) {
     .plan-option {
-      grid-template-columns: 46px minmax(0, 1fr) auto;
+      grid-template-columns: 40px minmax(0, 1fr) auto;
       gap: 7px;
       padding-inline: 10px;
     }
 
     .plan-option-icon {
-      width: 46px;
-      height: 46px;
+      width: 40px;
+      height: 40px;
     }
 
     .plan-option-name {
@@ -977,8 +966,8 @@
       }
 
       p {
-        padding-inline: 3px;
-        font-size: 9px;
+        padding-inline: 2px;
+        word-break: keep-all;
       }
     }
   }

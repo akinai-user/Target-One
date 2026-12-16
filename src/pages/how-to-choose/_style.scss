@@ -2,7 +2,7 @@
 .top-page.page-how-to-choose {
   .choose-main {
     color: #080f2c;
-    font-size: var(--sub-body);
+    font-size: var(--type-body);
     line-height: 1.85;
     line-break: strict;
     overflow-wrap: normal;
@@ -43,12 +43,12 @@
         }
       }
       h2 {
-        font-size: var(--sub-heading);
+        font-size: var(--type-section);
         margin: 0;
       }
       h3 {
         margin: 0;
-        font-size: var(--sub-card-title);
+        font-size: var(--type-card);
       }
     }
     .choose-intro {
@@ -172,7 +172,7 @@
         position: relative;
         margin: 0 0 16px;
         padding-left: 24px;
-        font-size: clamp(23px, 2.15vw, 29px);
+        font-size: var(--type-subheading);
         background: linear-gradient(90deg, #c9daf0, #{'#dbe7f500'});
         &::before {
           content: '';
@@ -328,7 +328,7 @@
       text-align: center;
       h2 {
         margin-bottom: 32px;
-        font-size: clamp(22px, 2.3vw, 30px);
+        font-size: var(--type-subheading);
       }
       .top-button {
         width: min(100%, 510px);
@@ -402,7 +402,7 @@
       .choose-body {
         padding-bottom: 64px;
         :is(.choose-point, .choose-target, .choose-summary) > h2 {
-          font-size: 22px;
+          font-size: var(--type-subheading);
           padding-left: 18px;
         }
         .choose-point {
@@ -440,7 +440,7 @@
         margin-top: 56px;
         .top-button {
           min-height: 58px;
-          font-size: 22px;
+          font-size: var(--type-subheading);
         }
       }
     }

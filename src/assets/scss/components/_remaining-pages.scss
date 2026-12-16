@@ -11,15 +11,12 @@
     .page-how-to-choose
   ) {
   --remaining-design: 1;
-  --page-heading: clamp(26px, 2.55vw, 34px);
-  --page-card-title: clamp(18px, 1.5vw, 20px);
-  --page-body: clamp(15px, 1.2vw, 17px);
   --page-space: clamp(56px, 6vw, 88px);
 
   main {
     color: #080f2c;
-    font-size: var(--page-body);
-    line-height: 1.85;
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
     line-break: strict;
     word-break: normal;
     overflow-wrap: break-word;
@@ -81,7 +78,7 @@
         max-width: 1100px;
         margin: 0 auto;
         color: #fff;
-        font-size: clamp(28px, 3vw, 42px);
+        font-size: var(--type-title);
         line-height: 1.4;
         letter-spacing: 0.01em;
         text-shadow: none;
@@ -113,8 +110,8 @@
         max-width: 1000px;
         margin-top: 21px;
         color: #fff;
-        font-size: var(--page-body);
-        line-height: 1.85;
+        font-size: var(--type-body);
+        line-height: var(--leading-body);
       }
     }
 
@@ -123,8 +120,8 @@
 
       > .container > h2 {
         margin: 0 0 32px;
-        font-size: var(--page-heading);
-        line-height: 1.45;
+        font-size: var(--type-section);
+        line-height: var(--leading-heading);
         text-align: center;
       }
     }
@@ -173,14 +170,14 @@
       h3 {
         margin: 0 0 14px;
         color: #080f2c;
-        font-size: var(--page-card-title);
+        font-size: var(--type-card);
         line-height: 1.5;
       }
 
       p {
         color: #394a65;
-        font-size: var(--page-body);
-        line-height: 1.85;
+        font-size: var(--type-body);
+        line-height: var(--leading-body);
       }
 
       > .card-photo {
@@ -335,6 +332,7 @@
       border-bottom-color: #d2e2f7;
 
       h2 {
+        font-size: var(--type-card);
         line-height: 1.8;
         text-align: left;
       }
@@ -362,7 +360,7 @@
     }
 
     table {
-      font-size: var(--page-body);
+      font-size: var(--type-body);
       line-height: 1.8;
     }
 
@@ -436,7 +434,7 @@
         min-height: 70px;
         padding: 18px 54px 18px 20px;
         gap: 14px;
-        font-size: var(--page-body);
+        font-size: var(--type-body);
         line-height: 1.8;
 
         > span:first-child {
@@ -452,7 +450,7 @@
         padding: 22px 24px;
         color: #29405f;
         background: #fff;
-        font-size: var(--page-body);
+        font-size: var(--type-body);
       }
 
       &[open] {
@@ -472,7 +470,7 @@
         padding-left: 18px;
         border-left: 3px solid #064bff;
         color: #080f2c;
-        font-size: clamp(23px, 2vw, 28px);
+        font-size: var(--type-subheading);
         line-height: 1.6;
         text-align: left;
       }
@@ -631,16 +629,20 @@
       color: #080f2c;
     }
 
+    .final-cta p:not(.eyebrow) {
+      font-size: var(--type-body);
+    }
+
     .final-cta h1 {
       margin-bottom: 24px;
-      font-size: var(--page-heading);
+      font-size: var(--type-title);
       line-height: 1.5;
     }
 
     .note,
     .small {
       color: #63748d;
-      font-size: 12px;
+      font-size: var(--type-note);
       line-height: 1.8;
     }
   }
@@ -665,9 +667,6 @@
   }
 
   @media (max-width: 767px) {
-    --page-heading: clamp(22px, 6.4vw, 28px);
-    --page-card-title: clamp(17px, 4.8vw, 20px);
-    --page-body: 15px;
     --page-space: 56px;
 
     main {
@@ -681,7 +680,7 @@
         padding-bottom: 48px;
 
         h1 {
-          font-size: clamp(23px, 6.4vw, 28px);
+          font-size: var(--type-title);
           line-height: 1.6;
         }
 
@@ -752,7 +751,6 @@
         h2,
         h2:not(:first-child) {
           padding-left: 14px;
-          font-size: 22px;
         }
       }
 

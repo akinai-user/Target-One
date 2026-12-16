@@ -9,9 +9,6 @@
   .page-feature-creative
 ) {
   --guide-scale: min(1vw, 14.58px);
-  --guide-heading: clamp(26px, 2.55vw, 34px);
-  --guide-card-title: clamp(18px, 1.5vw, 20px);
-  --guide-body: clamp(15px, 1.2vw, 17px);
   --guide-section-space: clamp(56px, 6vw, 88px);
 }
 
@@ -26,9 +23,9 @@
   )
   .guide-main {
   color: #080f2c;
-  font-size: var(--guide-body);
+  font-size: var(--type-body);
   font-weight: 400;
-  line-height: 1.85;
+  line-height: var(--leading-body);
   line-break: strict;
   word-break: normal;
   overflow-wrap: normal;
@@ -127,9 +124,9 @@
   h2:not(:first-child) {
   margin: 0 0 32px;
   text-align: center;
-  font-size: var(--guide-heading);
+  font-size: var(--type-section);
   font-weight: 800;
-  line-height: 1.45;
+  line-height: var(--leading-heading);
   letter-spacing: 0;
 }
 
@@ -144,7 +141,7 @@
   )
   .guide-main
   h3 {
-  font-size: var(--guide-card-title);
+  font-size: var(--type-card);
   font-weight: 800;
   line-height: 1.5;
   margin: 0;
@@ -384,7 +381,7 @@
   .guide-statement
   h2 {
   color: #ff9700;
-  font-size: var(--guide-heading);
+  font-size: var(--type-section);
   font-style: italic;
   letter-spacing: -0.025em;
   text-shadow: 0 3px 3px #{'#000b'};
@@ -402,7 +399,7 @@
   )
   .guide-statement
   p {
-  font-size: var(--guide-body);
+  font-size: var(--type-body);
   line-height: 1.8;
   font-weight: 500;
   max-width: 960px;
@@ -462,8 +459,8 @@
 :is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
   .guide-benefit
   p {
-  font-size: var(--guide-body);
-  line-height: 1.85;
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
   padding-inline: 0;
 }
 
@@ -518,14 +515,14 @@
   .guide-preview
   h2 {
   text-align: left;
-  font-size: var(--guide-heading);
+  font-size: var(--type-section);
   margin: 0 0 17px;
 }
 
 :is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
   .guide-preview
   p {
-  font-size: var(--guide-body);
+  font-size: var(--type-body);
   font-weight: 400;
 }
 
@@ -583,7 +580,7 @@
   min-width: 880px;
   border-spacing: 0;
   border-collapse: separate;
-  font-size: var(--guide-body);
+  font-size: var(--type-body);
   line-height: 1.5;
 }
 
@@ -610,7 +607,7 @@
   .guide-comparison
   thead
   th {
-  font-size: var(--guide-body);
+  font-size: var(--type-body);
   font-weight: 700;
 }
 
@@ -635,7 +632,7 @@
   :is(th, td) {
   border-block: 1px solid #ff8300;
   padding: 16px 20px;
-  font-size: var(--guide-body);
+  font-size: var(--type-body);
 }
 
 :is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
@@ -644,7 +641,7 @@
   th {
   color: #fff;
   background: linear-gradient(#ffac16, #ff6a00);
-  font-size: var(--guide-body);
+  font-size: var(--type-body);
   white-space: normal;
 }
 
@@ -658,7 +655,7 @@
 :is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
   .guide-comparison
   p {
-  font-size: var(--guide-body);
+  font-size: var(--type-body);
 }
 
 :is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
@@ -726,7 +723,7 @@
 
 :is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
   .guide-case-lead {
-  font-size: var(--guide-body);
+  font-size: var(--type-body);
   font-weight: 500;
   margin-bottom: 24px !important;
 }
@@ -768,7 +765,7 @@
 :is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
   .guide-case
   h3 {
-  font-size: var(--guide-card-title);
+  font-size: var(--type-card);
   line-height: 1.65;
   margin-bottom: 12px;
 }
@@ -784,8 +781,8 @@
 :is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
   .guide-case
   p {
-  font-size: var(--guide-body);
-  line-height: 1.85;
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
   color: #35405b;
 }
 
@@ -853,7 +850,7 @@
   h3 {
   border-left: 1px solid #c9ecff;
   padding-left: 12px;
-  font-size: var(--guide-card-title);
+  font-size: var(--type-card);
   line-height: 1.5;
   letter-spacing: -0.03em;
 }
@@ -861,7 +858,7 @@
 :is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
   .guide-step-grid
   p {
-  font-size: var(--guide-body);
+  font-size: var(--type-body);
   line-height: 1.8;
 }
 
@@ -881,7 +878,7 @@
 :is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
   .guide-faq
   h2 {
-  font-size: var(--guide-heading);
+  font-size: var(--type-section);
   margin-bottom: 30px;
 }
 
@@ -905,7 +902,7 @@
   summary {
   min-height: 67px;
   padding: 14px 54px 14px 20px;
-  font-size: var(--guide-body);
+  font-size: var(--type-body);
   gap: 15px;
 }
 
@@ -953,14 +950,14 @@
 :is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
   .guide-invitation
   h2 {
-  font-size: var(--guide-heading);
+  font-size: var(--type-section);
   margin-bottom: 34px;
 }
 
 :is(.page-guide, .page-service-intro, .page-feature-url, .page-feature-area, .page-feature-delivery)
   .guide-invitation
   p {
-  font-size: var(--guide-body);
+  font-size: var(--type-body);
   font-weight: 500;
 }
 
@@ -1057,9 +1054,9 @@
     .guide-benefit
     p {
     padding: 0;
-    font-size: var(--guide-body);
+    font-size: var(--type-body);
     padding-inline: 0;
-    line-height: 1.85;
+    line-height: var(--leading-body);
   }
 
   :is(
@@ -1142,7 +1139,7 @@
     )
     .guide-main
     h2:not(:first-child) {
-    font-size: var(--guide-heading);
+    font-size: var(--type-section);
     margin-bottom: 28px;
   }
 
@@ -1157,7 +1154,7 @@
     )
     .guide-main
     h3 {
-    font-size: var(--guide-card-title);
+    font-size: var(--type-card);
   }
 
   :is(
@@ -1359,7 +1356,7 @@
     )
     .guide-statement
     p {
-    font-size: var(--guide-body);
+    font-size: var(--type-body);
     line-height: 1.9;
     font-weight: 500;
     max-width: 960px;
@@ -1427,8 +1424,8 @@
     .guide-benefit
     p {
     padding: 0;
-    font-size: var(--guide-body);
-    line-height: 1.85;
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
     padding-inline: 0;
   }
 
@@ -1465,7 +1462,7 @@
     )
     .guide-comparison
     table {
-    font-size: var(--guide-body);
+    font-size: var(--type-body);
     min-width: 830px;
   }
 
@@ -1478,7 +1475,7 @@
     )
     .guide-comparison
     p {
-    font-size: var(--guide-body);
+    font-size: var(--type-body);
   }
 
   :is(
@@ -1502,7 +1499,7 @@
     )
     .guide-case
     h3 {
-    font-size: var(--guide-card-title);
+    font-size: var(--type-card);
     line-height: 1.65;
     margin-bottom: 12px;
   }
@@ -1516,8 +1513,8 @@
     )
     .guide-case
     p {
-    font-size: var(--guide-body);
-    line-height: 1.85;
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
   }
 
   :is(
@@ -1557,7 +1554,7 @@
     )
     .guide-step-grid
     h3 {
-    font-size: var(--guide-card-title);
+    font-size: var(--type-card);
     padding-left: 12px;
     line-height: 1.5;
   }
@@ -1584,7 +1581,7 @@
     )
     .guide-step-grid
     p {
-    font-size: var(--guide-body);
+    font-size: var(--type-body);
     line-height: 1.8;
   }
 
@@ -1597,7 +1594,7 @@
     )
     .guide-faq
     summary {
-    font-size: var(--guide-body);
+    font-size: var(--type-body);
     padding-left: 12px;
     gap: 10px;
   }
@@ -1626,7 +1623,7 @@
     )
     .guide-invitation
     p {
-    font-size: var(--guide-body);
+    font-size: var(--type-body);
     line-height: 1.9;
     font-weight: 500;
   }

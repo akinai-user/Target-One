@@ -385,7 +385,7 @@
     p {
       font-size: 14px;
       color: #52637c;
-      line-height: 1.85;
+      line-height: var(--leading-body);
     }
   }
 
@@ -749,8 +749,8 @@
       color: #415672;
       background: #fff;
       padding: 24px;
-      font-size: 15px;
-      line-height: 1.95;
+      font-size: var(--type-body);
+      line-height: var(--leading-body);
     }
   }
 
@@ -1535,7 +1535,7 @@
     }
 
     .byline {
-      font-size: 11px;
+      font-size: var(--type-note);
       line-height: 1.9;
     }
 
@@ -1647,16 +1647,13 @@
 
 .sub-page {
   &:not(.page-guide, .page-service-intro, .page-feature-url) {
-    --page-heading: clamp(26px, 2.55vw, 34px);
-    --page-card-title: clamp(18px, 1.5vw, 20px);
-    --page-body: clamp(15px, 1.2vw, 17px);
     --page-space: clamp(56px, 6vw, 88px);
   }
 
   &:not(.page-guide, .page-service-intro, .page-feature-url) main {
     color: #080f2c;
-    font-size: var(--page-body);
-    line-height: 1.85;
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
   }
 
   &:not(.page-guide, .page-service-intro, .page-feature-url) main .container {
@@ -1684,8 +1681,8 @@
     .section:not(.reading-section, .shared-service, .shared-contact, .shared-invitation)
     > .container
     > h2:not(:first-child) {
-    font-size: var(--page-heading);
-    line-height: 1.45;
+    font-size: var(--type-section);
+    line-height: var(--leading-heading);
     text-align: center;
     margin-bottom: 32px;
   }
@@ -1700,7 +1697,7 @@
   }
 
   &:not(.page-guide, .page-service-intro, .page-feature-url) .page-hero h1 {
-    font-size: clamp(28px, 3vw, 42px);
+    font-size: var(--type-title);
     line-height: 1.5;
     margin: 0;
   }
@@ -1710,8 +1707,8 @@
   }
 
   &:not(.page-guide, .page-service-intro, .page-feature-url) .page-hero .lead {
-    font-size: var(--page-body);
-    line-height: 1.85;
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
     max-width: 900px;
   }
 
@@ -1767,14 +1764,14 @@
   }
 
   &:not(.page-guide, .page-service-intro, .page-feature-url) main .card h3 {
-    font-size: var(--page-card-title);
+    font-size: var(--type-card);
     line-height: 1.6;
     margin-bottom: 12px;
   }
 
   &:not(.page-guide, .page-service-intro, .page-feature-url) main .card p {
-    font-size: var(--page-body);
-    line-height: 1.85;
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
   }
 
   &:not(.page-guide, .page-service-intro, .page-feature-url) main .card > .card-icon {
@@ -1801,7 +1798,7 @@
     border: 1px solid #d8e8ff;
     border-radius: 24px;
     box-shadow: 0 12px 24px #{'#1765c316'};
-    font-size: var(--page-body);
+    font-size: var(--type-body);
   }
 
   &:not(.page-guide, .page-service-intro, .page-feature-url) main .solution-section h2 {
@@ -1812,8 +1809,8 @@
     main
     .solution-section
     p:not(.eyebrow) {
-    font-size: var(--page-body);
-    line-height: 1.85;
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
   }
 
   &:not(.page-guide, .page-service-intro, .page-feature-url) main .image-layout {
@@ -1821,8 +1818,8 @@
   }
 
   &:not(.page-guide, .page-service-intro, .page-feature-url) main .image-section-copy h2 {
-    font-size: var(--page-heading);
-    line-height: 1.45;
+    font-size: var(--type-section);
+    line-height: var(--leading-heading);
     text-align: left;
   }
 
@@ -1832,7 +1829,7 @@
   }
 
   &:not(.page-guide, .page-service-intro, .page-feature-url) main table {
-    font-size: var(--page-body);
+    font-size: var(--type-body);
   }
 
   &:not(.page-guide, .page-service-intro, .page-feature-url) main table.plan-table {
@@ -1860,11 +1857,11 @@
 
   &:not(.page-guide, .page-service-intro, .page-feature-url) main .faq summary {
     min-height: 70px;
-    font-size: var(--page-body);
+    font-size: var(--type-body);
   }
 
   &:not(.page-guide, .page-service-intro, .page-feature-url) main .faq > div {
-    font-size: var(--page-body);
+    font-size: var(--type-body);
   }
 
   &:not(.page-guide, .page-service-intro, .page-feature-url) main .wire-final-cta {
@@ -1942,7 +1939,7 @@
     h2:not(:first-child),
   &.page-legal main .reading h2,
   &.page-legal main .reading h2:not(:first-child) {
-    font-size: clamp(22px, 2vw, 28px);
+    font-size: var(--type-subheading);
     text-align: left;
     line-height: 1.65;
   }
@@ -1955,7 +1952,7 @@
   &:not(.page-guide, .page-service-intro, .page-feature-url) main .news-item,
   &:not(.page-guide, .page-service-intro, .page-feature-url) main .news-item h2,
   &:not(.page-guide, .page-service-intro, .page-feature-url) main .news-item h2:not(:first-child) {
-    font-size: var(--page-body);
+    font-size: var(--type-body);
     border-radius: 0;
     box-shadow: none;
     text-align: left;

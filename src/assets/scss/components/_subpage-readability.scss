@@ -73,7 +73,7 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 3px;
-      font-size: 18px;
+      font-size: var(--type-card);
       letter-spacing: 0;
 
       > .content-step-number {
@@ -86,7 +86,7 @@
     }
 
     .service-feature-heading h3 {
-      font-size: clamp(17px, 1.4vw, 19px);
+      font-size: var(--type-card);
     }
 
     .creative-step-heading {
@@ -115,9 +115,6 @@
 
 @media (max-width: 767px) {
   .top-page.sub-page {
-    --guide-heading: clamp(22px, 6.4vw, 28px);
-    --sub-heading: clamp(22px, 6.4vw, 28px);
-
     :is(main.guide-main, main.comparison-main, main.choose-main) {
       .top-button {
         min-width: 0;
@@ -143,11 +140,11 @@
       }
 
       .guide-benefit h3 {
-        font-size: 17px;
+        font-size: var(--type-card);
       }
 
       .guide-step-grid h3 {
-        font-size: clamp(16px, 4.8vw, 18px);
+        font-size: var(--type-card);
       }
 
       .guide-title-topic {

@@ -18,7 +18,7 @@
     margin: 0;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: var(--guide-body);
+    font-size: var(--type-body);
     line-height: 1.7;
   }
 
@@ -114,7 +114,7 @@
   .gym-case h3 {
     border-left: 5px solid #0876ff;
     padding-left: 14px;
-    font-size: 22px;
+    font-size: var(--type-card);
     margin-bottom: 14px;
   }
 
@@ -130,9 +130,6 @@
   @media (max-width: 1023px) {
     .gym-case-copy {
       max-width: 88%;
-    }
-    .gym-case h3 {
-      font-size: 20px;
     }
     .gym-case-label {
       font-size: 20px;
@@ -171,9 +168,6 @@
       height: 40px;
       font-size: 26px;
       flex-shrink: 0;
-    }
-    .gym-case h3 {
-      font-size: 18px;
     }
     .gym-case-copy > p:last-child {
       padding-left: 0;
@@ -248,7 +242,7 @@
   }
 
   .gym-start .guide-step-grid h3 {
-    font-size: clamp(18px, 1.6vw, 22px);
+    font-size: var(--type-card);
     text-wrap: wrap;
   }
 
@@ -300,9 +294,6 @@
   }
   .gym-case-copy {
     max-width: 74%;
-  }
-  .gym-case h3 {
-    font-size: clamp(18px, 1.6vw, 22px);
   }
 
   @media (max-width: 767px) {
@@ -365,7 +356,6 @@
       font-size: clamp(21px, 5.6vw, 28px);
     }
     .gym-case h3 {
-      font-size: 18px;
       text-wrap: wrap;
     }
     .gym-case-name {

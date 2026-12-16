@@ -60,7 +60,29 @@
     format('truetype');
 }
 
+// 文字の大きさは、タグの階層ではなく画面上の役割で選ぶ。
+// キャッチコピー・料金・図中の文字は各コンポーネントの指定を使う。
 :root {
+  --type-title: clamp(30px, 3vw, 42px);
+  --type-section: clamp(26px, 2.55vw, 34px);
+  --type-subheading: clamp(23px, 2vw, 28px);
+  --type-card: clamp(18px, 1.5vw, 20px);
+  --type-body: clamp(15px, 1.2vw, 17px);
+  --type-compact: clamp(14px, 1.1vw, 16px);
+  --type-note: 13px;
+  --leading-heading: 1.45;
+  --leading-body: 1.85;
+
+  @media (max-width: 767px) {
+    --type-title: clamp(30px, 8vw, 36px);
+    --type-section: clamp(22px, 6.4vw, 28px);
+    --type-subheading: 22px;
+    --type-card: 18px;
+    --type-body: 15px;
+    --type-compact: 14px;
+    --type-note: 12px;
+  }
+
   --font-japanese-fallback: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
   --font-body: 'Target One Numbers', 'Outfit', 'Noto Sans JP', var(--font-japanese-fallback);
   --font-heading:
@@ -130,4 +152,28 @@ body :is(h1, h2, h3, h4, h5, h6, legend, th),
 .type-number {
   font-family: var(--font-number);
   font-variant-numeric: lining-nums tabular-nums;
+}
+
+// 見出しの wbr は語句の境界。狭い画面で語句自体が収まらない場合は折り返す。
+.top-page #main :is(h1, h2, h3, :is(h1, h2, h3) span):has(> wbr) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+// 短い説明や質問の末尾だけが次の行に残るのを防ぐ。
+.top-page #main {
+  :is(
+      .shared-service-card,
+      .sub-card,
+      .top-industry-card,
+      .guide-concern-grid,
+      .choose-feature,
+      .top-concerns
+    )
+    p,
+  :is(.check, .top-definition, .top-hero-note, .guide-faq-question, .faq summary, .faq > div p) {
+    line-break: strict;
+    text-wrap: balance;
+  }
 }

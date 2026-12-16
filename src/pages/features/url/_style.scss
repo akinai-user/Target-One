@@ -64,7 +64,7 @@
       table-layout: fixed;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: var(--guide-body);
+      font-size: var(--type-body);
       line-height: 1.8;
     }
   }
@@ -119,7 +119,7 @@
       thead th {
         background: transparent;
         color: #fff;
-        font-size: var(--guide-card-title);
+        font-size: var(--type-card);
         font-weight: 800;
         border-right-color: #7699c8;
       }
@@ -128,7 +128,7 @@
         min-width: 0;
         color: #072653;
         background: #edf4fc;
-        font-size: var(--guide-card-title);
+        font-size: var(--type-card);
         font-weight: 800;
       }
     }
